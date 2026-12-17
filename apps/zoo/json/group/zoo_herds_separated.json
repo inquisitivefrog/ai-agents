@@ -1,0 +1,239 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+  },
+  "individual_species_configs": [
+    {
+      "species": "Elephant",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Elephant",
+          "features": [
+            "Grounded mature body with smooth grey clay texture and subtle sculpted skin folds",
+            "Large, broad ears",
+            "Curved ivory tusks and a gently curved trunk",
+            "Calm, gentle eyes and a closed-mouth expression"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Elephant standing calmly on a subtle sandy clay base with a strictly closed mouth and zero aggression cues, centered above a red mixed-case 3D title 'Elephant' at the bottom.",
+          "title": {
+            "text": "Elephant",
+            "color": "red",
+            "style": "3D mixed-case",
+            "position": "centered at bottom"
+          }
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Giraffe",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Giraffe",
+          "features": [
+            "Tall, slender neck and long legs with mature proportions",
+            "Warm tan coat patterned with rich brown geometric patches",
+            "Distinctive fur-covered ossicones and a short upright mane",
+            "Gentle dark eyes and a calm, strictly closed mouth"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Giraffe standing calmly on a subtle sandy clay base with a strictly closed mouth and zero aggression cues, centered above a red mixed-case 3D title 'Giraffe' at the bottom.",
+          "title": {
+            "text": "Giraffe",
+            "color": "red",
+            "style": "3D mixed-case",
+            "position": "centered at bottom"
+          }
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Wildebeest",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Wildebeest",
+          "features": [
+            "Stocky, muscular brown clay build with subtle vertical dark striping on the flanks",
+            "Curved, heavy dark horns",
+            "Shaggy dark mane and beard",
+            "Calm eyes and a strictly closed-mouth expression"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Wildebeest standing calmly on a subtle sandy clay base with a strictly closed mouth and zero aggression cues, centered above a red mixed-case 3D title 'Wildebeest' at the bottom.",
+          "title": {
+            "text": "Wildebeest",
+            "color": "red",
+            "style": "3D mixed-case",
+            "position": "centered at bottom"
+          }
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Zebra",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Zebra",
+          "features": [
+            "Crisp black-and-white striped clay coat",
+            "Short, upright striped mane",
+            "Sturdy equine proportions with dark muzzle",
+            "Calm, friendly eyes and a strictly closed-mouth expression"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Zebra standing calmly on a subtle sandy clay base with a strictly closed mouth and zero aggression cues, centered above a red mixed-case 3D title 'Zebra' at the bottom.",
+          "title": {
+            "text": "Zebra",
+            "color": "red",
+            "style": "3D mixed-case",
+            "position": "centered at bottom"
+          }
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Springbok",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Springbok",
+          "features": [
+            "Slender golden-tan upper coat with a crisp white belly and a dark reddish-brown lateral stripe",
+            "White face with dark eye-to-mouth stripes",
+            "Lyre-shaped ringed black horns",
+            "Gentle dark eyes and a calm, strictly closed mouth"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Springbok standing gracefully on a subtle sandy clay base with a strictly closed mouth and zero aggression cues, centered above a red mixed-case 3D title 'Springbok' at the bottom.",
+          "title": {
+            "text": "Springbok",
+            "color": "red",
+            "style": "3D mixed-case",
+            "position": "centered at bottom"
+          }
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Hippo",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Hippo",
+          "features": [
+            "Sturdy, barrel-shaped grey-brown clay body with pinkish undertones",
+            "Small rounded ears, prominent nostrils, and a broad snout",
+            "Short, sturdy legs in a grounded resting or standing stance",
+            "Gentle eyes and a strictly closed mouth with zero visible teeth"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Hippo resting calmly on a subtle sandy clay base with a strictly closed mouth, zero visible teeth, and zero aggression cues, centered above a red mixed-case 3D title 'Hippo' at the bottom.",
+          "title": {
+            "text": "Hippo",
+            "color": "red",
+            "style": "3D mixed-case",
+            "position": "centered at bottom"
+          }
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Crocodile",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Crocodile",
+          "features": [
+            "Low-profile olive-green clay body with sculpted dorsal scutes and textured scales",
+            "Long, tapered snout and muscular tail curving gently",
+            "Short clawed legs resting peacefully on the ground",
+            "Calm eyes and a completely smooth, strictly closed mouth with zero visible teeth"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Crocodile resting calmly on a subtle sandy clay base with a strictly closed mouth, zero visible teeth, and zero aggression cues, centered above a red mixed-case 3D title 'Crocodile' at the bottom.",
+          "title": {
+            "text": "Crocodile",
+            "color": "red",
+            "style": "3D mixed-case",
+            "position": "centered at bottom"
+          }
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or fledgling scaling), soft studio lighting and ambient occlusion."
+  },
+  "app_image_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "solid light blue background"
+    },
+    "layer_3_action": {
+      "subject": "Ten raptors: Bald Eagle, Great Horned Owl, Golden Eagle, Snowy Owl, Peregrine Falcon, Red Tailed Hawk, Barn Owl, Kite, and Turkey Vulture",
+      "features": [
+        "Bald Eagle: dark brown body and wings, white head and tail, yellow hooked beak with closed mouth, calm eyes",
+        "Great Horned Owl: mottled brown plumage, prominent ear tufts, large round eyes, calm closed-mouth expression",
+        "Golden Eagle: rich dark brown plumage with golden-tan nape feathers, yellow beak with closed mouth, calm eyes",
+        "Snowy Owl: crisp white plumage with subtle dark barring, round face and yellow eyes, calm closed mouth",
+        "Peregrine Falcon: slate-grey upperparts, barred pale chest, dark malar stripe, hooked beak with closed mouth",
+        "Red Tailed Hawk: warm brown back, streaked pale breast, reddish-brown tail, calm closed-mouth expression",
+        "Barn Owl: heart-shaped pale facial disc, warm buff and mottled upperparts, dark eyes, calm closed mouth",
+        "Kite: sleek raptor plumage with forked tail silhouette, calm closed-mouth beak and gentle eyes",
+        "Turkey Vulture: dark brownish-black plumage with a featherless pinkish-red head, calm closed-mouth beak and gentle eyes"
+      ],
+      "action": "A balanced 1:1 square group portrait arranging all thirteen raptors cleanly with distinct sizes, silhouettes, and perched or grounded stances so each bird is recognizable without overcrowding. Calm, gentle, approachable expressions with strictly closed beaks, zero open-beak calls or bared/aggression cues, and no hunting or swooping poses, above a red mixed-case 3D title 'Raptors' centered at the bottom."
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  }
+}

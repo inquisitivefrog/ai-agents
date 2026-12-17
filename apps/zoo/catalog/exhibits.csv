@@ -1,0 +1,71 @@
+animal_type,code,species,image_name,animal_name,kid_appeal
+BIG_CATS,black-panther,Black Panther,black_panther,Onyx,0.55
+BIG_CATS,tiger,Tiger,tiger,Raja,0.80
+BIG_CATS,lion,Lion,lion,Kibo,0.85
+BIG_CATS,cougar,Cougar,cougar,Sierra,0.35
+BIG_CATS,lynx,Lynx,lynx,Tufts,0.30
+BIG_CATS,ocelot,Ocelot,ocelot,Dot,0.30
+PRIMATES,chimpanzee,Chimpanzee,chimpanzee,Kito,0.60
+PRIMATES,mandrill,Mandrill,mandrill,Rafiki,0.40
+PRIMATES,gorilla,Gorilla,gorilla,Mosi,0.70
+PRIMATES,baboon,Baboon,baboon,Jabari,0.35
+PRIMATES,orangutan,Orangutan,orangutan,Ginger,0.50
+PRIMATES,spider-monkey,Spider Monkey,spider_monkey,Swing,0.45
+HERDS,elephant,Elephant,elephant,Tembo,0.80
+HERDS,giraffe,Giraffe,giraffe,Twiga,0.90
+HERDS,wildebeest,Wildebeest,wildebeest,Gnu,0.20
+HERDS,zebra,Zebra,zebra,Zuri,0.55
+HERDS,springbok,Springbok,springbok,Bounce,0.20
+HERDS,hippo,Hippo,hippo,Gloria,0.65
+HERDS,crocodile,Crocodile,crocodile,Sobek,0.55
+UNGULATES,bison,Bison,bison,Buffalo Bill,0.35
+UNGULATES,moose,Moose,moose,Bullwinkle,0.40
+UNGULATES,elk,Elk,elk,Wapiti,0.25
+UNGULATES,musk-ox,Musk Ox,musk_ox,Shaggy,0.20
+UNGULATES,bighorn-sheep,Bighorn Sheep,bighorn_sheep,Ram,0.20
+UNGULATES,mountain-goat,Mountain Goat,mountain_goat,Cliff,0.25
+UNGULATES,pronghorn,Pronghorn,pronghorn,Dash,0.15
+UNGULATES,mule-deer,Mule Deer,mule_deer,Fern,0.20
+RAPTORS,bald-eagle,Bald Eagle,bald_eagle,Liberty,0.45
+RAPTORS,great-horned-owl,Great Horned Owl,great_horned_owl,Hoot,0.40
+RAPTORS,golden-eagle,Golden Eagle,golden_eagle,Aurum,0.25
+RAPTORS,snowy-owl,Snowy Owl,snowy_owl,Hedwig,0.45
+RAPTORS,peregrine-falcon,Peregrine Falcon,peregrine_falcon,Zoom,0.25
+RAPTORS,red-tailed-hawk,Red Tailed Hawk,red_tailed_hawk,Rusty,0.20
+RAPTORS,merlin,Merlin,merlin,Wizard,0.15
+RAPTORS,barn-owl,Barn Owl,barn_owl,Ghost,0.30
+RAPTORS,kite,Kite,kite,Glider,0.10
+RAPTORS,turkey-vulture,Turkey Vulture,turkey_vulture,Buzz,0.15
+POLAR,polar-bear,Polar Bear,polar_bear,Nanuq,0.85
+POLAR,seal,Seal,seal,Selkie,0.50
+POLAR,arctic-tern,Arctic Tern,arctic_tern,Tern,0.15
+POLAR,wolf,Wolf,wolf,Luna,0.45
+POLAR,snowshoe-rabbit,Snowshoe Rabbit,snowshoe_rabbit,Flurry,0.35
+POLAR,orca,Orca,orca,Tilikum,0.70
+POLAR,sea-lion,Sea Lion,sea_lion,Marlo,0.60
+POLAR,penguin,Penguin,penguin,Pip,0.95
+POLAR,walrus,Walrus,walrus,Tusk,0.50
+OPEN_SEA,beluga,Beluga,beluga,Pearl,0.55
+OPEN_SEA,sperm-whale,Sperm Whale,sperm_whale,Moby,0.45
+OPEN_SEA,octopus,Octopus,octopus,Inky,0.60
+OPEN_SEA,alaskan-king-crab,Alaskan King Crab,alaskan_king_crab,Pinchy,0.30
+OPEN_SEA,mussel,Mussel,mussel,Shelly,0.05
+OPEN_SEA,great-white-shark,Great White Shark,great_white_shark,Bruce,0.90
+OPEN_SEA,blue-fin-tuna,Blue Fin Tuna,blue_fin_tuna,Bluey,0.15
+OPEN_SEA,clam,Clam,clam,Clamantha,0.05
+OPEN_SEA,dolphin,Dolphin,dolphin,Splash,0.80
+OPEN_SEA,lobster,Lobster,lobster,Larry,0.20
+OPEN_SEA,squid,Squid,squid,Calamari,0.25
+OPEN_SEA,salmon,Salmon,salmon,Sockeye,0.10
+OPEN_SEA,shrimp,Shrimp,shrimp,Scampi,0.10
+RODENTS,beaver,Beaver,beaver,Timber,0.40
+RODENTS,raccoon,Raccoon,raccoon,Bandit,0.45
+RODENTS,cottontail-rabbit,Cottontail Rabbit,cottontail_rabbit,Clover,0.45
+RODENTS,squirrel,Squirrel,squirrel,Nutmeg,0.25
+RODENTS,gopher,Gopher,gopher,Digger,0.15
+RODENTS,prairie-dog,Prairie Dog,prairie_dog,Scout,0.50
+RODENTS,porcupine,Porcupine,porcupine,Quill,0.35
+RODENTS,field-mouse,Field Mouse,field_mouse,Pip Squeak,0.20
+RODENTS,skunk,Skunk,skunk,Stinky,0.30
+RODENTS,muskrat,Muskrat,muskrat,Musky,0.10
+RODENTS,chipmunk,Chipmunk,chipmunk,Chip,0.35

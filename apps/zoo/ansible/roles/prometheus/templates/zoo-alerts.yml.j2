@@ -1,0 +1,80 @@
+# Managed by Ansible (roles/prometheus). Alert rules the SRE agent examples triage.
+groups:
+  - name: zoo-availability
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ '{{' }} $labels.job {{ '}}' }} target {{ '{{' }} $labels.instance {{ '}}' }} is down"
+
+      - alert: ZooBackendServerDown
+        expr: haproxy_backend_active_servers{proxy="zoo_web"} < {{ groups['tomcat'] | length }}
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "HAProxy has {{ '{{' }} $value {{ '}}' }} of {{ groups['tomcat'] | length }} Tomcat servers in rotation"
+
+      - alert: ZooHighErrorRate
+        expr: |
+          sum(rate(http_server_requests_seconds_count{job="zoo-app",status=~"5.."}[5m]))
+            / sum(rate(http_server_requests_seconds_count{job="zoo-app"}[5m])) > 0.05
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "Zoo API 5xx ratio is {{ '{{' }} $value | humanizePercentage {{ '}}' }}"
+
+      - alert: ZooHighLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="zoo-app",uri!~"/actuator.*"}[5m]))) > 0.5
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Zoo API p95 latency is {{ '{{' }} $value | humanizeDuration {{ '}}' }}"
+
+  - name: zoo-pipeline
+    rules:
+      - alert: ZooEventPublishFailures
+        expr: sum(rate(zoo_events_publish_failures_total[5m])) > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "Site events are not reaching Kafka; CRUDS counters in MySQL will lag"
+
+      - alert: ZooCounterConsumerLag
+        expr: max(kafka_consumer_fetch_manager_records_lag_max{job="zoo-app"}) > 1000
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "zoo-counters consumer is {{ '{{' }} $value {{ '}}' }} records behind"
+
+      - alert: ZooTicketRejectionsSpike
+        expr: sum(rate(zoo_visits_rejected_total[5m])) > 1
+        for: 5m
+        labels: {severity: info}
+        annotations:
+          summary: "Stations are rejecting tickets at {{ '{{' }} $value {{ '}}' }}/s"
+
+  - name: zoo-hosts
+    rules:
+      - alert: HostLowDiskSpace
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) < 0.15
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ '{{' }} $labels.host {{ '}}' }} root filesystem has < 15% free"
+
+      - alert: HostHighMemory
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 0.92
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ '{{' }} $labels.host {{ '}}' }} memory use is {{ '{{' }} $value | humanizePercentage {{ '}}' }}"
+
+      - alert: HostSystemdUnitFailed
+        expr: node_systemd_unit_state{state="failed"} == 1
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ '{{' }} $labels.host {{ '}}' }}: unit {{ '{{' }} $labels.name {{ '}}' }} failed"

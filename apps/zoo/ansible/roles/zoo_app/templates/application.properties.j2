@@ -1,0 +1,15 @@
+# Managed by Ansible (roles/zoo_app). Overrides app/src/main/resources/application.properties.
+spring.datasource.url=jdbc:mysql://mysql.{{ zoo_domain }}:{{ port_mysql }}/zoo?useSSL=false&allowPublicKeyRetrieval=true&connectionTimeZone=UTC
+spring.datasource.username=zoo
+spring.datasource.password={{ mysql_zoo_password }}
+spring.kafka.bootstrap-servers=kafka.{{ zoo_domain }}:{{ port_kafka }}
+spring.kafka.client-id=zoo-{{ inventory_hostname }}
+zoo.events.topic={{ zoo_kafka_topic }}
+zoo.events.partitions={{ zoo_kafka_partitions }}
+spring.data.redis.host=valkey.{{ zoo_domain }}
+spring.data.redis.port={{ port_valkey }}
+spring.data.redis.password={{ valkey_password }}
+zoo.images-dir=/opt/zoo/images
+zoo.timezone={{ zoo_timezone }}
+management.metrics.tags.host={{ inventory_hostname }}
+logging.file.name=/opt/tomcat/logs/zoo.json

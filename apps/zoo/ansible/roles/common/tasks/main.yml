@@ -1,0 +1,69 @@
+- name: Keep the Ansible-managed hostname across reboots (cloud-init would reset it)
+  ansible.builtin.copy:
+    dest: /etc/cloud/cloud.cfg.d/99-zoo-hostname.cfg
+    content: "preserve_hostname: true\n"
+    mode: "0644"
+
+- name: Set FQDN hostname
+  ansible.builtin.hostname:
+    name: "{{ inventory_hostname }}.{{ zoo_domain }}"
+
+- name: Set timezone
+  community.general.timezone:
+    name: "{{ zoo_timezone }}"
+
+- name: Remember the upstream (Lima) resolver before the lab DNS takes over
+  ansible.builtin.shell: |
+    set -o pipefail
+    mkdir -p /etc/zoo
+    [ -s /etc/zoo/upstream-dns ] || awk '/^nameserver/{print $2; exit}' /etc/resolv.conf > /etc/zoo/upstream-dns
+    cat /etc/zoo/upstream-dns
+  args:
+    executable: /bin/bash
+  register: upstream_dns_out
+  changed_when: false
+
+- name: Expose upstream resolver to later roles
+  ansible.builtin.set_fact:
+    upstream_dns: "{{ upstream_dns_out.stdout | trim }}"
+
+- name: Base packages (kept minimal; diagnostics tools are there for humans and agents)
+  ansible.builtin.dnf:
+    name: "{{ common_packages }}"
+    state: present
+
+- name: Chrony and firewalld running
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+  loop: [chronyd, firewalld]
+
+- name: SELinux stays enforcing
+  ansible.posix.selinux:
+    policy: targeted
+    state: "{{ selinux_state }}"
+
+- name: Persistent, size-capped journal (journald is the log source for Filebeat)
+  ansible.builtin.copy:
+    dest: /etc/systemd/journald.conf.d/zoo.conf
+    content: |
+      [Journal]
+      Storage=persistent
+      SystemMaxUse={{ journald_max_use }}
+    mode: "0644"
+  notify: Restart journald
+
+- name: Harden sshd (key-only, no root, allow-listed users)
+  ansible.builtin.template:
+    src: sshd-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/10-zoo-hardening.conf
+    mode: "0600"
+  notify: Validate and reload sshd
+
+- name: SSH allowed through firewalld
+  ansible.posix.firewalld:
+    service: ssh
+    permanent: true
+    immediate: true
+    state: enabled

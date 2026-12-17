@@ -1,0 +1,21 @@
+# Managed by Ansible (roles/binary_service)
+[Unit]
+Description={{ svc_description }}
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User={{ svc_user }}
+Group={{ svc_user }}
+EnvironmentFile=-/etc/default/{{ svc_name }}
+ExecStart=/usr/local/bin/{{ svc_binaries[0] }} {{ svc_args }}
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,33 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile matte clay textures, grounded mature animal proportions (no chibi, toy, figurine, or glossy porcelain look), soft studio lighting and ambient occlusion."
+  },
+  "app_image_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "solid light blue background"
+    },
+    "layer_3_action": {
+      "subject": "Single animal: Salmon",
+      "features": [
+        "Salmon: sleek mature silver-blue and rosy-sided matte clay fish with subtle dark dorsal spots, distinct fins, and a calm closed-mouth expression"
+      ],
+      "action": "A balanced 1:1 square solo portrait of a mature Salmon centered on the solid light blue background. The fish has matte, smooth tactile clay textures with natural mature proportions (no chibi, toy, or glossy porcelain look) and exhibits a calm, gentle, and approachable expression with a strictly closed mouth, zero visible teeth, and no aggression, positioned above a bright red mixed-case 3D title 'Salmon' centered at the bottom.",
+      "title": {
+        "text": "Salmon",
+        "color": "red",
+        "style": "3D mixed-case",
+        "position": "centered at bottom"
+      }
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  }
+}

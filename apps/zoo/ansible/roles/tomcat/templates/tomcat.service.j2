@@ -1,0 +1,25 @@
+# Managed by Ansible (roles/tomcat)
+[Unit]
+Description=Apache Tomcat {{ tomcat_version }} (zoo webapp tier)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tomcat
+Group=tomcat
+Environment=CATALINA_HOME=/opt/tomcat
+Environment=CATALINA_BASE=/opt/tomcat
+Environment=CATALINA_PID=/opt/tomcat/temp/tomcat.pid
+# Through bash: SELinux allows systemd to exec the shell, not a usr_t script under /opt.
+ExecStart=/usr/bin/bash /opt/tomcat/bin/catalina.sh run
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=60
+LimitNOFILE=65536
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,34 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+  },
+  "app_image_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "solid light blue background"
+    },
+    "layer_3_action": {
+      "subject": "Eight animals: Bison, Moose, Elk, Musk Ox, Bighorn Sheep, Mountain Goat, Pronghorn, and Mule Deer",
+      "features": [
+        "Bison: massive central build with thick dark brown shaggy shoulder hump, curved horns, and a calm closed-mouth expression",
+        "Moose: tall in the back left with dark brown coat, broad palmate antlers, dewlap, and a gentle closed mouth",
+        "Elk: standing on the left with a tan body, dark brown neck mane, branched antlers, and a calm friendly expression",
+        "Musk Ox: heavy build on the right with long dark brown flowing coat, broad curved boss horns, and a gentle closed-mouth expression",
+        "Bighorn Sheep: tan-brown coat seated in the front left with large spiraled horns and a calm expression",
+        "Mountain Goat: thick white woolly coat standing in the front-center with short black horns, chin beard, and gentle eyes",
+        "Pronghorn: slender tan-and-white coat standing in the front-right with distinctive pronged horns and a friendly closed-mouth expression",
+        "Mule Deer: brown-grey coat seated in the front right with large ears, forked antlers, and a calm gentle expression"
+      ],
+      "action": "A balanced 1:1 square group portrait with clear size and silhouette variety across all eight animals. Calm, gentle, approachable expressions with strictly closed mouths, zero visible teeth, and no aggression, hunting, or bared teeth, above a red mixed-case 3D title 'Ungulates' centered at the bottom."
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  }
+}

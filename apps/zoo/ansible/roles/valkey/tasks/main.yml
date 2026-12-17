@@ -1,0 +1,48 @@
+# Valkey 8.1 (BSD-licensed Redis fork) from the CentOS Stream 9 AppStream repo. Protocol-compatible with Redis, so the app keeps
+# Spring Data Redis + Lettuce and the exporter stays redis_exporter. See ADR 0014.
+- name: Install Valkey
+  ansible.builtin.dnf:
+    name: "{{ valkey_package }}"
+    state: present
+
+- name: Kernel settings Valkey recommends
+  ansible.posix.sysctl:
+    name: vm.overcommit_memory
+    value: "1"
+    sysctl_file: /etc/sysctl.d/90-valkey.conf
+
+- name: Valkey config
+  ansible.builtin.template:
+    src: valkey.conf.j2
+    dest: /etc/valkey/valkey.conf
+    owner: valkey
+    group: root
+    mode: "0640"
+  notify: Restart valkey
+
+- name: Valkey running
+  ansible.builtin.systemd_service:
+    name: valkey
+    enabled: true
+    state: started
+
+- name: Valkey through firewalld
+  ansible.posix.firewalld:
+    port: "{{ port_valkey }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+
+- name: redis_exporter (also exports Valkey)
+  ansible.builtin.include_role:
+    name: binary_service
+  vars:
+    svc_name: redis_exporter
+    svc_description: Prometheus exporter for Valkey
+    svc_url: "https://github.com/oliver006/redis_exporter/releases/download/v{{ redis_exporter_version }}/redis_exporter-v{{ redis_exporter_version }}.linux-arm64.tar.gz"
+    svc_archive_dir: "redis_exporter-v{{ redis_exporter_version }}.linux-arm64"
+    svc_args: "-web.listen-address=:{{ port_valkey_exporter }}"
+    svc_port: "{{ port_valkey_exporter }}"
+    svc_env:
+      REDIS_ADDR: "redis://localhost:{{ port_valkey }}"
+      REDIS_PASSWORD: "{{ valkey_password }}"

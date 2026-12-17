@@ -1,0 +1,114 @@
+- name: Java runtime
+  ansible.builtin.dnf:
+    name: "{{ java_package }}"
+    state: present
+
+- name: Controller download cache
+  ansible.builtin.file:
+    path: "{{ download_cache }}"
+    state: directory
+    mode: "0755"
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: Download Tomcat once on the controller
+  ansible.builtin.get_url:
+    url: "{{ tomcat_url }}"
+    dest: "{{ download_cache }}/{{ tomcat_url | basename }}"
+    mode: "0644"
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: tomcat user
+  ansible.builtin.user:
+    name: tomcat
+    system: true
+    shell: /sbin/nologin
+    home: /opt/tomcat
+    create_home: false
+
+- name: Unpack Tomcat
+  ansible.builtin.unarchive:
+    src: "{{ download_cache }}/{{ tomcat_url | basename }}"
+    dest: /opt
+    creates: "/opt/apache-tomcat-{{ tomcat_version }}/bin/catalina.sh"
+
+- name: /opt/tomcat -> current version
+  ansible.builtin.file:
+    src: "/opt/apache-tomcat-{{ tomcat_version }}"
+    dest: /opt/tomcat
+    state: link
+  notify: Restart tomcat
+
+- name: Remove bundled sample/admin webapps (attack surface)
+  ansible.builtin.file:
+    path: "/opt/apache-tomcat-{{ tomcat_version }}/webapps/{{ item }}"
+    state: absent
+  loop: [ROOT, docs, examples, manager, host-manager]
+
+- name: Tomcat owns only its writable directories
+  ansible.builtin.file:
+    path: "/opt/apache-tomcat-{{ tomcat_version }}/{{ item }}"
+    state: directory
+    owner: tomcat
+    group: tomcat
+    mode: "0750"
+  loop: [logs, temp, work, webapps]
+
+- name: Config readable by tomcat
+  ansible.builtin.file:
+    path: "/opt/apache-tomcat-{{ tomcat_version }}/conf"
+    owner: root
+    group: tomcat
+    mode: "0750"
+    recurse: false
+
+- name: server.xml
+  ansible.builtin.template:
+    src: server.xml.j2
+    dest: /opt/tomcat/conf/server.xml
+    owner: root
+    group: tomcat
+    mode: "0640"
+  notify: Restart tomcat
+
+- name: setenv.sh (JVM options)
+  ansible.builtin.template:
+    src: setenv.sh.j2
+    dest: /opt/tomcat/bin/setenv.sh
+    owner: root
+    group: tomcat
+    mode: "0750"
+  notify: Restart tomcat
+
+- name: App config + image directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: tomcat
+    mode: "0750"
+  loop: [/opt/zoo, /opt/zoo/config, /opt/zoo/images]
+
+- name: systemd unit
+  ansible.builtin.template:
+    src: tomcat.service.j2
+    dest: /etc/systemd/system/tomcat.service
+    mode: "0644"
+  notify: Restart tomcat
+
+- name: Tomcat through firewalld
+  ansible.posix.firewalld:
+    port: "{{ port_tomcat }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+
+- name: Tomcat running
+  ansible.builtin.systemd_service:
+    name: tomcat
+    enabled: true
+    daemon_reload: true
+    state: started

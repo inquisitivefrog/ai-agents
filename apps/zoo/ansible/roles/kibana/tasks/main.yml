@@ -1,0 +1,76 @@
+- name: Elastic repo
+  ansible.builtin.include_role:
+    name: elastic_repo
+
+- name: Install Kibana
+  ansible.builtin.dnf:
+    name: kibana
+    state: present
+
+- name: kibana.yml
+  ansible.builtin.template:
+    src: kibana.yml.j2
+    dest: /etc/kibana/kibana.yml
+    owner: root
+    group: kibana
+    mode: "0660"
+  notify: Restart kibana
+
+- name: Node heap cap
+  ansible.builtin.lineinfile:
+    path: /etc/kibana/node.options
+    regexp: '^--max-old-space-size='
+    line: "--max-old-space-size={{ kibana_node_heap_mb }}"
+  notify: Restart kibana
+
+- name: Kibana through firewalld
+  ansible.posix.firewalld:
+    port: "{{ port_kibana }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+
+- name: Kibana running
+  ansible.builtin.systemd_service:
+    name: kibana
+    enabled: true
+    state: started
+
+- name: Apply pending restarts
+  ansible.builtin.meta: flush_handlers
+
+- name: Wait for Kibana
+  ansible.builtin.uri:
+    url: "http://localhost:{{ port_kibana }}/api/status"
+  register: kb_status
+  retries: 30
+  delay: 10
+  until: kb_status.status == 200
+
+- name: Data view for all lab logs
+  ansible.builtin.uri:
+    url: "http://localhost:{{ port_kibana }}/api/data_views/data_view"
+    method: POST
+    headers:
+      kbn-xsrf: "true"
+    body_format: json
+    body:
+      override: true
+      data_view:
+        id: zoo-logs
+        title: "filebeat-*"
+        name: "Zoo lab logs"
+        timeFieldName: "@timestamp"
+  changed_when: false
+
+- name: Make it the default data view
+  ansible.builtin.uri:
+    url: "http://localhost:{{ port_kibana }}/api/data_views/default"
+    method: POST
+    headers:
+      kbn-xsrf: "true"
+    body_format: json
+    body:
+      data_view_id: zoo-logs
+      force: true
+  changed_when: false

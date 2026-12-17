@@ -1,0 +1,42 @@
+- name: Install HAProxy (+ socat for the admin socket)
+  ansible.builtin.dnf:
+    name: [haproxy, socat]
+    state: present
+
+- name: Detect the built-in Prometheus exporter
+  ansible.builtin.shell: "set -o pipefail; haproxy -vv | grep -q PROMEX"
+  args:
+    executable: /bin/bash
+  register: promex
+  changed_when: false
+  failed_when: false
+
+- name: Let HAProxy connect to backend ports (SELinux)
+  ansible.posix.seboolean:
+    name: haproxy_connect_any
+    state: true
+    persistent: true
+
+- name: haproxy.cfg
+  ansible.builtin.template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+    mode: "0644"
+    validate: haproxy -c -f %s
+  vars:
+    haproxy_promex: "{{ promex.rc == 0 }}"
+  notify: Reload haproxy
+
+- name: HAProxy through firewalld
+  ansible.posix.firewalld:
+    port: "{{ item }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+  loop: ["{{ port_http }}", "{{ port_haproxy_stats }}"]
+
+- name: HAProxy running
+  ansible.builtin.systemd_service:
+    name: haproxy
+    enabled: true
+    state: started

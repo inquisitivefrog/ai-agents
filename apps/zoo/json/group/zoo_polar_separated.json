@@ -1,0 +1,155 @@
+[
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Polar Bear",
+        "features": ["Massive white clay fur, dark nose, mature build, calm closed mouth."],
+        "action": "Seated calmly facing forward, no visible teeth, above a red 3D title 'Polar Bear'.",
+        "title": { "text": "Polar Bear", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Walrus",
+        "features": ["Wrinkled brown clay skin, long white tusks, whiskers, mature build, calm closed mouth."],
+        "action": "Resting calmly facing forward, zero aggression, above a red 3D title 'Walrus'.",
+        "title": { "text": "Walrus", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Orca",
+        "features": ["Smooth black-and-white clay body, clear dorsal fin, calm closed mouth."],
+        "action": "Positioned upright in a gentle pose, no teeth, above a red 3D title 'Orca'.",
+        "title": { "text": "Orca", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Wolf",
+        "features": ["Thick grey-white clay coat, pointed ears, mature proportions, calm closed mouth."],
+        "action": "Standing calmly facing forward, no visible teeth, above a red 3D title 'Wolf'.",
+        "title": { "text": "Wolf", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Sea Lion",
+        "features": ["Sleek brown clay body, clear flippers, whiskers, gentle closed mouth."],
+        "action": "Seated upright calmly, approachable expression, above a red 3D title 'Sea Lion'.",
+        "title": { "text": "Sea Lion", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Seal",
+        "features": ["Smooth grey spotted clay body, dark eyes, friendly closed mouth."],
+        "action": "Resting calmly facing forward, no teeth, above a red 3D title 'Seal'.",
+        "title": { "text": "Seal", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Penguin",
+        "features": ["Black-and-white clay plumage, orange beak accents, gentle closed beak."],
+        "action": "Standing upright calmly, mature proportions, above a red 3D title 'Penguin'.",
+        "title": { "text": "Penguin", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Arctic Tern",
+        "features": ["White clay body, black cap, thin wings, closed red-orange beak."],
+        "action": "Perched calmly in profile, mature build, above a red 3D title 'Arctic Tern'.",
+        "title": { "text": "Arctic Tern", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Snowshoe Rabbit",
+        "features": ["White clay coat, long ears, compact fluffy tail, calm closed mouth."],
+        "action": "Seated calmly in three-quarter view, mature build, above a red 3D title 'Snowshoe Rabbit'.",
+        "title": { "text": "Snowshoe Rabbit", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  }
+]

@@ -1,0 +1,22 @@
+# Managed by Ansible (roles/valkey). Cache + live leaderboard for the zoo app; data is disposable.
+bind 0.0.0.0
+port {{ port_valkey }}
+protected-mode yes
+requirepass {{ valkey_password }}
+supervised systemd
+daemonize no
+loglevel notice
+logfile ""
+databases 4
+maxmemory {{ valkey_maxmemory }}
+maxmemory-policy allkeys-lru
+# Snapshot rarely; losing the leaderboard on crash is acceptable (MySQL holds durable totals).
+save 900 1
+dir /var/lib/valkey
+dbfilename dump.rdb
+appendonly no
+tcp-keepalive 60
+timeout 0
+slowlog-log-slower-than 10000
+slowlog-max-len 256
+latency-monitor-threshold 100

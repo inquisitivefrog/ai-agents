@@ -1,0 +1,11 @@
+# Style rules intentionally not enforced in this lab (see docs/decisions/0004-ansible-layout.md):
+# - roles share lab-wide variables from group_vars/all.yml (ports, versions) instead of role-prefixed ones
+# - task names follow the thing they configure (e.g. "server.xml", "tomcat user")
+skip_list:
+  - var-naming[no-role-prefix]
+  - name[casing]
+  - name[template]
+  - yaml[line-length]
+exclude_paths:
+  - .collections/
+  - .cache/

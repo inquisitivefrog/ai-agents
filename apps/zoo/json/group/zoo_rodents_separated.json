@@ -1,0 +1,231 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+  },
+  "shared_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "solid light blue background"
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  },
+  "species_cards": [
+    {
+      "species_id": "beaver",
+      "layer_3_action": {
+        "subject": "Beaver",
+        "features": [
+          "Large grounded brown clay build with dense sculpted fur texture",
+          "Broad, flat, paddle-shaped scaly tail resting visibly beside the body",
+          "Small rounded ears, dark button eyes, and sturdy webbed hind feet",
+          "Calm, gentle expression with a strictly closed mouth and zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Beaver seated upright on the solid light blue background, showcasing its heavy build and broad flat tail with smooth tactile clay textures, positioned above a bright red mixed-case 3D title 'Beaver' centered at the bottom.",
+        "title": {
+          "text": "Beaver",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "raccoon",
+      "layer_3_action": {
+        "subject": "Raccoon",
+        "features": [
+          "Medium grounded build with textured grey-brown sculpted clay fur",
+          "Distinctive black facial eye mask outlined in white fur",
+          "Thick ringed tail with alternating dark charcoal and grey-brown bands",
+          "Dexterous front paws and a friendly, calm closed-mouth expression with zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Raccoon standing alertly in three-quarter profile on the solid light blue background, highlighting its black eye mask and ringed tail with smooth tactile clay textures, positioned above a bright red mixed-case 3D title 'Raccoon' centered at the bottom.",
+        "title": {
+          "text": "Raccoon",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "cottontail_rabbit",
+      "layer_3_action": {
+        "subject": "Cottontail Rabbit",
+        "features": [
+          "Medium-small warm brown-and-tan clay coat with a soft white underbelly",
+          "Long upright ears with subtle inner-ear sculpting and gentle dark eyes",
+          "Round, fluffy white cottontail visible at the rear",
+          "Calm, gentle expression with a strictly closed mouth and zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Cottontail Rabbit seated in three-quarter profile on the solid light blue background, displaying its upright ears and fluffy white tail with smooth tactile clay textures, positioned above a bright red mixed-case 3D title 'Cottontail Rabbit' centered at the bottom.",
+        "title": {
+          "text": "Cottontail Rabbit",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "squirrel",
+      "layer_3_action": {
+        "subject": "Squirrel",
+        "features": [
+          "Agile reddish-grey clay coat with fine sculpted fur strokes and a pale belly",
+          "Large, voluminous curled bushy tail swept upward behind its back",
+          "Alert pointed ears, dark glossy eyes, and small front paws held near its chest",
+          "Friendly, calm expression with a strictly closed mouth and zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Squirrel seated upright on its hind legs on the solid light blue background, showcasing its large curled bushy tail with smooth tactile clay textures, positioned above a bright red mixed-case 3D title 'Squirrel' centered at the bottom.",
+        "title": {
+          "text": "Squirrel",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "gopher",
+      "layer_3_action": {
+        "subject": "Gopher",
+        "features": [
+          "Compact, cylindrical medium-brown clay body built low to the ground",
+          "Very small rounded ears, small dark eyes, and a short thick tapered tail",
+          "Sturdy front paws with sculpted digging claws resting flat",
+          "Gentle, calm expression with a strictly closed mouth and zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Gopher positioned in a natural low stance on the solid light blue background, highlighting its compact build and sturdy paws with smooth tactile clay textures, positioned above a bright red mixed-case 3D title 'Gopher' centered at the bottom.",
+        "title": {
+          "text": "Gopher",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "prairie_dog",
+      "layer_3_action": {
+        "subject": "Prairie Dog",
+        "features": [
+          "Sandy tan clay coat with smooth sculpted fur texture and a lighter belly",
+          "Upright sentinel posture with front paws tucked neatly against the chest",
+          "Short rounded ears set close to the head, large dark eyes, and a slim black-tipped tail",
+          "Calm, attentive expression with a strictly closed mouth and zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Prairie Dog standing upright on its hind legs on the solid light blue background, displaying its alert posture and sandy tan clay textures, positioned above a bright red mixed-case 3D title 'Prairie Dog' centered at the bottom.",
+        "title": {
+          "text": "Prairie Dog",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "porcupine",
+      "layer_3_action": {
+        "subject": "Porcupine",
+        "features": [
+          "Stocky, heavy-set dark brown-and-tan clay body with a rounded back",
+          "Dense coat of individually sculpted blunt quills banded in dark brown and cream",
+          "Small rounded face, dark eyes, short sturdy legs, and a short quill-covered tail",
+          "Gentle, calm expression with a strictly closed mouth and zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Porcupine standing in three-quarter profile on the solid light blue background, showcasing its sculpted blunt quills and stocky silhouette with tactile clay textures, positioned above a bright red mixed-case 3D title 'Porcupine' centered at the bottom.",
+        "title": {
+          "text": "Porcupine",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "field_mouse",
+      "layer_3_action": {
+        "subject": "Field Mouse",
+        "features": [
+          "Delicate warm brown clay coat with a soft cream underside",
+          "Prominent large rounded ears, gentle dark eyes, and fine sculpted whiskers",
+          "Long, slender smooth clay tail curving gracefully beside the body",
+          "Calm, approachable expression with a strictly closed mouth and zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Field Mouse seated in three-quarter profile on the solid light blue background, highlighting its large rounded ears and long slender tail with smooth tactile clay textures, positioned above a bright red mixed-case 3D title 'Field Mouse' centered at the bottom.",
+        "title": {
+          "text": "Field Mouse",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "skunk",
+      "layer_3_action": {
+        "subject": "Skunk",
+        "features": [
+          "Medium-sized jet-black clay body with bold, crisp white dorsal stripes splitting into a V",
+          "Large, fluffy black-and-white plumed tail raised gracefully behind the back",
+          "Tapered snout with a thin white facial stripe, small ears, and calm dark eyes",
+          "Peaceful, friendly expression with a strictly closed mouth and zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Skunk standing in three-quarter profile on the solid light blue background, displaying its bold white dorsal stripes and raised plumed tail with smooth tactile clay textures, positioned above a bright red mixed-case 3D title 'Skunk' centered at the bottom.",
+        "title": {
+          "text": "Skunk",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "muskrat",
+      "layer_3_action": {
+        "subject": "Muskrat",
+        "features": [
+          "Sleek, thick dark brown clay coat with a glossy semi-aquatic sculpted finish",
+          "Long, thin, dark laterally flattened tail curving behind the body",
+          "Rounded head, tiny ears nearly hidden in fur, and calm dark eyes",
+          "Gentle, calm expression with a strictly closed mouth and zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Muskrat seated in three-quarter profile on the solid light blue background, highlighting its sleek dark brown coat and long thin tail with smooth tactile clay textures, positioned above a bright red mixed-case 3D title 'Muskrat' centered at the bottom.",
+        "title": {
+          "text": "Muskrat",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "chipmunk",
+      "layer_3_action": {
+        "subject": "Chipmunk",
+        "features": [
+          "Small, sleek reddish-brown clay body with five dark brown and white longitudinal back stripes",
+          "Distinctive light and dark facial stripes framing gentle dark eyes",
+          "Fluffy medium-length tail held upright in a gentle curve",
+          "Friendly, alert expression with a strictly closed mouth and zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Chipmunk seated in three-quarter profile on the solid light blue background, showcasing its back and facial stripes with smooth tactile clay textures, positioned above a bright red mixed-case 3D title 'Chipmunk' centered at the bottom.",
+        "title": {
+          "text": "Chipmunk",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    }
+  ]
+}

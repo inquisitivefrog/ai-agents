@@ -1,0 +1,5 @@
+- name: Restart tomcat
+  ansible.builtin.systemd_service:
+    name: tomcat
+    daemon_reload: true
+    state: restarted

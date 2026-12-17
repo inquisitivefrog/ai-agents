@@ -1,0 +1,9 @@
+# Installs one release tarball's binary as a systemd service. Required vars:
+#   svc_name, svc_url, svc_archive_dir (top-level dir inside the tarball), svc_binaries (list)
+svc_description: "{{ svc_name }}"
+svc_user: "{{ svc_name }}"
+svc_args: ""
+svc_port: null
+svc_env: {}
+svc_dirs: []
+svc_binaries: ["{{ svc_name }}"]

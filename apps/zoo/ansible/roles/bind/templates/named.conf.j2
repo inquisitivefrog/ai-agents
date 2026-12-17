@@ -1,0 +1,31 @@
+// Managed by Ansible (roles/bind). Authoritative for {{ zoo_domain }}, forwarding resolver for the rest.
+options {
+    directory       "/var/named";
+    pid-file        "/run/named/named.pid";
+    session-keyfile "/run/named/session.key";
+    listen-on port 53 { any; };
+    listen-on-v6 { none; };
+    // localnets = the vzNAT subnet (VMs and the Mac) + loopback
+    allow-query     { localhost; localnets; };
+    allow-recursion { localhost; localnets; };
+    recursion yes;
+    forwarders { {{ upstream_dns }}; };
+    forward only;
+    // Lima's upstream stub resolver does not return DNSSEC records; validation would fail.
+    dnssec-validation no;
+    allow-transfer { none; };
+};
+
+logging {
+    channel default_syslog { syslog daemon; severity info; };
+    category default { default_syslog; };
+    category lame-servers { null; };
+};
+
+zone "{{ zoo_domain }}" IN {
+    type primary;
+    file "{{ zoo_domain }}.zone";
+    allow-update { none; };
+};
+
+include "/etc/named.rfc1912.zones";

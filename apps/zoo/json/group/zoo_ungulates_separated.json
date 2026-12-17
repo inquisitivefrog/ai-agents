@@ -1,0 +1,138 @@
+[
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Bison",
+        "features": ["Massive mature build, thick dark brown shaggy shoulder hump, curved horns, gentle eyes, calm closed mouth."],
+        "action": "Standing calmly facing forward, strictly closed mouth, zero visible teeth or aggression, above a red 3D title 'Bison'.",
+        "title": { "text": "Bison", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Moose",
+        "features": ["Tall mature frame, dark brown clay coat, broad palmate antlers, throat dewlap, calm closed mouth."],
+        "action": "Standing calmly in a slight three-quarter view, strictly closed mouth, no visible teeth, above a red 3D title 'Moose'.",
+        "title": { "text": "Moose", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Elk",
+        "features": ["Grounded mature build, warm tan coat, dark brown neck mane, branched antlers, friendly closed mouth."],
+        "action": "Standing calmly facing forward, strictly closed mouth, zero aggression, above a red 3D title 'Elk'.",
+        "title": { "text": "Elk", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Musk Ox",
+        "features": ["Heavy mature build, long dark brown flowing clay coat, broad curved boss horns, gentle closed mouth."],
+        "action": "Standing calmly facing forward, strictly closed mouth, no visible teeth, above a red 3D title 'Musk Ox'.",
+        "title": { "text": "Musk Ox", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Bighorn Sheep",
+        "features": ["Grounded tan-brown clay coat, large spiraled horns, calm eyes, gentle closed mouth."],
+        "action": "Seated calmly facing forward, strictly closed mouth, no visible teeth, above a red 3D title 'Bighorn Sheep'.",
+        "title": { "text": "Bighorn Sheep", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Mountain Goat",
+        "features": ["Thick white woolly clay coat, short black horns, chin beard, gentle eyes, calm closed mouth."],
+        "action": "Standing calmly facing forward, strictly closed mouth, zero aggression, above a red 3D title 'Mountain Goat'.",
+        "title": { "text": "Mountain Goat", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Pronghorn",
+        "features": ["Slender mature build, tan-and-white coat, distinctive pronged horns, calm closed mouth."],
+        "action": "Standing calmly facing forward, strictly closed mouth, no visible teeth, above a red 3D title 'Pronghorn'.",
+        "title": { "text": "Pronghorn", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Mule Deer",
+        "features": ["Brown-grey clay coat, large ears, forked antlers, gentle eyes, calm closed mouth."],
+        "action": "Seated calmly facing forward, strictly closed mouth, zero aggression, above a red 3D title 'Mule Deer'.",
+        "title": { "text": "Mule Deer", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  }
+]

@@ -1,0 +1,8 @@
+# Rolling deploy of app/target/zoo.war: one Tomcat at a time is drained in HAProxy, updated,
+# health-checked, and put back. Build first: `make build` (or `make deploy`, which does both).
+- name: Rolling deploy of zoo.war
+  hosts: tomcat
+  become: true
+  serial: 1
+  max_fail_percentage: 0
+  roles: [zoo_app]

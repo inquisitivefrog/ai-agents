@@ -1,0 +1,356 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+  },
+  "individual_species_configs": [
+    {
+      "species": "Beluga",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Beluga",
+          "features": [
+            "Smooth, rounded white clay body",
+            "Prominent bulbous melon head",
+            "Gentle dark eyes and subtle dorsal ridge",
+            "Calm, friendly closed-mouth expression with zero visible teeth"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Beluga whale posed gracefully in a calm, approachable stance with a strictly closed mouth and zero aggression cues, centered above a bright red mixed-case 3D title 'Beluga' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Sperm Whale",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Sperm Whale",
+          "features": [
+            "Massive dark slate-grey clay body with mature proportions",
+            "Large, distinctive blocky head",
+            "Subtle sculpted skin folds and ripples along the back",
+            "Calm closed-mouth expression with zero visible teeth"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Sperm Whale posed gracefully in a calm, approachable stance with a strictly closed mouth and zero aggression cues, centered above a bright red mixed-case 3D title 'Sperm Whale' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Octopus",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Octopus",
+          "features": [
+            "Warm terracotta-orange clay body with smooth tactile texture",
+            "Rounded, bulbous mantle",
+            "Gentle, expressive eyes",
+            "Eight curled, sculpted tentacles with neat rows of pale suction cups"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Octopus resting calmly in a grounded, approachable pose with neatly curled tentacles and zero aggression cues, centered above a bright red mixed-case 3D title 'Octopus' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Alaskan King Crab",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Alaskan King Crab",
+          "features": [
+            "Large reddish-orange clay shell with sculpted bumps and subtle spines",
+            "Long, gracefully jointed walking legs",
+            "Calm, resting front claws",
+            "Gentle, approachable dark eyes"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Alaskan King Crab resting peacefully on a subtle clay seabed mound with relaxed claws and zero aggression cues, centered above a bright red mixed-case 3D title 'Alaskan King Crab' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Mussel",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Mussel",
+          "features": [
+            "Smooth, elongated dark blue-black clay bivalve shell",
+            "Subtle concentric growth ridges and soft satin clay sheen",
+            "Neatly closed, symmetrical shell valves"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Mussel resting neatly on a small sandy clay base with a cleanly closed shell, centered above a bright red mixed-case 3D title 'Mussel' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Great White Shark",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Great White Shark",
+          "features": [
+            "Sleek slate-grey upper body and crisp white underbelly",
+            "Distinctive triangular dorsal fin, broad pectoral fins, and crescent tail fin",
+            "Five neat gill slits and calm dark eyes",
+            "Strictly closed mouth with zero visible teeth"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Great White Shark posed gracefully in a calm, approachable stance with a strictly closed mouth, zero visible teeth, and no hunting or aggression cues, centered above a bright red mixed-case 3D title 'Great White Shark' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Blue Fin Tuna",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Blue Fin Tuna",
+          "features": [
+            "Streamlined, torpedo-shaped metallic dark blue back and silver-grey belly",
+            "Row of small yellow finlets leading to a deeply forked crescent tail",
+            "Sculpted pectoral and dorsal fins",
+            "Calm closed-mouth expression and clear round eye"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Blue Fin Tuna posed cleanly in profile with a strictly closed mouth and calm expression, centered above a bright red mixed-case 3D title 'Blue Fin Tuna' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Clam",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Clam",
+          "features": [
+            "Rounded, ribbed tan-and-cream clay bivalve shell",
+            "Distinctive radiating ridges and subtle concentric bands",
+            "Neatly closed, symmetrical shell"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Clam resting peacefully on a small sandy clay base with a neatly closed shell, centered above a bright red mixed-case 3D title 'Clam' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Dolphin",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Dolphin",
+          "features": [
+            "Sleek medium-grey clay body with a lighter pale-grey belly",
+            "Curved falcate dorsal fin, graceful flippers, and horizontal tail flukes",
+            "Slender rostrum (beak) with a friendly, calm closed-mouth expression",
+            "Gentle, bright dark eyes"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Dolphin posed gracefully in a calm, approachable curve with a strictly closed mouth, centered above a bright red mixed-case 3D title 'Dolphin' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Lobster",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Lobster",
+          "features": [
+            "Deep reddish-brown segmented clay exoskeleton",
+            "Two large, distinct front claws resting calmly",
+            "Four pairs of walking legs, long slender antennae, and a fanned tail",
+            "Calm, bead-like dark eyes"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Lobster resting peacefully on a subtle clay seabed mound with relaxed claws and zero aggression cues, centered above a bright red mixed-case 3D title 'Lobster' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Squid",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Squid",
+          "features": [
+            "Slender pinkish-coral clay mantle with soft speckled mottling",
+            "Triangular fins near the tip of the mantle",
+            "Calm, round eyes and neatly trailing arms and feeding tentacles"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Squid poised gracefully in a calm, streamlined stance with neatly arranged tentacles, centered above a bright red mixed-case 3D title 'Squid' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Salmon",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Salmon",
+          "features": [
+            "Sleek silver-blue upper body with a soft rosy-pink lateral stripe",
+            "Subtle dark speckles along the upper back and dorsal fin",
+            "Distinctive small adipose fin and forked tail",
+            "Calm closed-mouth expression and clear eye"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Salmon posed cleanly in profile with a strictly closed mouth and calm expression, centered above a bright red mixed-case 3D title 'Salmon' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    },
+    {
+      "species": "Shrimp",
+      "app_image_config": {
+        "layer_1_style": {
+          "style_id": "STYLE_CLAY_MASTER"
+        },
+        "layer_2_setting": {
+          "mode": "SOLID_CANVAS_FOR_TITLE",
+          "canvas_color": "solid light blue background"
+        },
+        "layer_3_action": {
+          "subject": "Shrimp",
+          "features": [
+            "Curved pinkish-coral segmented translucent-look clay body",
+            "Delicate slender walking legs and swimmerets",
+            "Long, sweeping antennae and small dark eyes",
+            "Fanned tail segments"
+          ],
+          "action": "A balanced 1:1 square solo hero portrait of a mature Shrimp resting gracefully on a subtle sandy clay base with neatly curved posture, centered above a bright red mixed-case 3D title 'Shrimp' at the bottom."
+        },
+        "technical_specs": {
+          "aspect_ratio": "1:1",
+          "resolution": "1024x1024",
+          "framing_preset": "SQUARE_HERO_CARD"
+        }
+      }
+    }
+  ]
+}

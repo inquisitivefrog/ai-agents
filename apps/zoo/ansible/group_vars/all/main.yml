@@ -1,0 +1,62 @@
+# Lab-wide settings. Secrets below are LAB DEFAULTS ONLY - override them with ansible-vault
+# (group_vars/all/vault.yml) before exposing the lab to anything. See docs/decisions/0012-secrets.md.
+
+zoo_domain: zoo.lab
+zoo_timezone: America/Los_Angeles
+
+# Where controller-side downloads are cached (each artifact is fetched once, then pushed to VMs).
+download_cache: "{{ playbook_dir }}/.cache/downloads"
+
+# --- versions (pinned; see docs/decisions/0006-component-versions.md) ---
+java_package: java-25-openjdk-headless
+tomcat_version: "11.0.30"
+kafka_version: "4.4.0"
+kafka_scala_version: "2.13"
+prometheus_version: "3.17.0"
+node_exporter_version: "1.13.1"
+mysqld_exporter_version: "0.21.0"
+redis_exporter_version: "1.100.0"   # scrapes Valkey too (same protocol, redis_* metric names)
+jmx_exporter_version: "1.0.1"
+elastic_major: "9.x"
+mysql_module_stream: "8.4"
+valkey_package: valkey               # Valkey 8.1 from EL9 AppStream; see docs/decisions/0014-valkey-instead-of-redis.md
+
+# --- service ports ---
+port_http: 80
+port_haproxy_stats: 8404
+port_tomcat: 8080
+port_mysql: 3306
+port_valkey: 6379
+port_kafka: 9092
+port_kafka_controller: 9093
+port_prometheus: 9090
+port_grafana: 3000
+port_elasticsearch: 9200
+port_kibana: 5601
+port_node_exporter: 9100
+port_mysqld_exporter: 9104
+port_valkey_exporter: 9121
+port_kafka_jmx_exporter: 7071
+
+# --- lab credentials (override with vault) ---
+mysql_root_password: "zoo-root-lab"
+mysql_zoo_password: "zoo-app-lab"
+mysql_exporter_password: "zoo-exporter-lab"
+valkey_password: "zoo-valkey-lab"
+grafana_admin_password: "zoo-grafana-lab"
+
+# --- sizing (fits the default 11-VM layout on a 24 GB Mac) ---
+tomcat_heap: 768m
+kafka_heap: 512m
+elasticsearch_heap: 1g
+kibana_node_heap_mb: 1024
+mysql_innodb_buffer_pool: 256M
+valkey_maxmemory: 256mb
+prometheus_retention_time: 7d
+prometheus_retention_size: 2GB
+
+# --- app ---
+zoo_war: "{{ playbook_dir }}/../app/target/zoo.war"
+zoo_images_src: "{{ playbook_dir }}/../images/"   # group/ and individual/<area>/ (see ADR 0015)
+zoo_kafka_topic: zoo.site-events
+zoo_kafka_partitions: 3

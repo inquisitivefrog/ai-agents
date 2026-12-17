@@ -1,0 +1,49 @@
+# Managed by Ansible (roles/prometheus). Targets come from the Ansible inventory.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    lab: zoo
+
+rule_files:
+  - /etc/prometheus/zoo-alerts.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:{{ port_prometheus }}"]
+
+  - job_name: node
+    static_configs:
+{% for h in groups['all'] | sort %}
+      - targets: ["{{ h }}.{{ zoo_domain }}:{{ port_node_exporter }}"]
+        labels: {host: "{{ h }}", role: "{{ hostvars[h].group_names | join(',') }}"}
+{% endfor %}
+
+  - job_name: zoo-app
+    metrics_path: /zoo/actuator/prometheus
+    static_configs:
+{% for h in groups['tomcat'] | sort %}
+      - targets: ["{{ h }}.{{ zoo_domain }}:{{ port_tomcat }}"]
+        labels: {host: "{{ h }}"}
+{% endfor %}
+
+  - job_name: haproxy
+    static_configs:
+      - targets: ["lb.{{ zoo_domain }}:{{ port_haproxy_stats }}"]
+
+  - job_name: mysql
+    static_configs:
+      - targets: ["mysql.{{ zoo_domain }}:{{ port_mysqld_exporter }}"]
+
+  - job_name: valkey
+    static_configs:
+      - targets: ["valkey.{{ zoo_domain }}:{{ port_valkey_exporter }}"]
+
+  - job_name: kafka
+    static_configs:
+      - targets: ["kafka.{{ zoo_domain }}:{{ port_kafka_jmx_exporter }}"]
+
+  - job_name: grafana
+    static_configs:
+      - targets: ["grafana.{{ zoo_domain }}:{{ port_grafana }}"]

@@ -1,0 +1,48 @@
+```json
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+  },
+  "app_image_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "solid light blue background"
+    },
+    "layer_3_action": {
+      "subject": "Thirteen animals: Beluga, Sperm Whale, Octopus, Alaskan King Crab, Mussel, Great White Shark, Blue Fin Tuna, Clam, Dolphin, Lobster, Squid, Salmon, and Shrimp",
+      "features": [
+        "Sperm Whale: massive dark slate-grey clay body in the center-back with a large blocky head, subtle sculpted skin folds, mature proportions, and a calm closed-mouth expression with zero visible teeth",
+        "Beluga: smooth, rounded white clay whale positioned in the back-left with a prominent bulbous melon head, gentle dark eyes, and a calm closed-mouth expression",
+        "Great White Shark: sleek grey-and-white clay body positioned in the back-right with a distinct dorsal fin, pectoral fins, gill slits, and a calm, strictly closed mouth with zero visible teeth",
+        "Dolphin: sleek grey clay body positioned in the mid-left with a curved dorsal fin, slender rostrum, and a friendly, calm closed-mouth expression",
+        "Blue Fin Tuna: streamlined dark blue and silver-grey clay fish positioned in the mid-right with small yellow finlets, crescent tail, and a calm closed-mouth expression",
+        "Octopus: warm terracotta-orange clay body seated in the center-midground with a rounded mantle, gentle eyes, and eight curled, sculpted tentacles",
+        "Squid: slender pinkish-coral clay body positioned near the mid-right with triangular mantle fins, trailing tentacles, and a calm expression",
+        "Salmon: sleek silver-blue and rosy-sided clay fish positioned in the front-left midground with subtle dark spots and a calm closed-mouth expression",
+        "Alaskan King Crab: large reddish-orange clay crab resting on the front-left with long jointed legs, sculpted shell bumps, and calm resting claws",
+        "Lobster: deep reddish-brown segmented clay crustacean resting on the front-right with two large front claws, slender antennae, and a fanned tail",
+        "Shrimp: small curved pinkish-coral segmented clay crustacean positioned in the front-right beside the Lobster with delicate legs and slender antennae",
+        "Clam: rounded, ridged tan-and-cream clay bivalve shell resting peacefully in the front-center-left with a neatly closed shell",
+        "Mussel: smooth dark blue-black elongated clay bivalve shell resting neatly in the front-center-right beside the Clam"
+      ],
+      "action": "A balanced 1:1 square group portrait featuring all thirteen marine animals arranged together on the solid light blue background with clear size and silhouette variety from the massive Sperm Whale, Beluga, and Great White Shark down to the smaller Shrimp, Clam, and Mussel. Every mature animal has smooth tactile clay textures and exhibits a calm, gentle, and approachable expression with strictly closed mouths, zero visible teeth, and no aggression, hunting, or bared teeth, positioned above a bright red mixed-case 3D title 'Open Sea' centered at the bottom.",
+      "title": {
+        "text": "Open Sea",
+        "color": "red",
+        "style": "3D mixed-case",
+        "position": "centered at bottom"
+      }
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  }
+}
+
+```

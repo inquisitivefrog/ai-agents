@@ -1,0 +1,41 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+  },
+  "app_image_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "solid light blue background"
+    },
+    "layer_3_action": {
+      "subject": "Nine animals: Polar Bear, Seal, Arctic Tern, Wolf, Snowshoe Rabbit, Orca, Sea Lion, Penguin, and Walrus",
+      "features": [
+        "Polar Bear: Large, central grounded body with massive white clay fur, dark nose, and a calm closed-mouth expression",
+        "Walrus: Large build to the right with thick, wrinkled brown clay skin, long white tusks, whiskers, and a calm closed-mouth expression",
+        "Orca: Standing/seated next to the Walrus with smooth black and white clay body, clear dorsal fin, and a gentle closed mouth",
+        "Wolf: Thick grey-white clay coat standing in the back left with pointed ears, mature proportions, and a calm closed-mouth expression",
+        "Sea Lion: Sleek brown clay body seated next to the Polar Bear with visible flippers and a gentle closed-mouth expression",
+        "Seal: Smooth grey spotted clay body seated in the center next to the Polar Bear with large dark eyes and a friendly closed mouth",
+        "Penguin: Standing in the front right with distinctive black and white clay plumage, orange beak accents, and a gentle closed beak",
+        "Arctic Tern: Small delicate clay bird with a white body, black cap, and thin wings, perched in the background upper left",
+        "Snowshoe Rabbit: Small white clay body seated in the front left corner with long ears, fluffy tail, and a calm expression"
+      ],
+      "action": "A balanced 1:1 square group portrait featuring all nine animals arranged together on the solid light blue background. Each mature animal has smooth tactile clay textures and exhibits a calm, gentle, and approachable expression with strictly closed mouths, zero visible teeth, and no aggression, hunting, or bared teeth. The Polar Bear and Walrus form the central base, flanked by the Seal, Sea Lion, and Wolf, with the smaller Penguin, Rabbit, and Orca filling the sides, and the Tern in the background. The group is positioned above a bright red mixed-case 3D title 'Polar' centered at the bottom. Soft studio lighting with ambient occlusion highlights the clay textures. The composition ensures size and silhouette variety across all nine distinct animals.",
+      "title": {
+        "text": "Polar",
+        "color": "red",
+        "style": "3D mixed-case",
+        "position": "centered at bottom"
+      }
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  }
+}

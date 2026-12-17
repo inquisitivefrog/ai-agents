@@ -1,0 +1,10 @@
+- name: node_exporter on every VM
+  ansible.builtin.include_role:
+    name: binary_service
+  vars:
+    svc_name: node_exporter
+    svc_description: Prometheus node exporter
+    svc_url: "https://github.com/prometheus/node_exporter/releases/download/v{{ node_exporter_version }}/node_exporter-{{ node_exporter_version }}.linux-arm64.tar.gz"
+    svc_archive_dir: "node_exporter-{{ node_exporter_version }}.linux-arm64"
+    svc_args: "--web.listen-address=:{{ port_node_exporter }} --collector.systemd --collector.processes"
+    svc_port: "{{ port_node_exporter }}"

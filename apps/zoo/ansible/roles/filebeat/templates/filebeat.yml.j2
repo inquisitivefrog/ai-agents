@@ -1,0 +1,86 @@
+# Managed by Ansible (roles/filebeat). Every VM ships its journal plus service log files.
+filebeat.inputs:
+  # sshd, haproxy, named, valkey, systemd, kernel ... everything that logs to journald
+  - type: journald
+    id: journald
+{% if 'tomcat' in group_names %}
+  # Zoo app: ECS JSON written by Spring Boot structured logging
+  - type: filestream
+    id: zoo-app
+    paths: [/opt/tomcat/logs/zoo.json]
+    parsers:
+      - ndjson:
+          target: ""
+          overwrite_keys: true
+          expand_keys: true
+          add_error_key: true
+    fields: {log_source: zoo-app}
+    fields_under_root: true
+  - type: filestream
+    id: tomcat-access
+    paths: [/opt/tomcat/logs/localhost_access_log*.txt]
+    fields: {log_source: tomcat-access}
+    fields_under_root: true
+  - type: filestream
+    id: tomcat-catalina
+    paths: [/opt/tomcat/logs/catalina*.log]
+    parsers:
+      - multiline:
+          type: pattern
+          pattern: '^\d{2}-\w{3}-\d{4}'
+          negate: true
+          match: after
+    fields: {log_source: tomcat-catalina}
+    fields_under_root: true
+{% endif %}
+{% if 'mysql' in group_names %}
+  - type: filestream
+    id: mysql
+    paths: [/var/log/mysql/mysqld.log, /var/log/mysql/mysql-slow.log]
+    fields: {log_source: mysql}
+    fields_under_root: true
+{% endif %}
+{% if 'kafka' in group_names %}
+  - type: filestream
+    id: kafka
+    paths: [/var/log/kafka/server.log, /var/log/kafka/controller.log]
+    parsers:
+      - multiline:
+          type: pattern
+          pattern: '^\['
+          negate: true
+          match: after
+    fields: {log_source: kafka}
+    fields_under_root: true
+{% endif %}
+{% if 'elasticsearch' in group_names %}
+  - type: filestream
+    id: elasticsearch
+    paths: [/var/log/elasticsearch/zoo-logs_server.json]
+    parsers:
+      - ndjson:
+          target: elasticsearch
+          add_error_key: true
+    fields: {log_source: elasticsearch}
+    fields_under_root: true
+{% endif %}
+
+fields:
+  zoo_host: {{ inventory_hostname }}
+  zoo_groups: {{ group_names | to_json }}
+fields_under_root: true
+
+processors:
+  - add_host_metadata: {netinfo.enabled: false}
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch.{{ zoo_domain }}:{{ port_elasticsearch }}"]
+
+queue.mem:
+  events: 2048
+  flush.min_events: 512
+  flush.timeout: 2s
+
+logging.level: warning
+logging.to_files: false
+monitoring.enabled: false

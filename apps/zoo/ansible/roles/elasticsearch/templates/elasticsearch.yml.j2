@@ -1,0 +1,18 @@
+# Managed by Ansible (roles/elasticsearch). Single node, lab only (no security - see ADR 0011).
+cluster.name: zoo-logs
+node.name: {{ inventory_hostname }}
+path.data: /var/lib/elasticsearch
+path.logs: /var/log/elasticsearch
+network.host: 0.0.0.0
+http.port: {{ port_elasticsearch }}
+discovery.type: single-node
+
+xpack.security.enabled: false
+xpack.security.enrollment.enabled: false
+xpack.security.http.ssl.enabled: false
+xpack.security.transport.ssl.enabled: false
+xpack.ml.enabled: false
+
+# Lab disks are small; don't stop indexing at 85-90% (logs are disposable).
+cluster.routing.allocation.disk.threshold_enabled: false
+action.destructive_requires_name: true

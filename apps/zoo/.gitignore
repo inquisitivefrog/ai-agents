@@ -1,0 +1,18 @@
+# build
+app/target/
+# terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/.generated/
+# secrets / per-machine state
+infra/.ssh/
+ansible/inventory/hosts.yml
+ansible/.cache/
+ansible/.collections/
+ansible/group_vars/all/vault.yml
+# load test output
+loadtest/results/
+# macOS / tool logs
+.DS_Store
+jmeter.log

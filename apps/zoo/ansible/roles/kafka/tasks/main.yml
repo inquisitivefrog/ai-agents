@@ -1,0 +1,139 @@
+- name: Java runtime
+  ansible.builtin.dnf:
+    name: "{{ java_package }}"
+    state: present
+
+- name: Controller download cache
+  ansible.builtin.file:
+    path: "{{ download_cache }}"
+    state: directory
+    mode: "0755"
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: Download Kafka and the JMX exporter once on the controller
+  ansible.builtin.get_url:
+    url: "{{ item }}"
+    dest: "{{ download_cache }}/{{ item | basename }}"
+    mode: "0644"
+  loop:
+    - "{{ kafka_url }}"
+    - "{{ jmx_exporter_url }}"
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: kafka user
+  ansible.builtin.user:
+    name: kafka
+    system: true
+    shell: /sbin/nologin
+    home: /var/lib/kafka
+    create_home: false
+
+- name: Unpack Kafka
+  ansible.builtin.unarchive:
+    src: "{{ download_cache }}/{{ kafka_url | basename }}"
+    dest: /opt
+    creates: "/opt/kafka_{{ kafka_scala_version }}-{{ kafka_version }}/bin/kafka-server-start.sh"
+
+- name: /opt/kafka -> current version
+  ansible.builtin.file:
+    src: "/opt/kafka_{{ kafka_scala_version }}-{{ kafka_version }}"
+    dest: /opt/kafka
+    state: link
+  notify: Restart kafka
+
+- name: Data, log and exporter directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: kafka
+    group: kafka
+    mode: "0750"
+  loop: [/var/lib/kafka, /var/lib/kafka/data, /var/log/kafka, /opt/jmx_exporter]
+
+- name: JMX exporter agent
+  ansible.builtin.copy:
+    src: "{{ download_cache }}/{{ jmx_exporter_url | basename }}"
+    dest: /opt/jmx_exporter/jmx_prometheus_javaagent.jar
+    mode: "0644"
+  notify: Restart kafka
+
+- name: JMX exporter rules
+  ansible.builtin.template:
+    src: jmx-exporter.yml.j2
+    dest: /opt/jmx_exporter/kafka.yml
+    mode: "0644"
+  notify: Restart kafka
+
+- name: Broker + controller config (KRaft combined mode)
+  ansible.builtin.template:
+    src: server.properties.j2
+    dest: /etc/kafka-server.properties
+    owner: root
+    group: kafka
+    mode: "0640"
+  notify: Restart kafka
+
+- name: Cluster id (generated once)
+  ansible.builtin.shell: |
+    set -o pipefail
+    [ -s /var/lib/kafka/cluster-id ] || /opt/kafka/bin/kafka-storage.sh random-uuid > /var/lib/kafka/cluster-id
+    cat /var/lib/kafka/cluster-id
+  args:
+    executable: /bin/bash
+  register: kafka_cluster_id
+  changed_when: false
+
+- name: Format storage (first run only)
+  ansible.builtin.command: >
+    /opt/kafka/bin/kafka-storage.sh format
+    -t {{ kafka_cluster_id.stdout | trim }}
+    -c /etc/kafka-server.properties
+  args:
+    creates: /var/lib/kafka/data/meta.properties
+  become: true
+  become_user: kafka
+
+- name: systemd unit
+  ansible.builtin.template:
+    src: kafka.service.j2
+    dest: /etc/systemd/system/kafka.service
+    mode: "0644"
+  notify: Restart kafka
+
+- name: Kafka through firewalld
+  ansible.posix.firewalld:
+    port: "{{ item }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+  loop: ["{{ port_kafka }}", "{{ port_kafka_jmx_exporter }}"]
+
+- name: Kafka running
+  ansible.builtin.systemd_service:
+    name: kafka
+    enabled: true
+    daemon_reload: true
+    state: started
+
+- name: Apply pending restarts before creating topics
+  ansible.builtin.meta: flush_handlers
+
+- name: Wait for the broker
+  ansible.builtin.wait_for:
+    port: "{{ port_kafka }}"
+    timeout: 120
+
+- name: Zoo topics
+  ansible.builtin.command: >
+    /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:{{ port_kafka }}
+    --create --if-not-exists --topic {{ zoo_kafka_topic }}
+    --partitions {{ zoo_kafka_partitions }} --replication-factor 1
+  register: topic
+  changed_when: "'Created topic' in topic.stdout"
+  retries: 10
+  delay: 6
+  until: topic.rc == 0

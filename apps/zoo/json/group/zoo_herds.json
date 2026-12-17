@@ -1,0 +1,33 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+  },
+  "app_image_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "solid light blue background"
+    },
+    "layer_3_action": {
+      "subject": "Seven animals: Elephant, Giraffe, Wildebeest, Zebra, Springbok, Hippo, and Crocodile",
+      "features": [
+        "Elephant: central grounded body with large ears, smooth grey clay texture, curved tusks, and a calm closed-mouth expression",
+        "Giraffe: tall in the back left with patterned tan-and-brown coat, ossicones, and a gentle closed mouth",
+        "Wildebeest: stocky brown build on the left with curved horns, dark mane, and a calm closed-mouth expression",
+        "Hippo: sturdy grey-brown body seated in the front-center with rounded ears, wide snout, and a gentle closed mouth",
+        "Zebra: black-and-white striped coat standing on the right with a calm, friendly closed-mouth expression",
+        "Springbok: slender tan-and-white antelope standing on the far right with curved horns and a gentle expression",
+        "Crocodile: resting low in the front right with textured green clay scales, a strictly closed mouth, and zero visible teeth"
+      ],
+      "action": "A balanced 1:1 square group portrait with clear size and silhouette variety across all seven animals. Calm, gentle, approachable expressions with strictly closed mouths, zero visible teeth, and no aggression, hunting, or bared teeth, above a red mixed-case 3D title 'Herds' centered at the bottom."
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  }
+}

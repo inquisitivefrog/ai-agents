@@ -1,0 +1,105 @@
+- name: Enable the MySQL {{ mysql_module_stream }} AppStream module
+  ansible.builtin.command: "dnf -y module enable mysql:{{ mysql_module_stream }}"
+  register: mysql_module
+  changed_when: "'Enabling module streams' in mysql_module.stdout"
+
+- name: Install MySQL server and the Python driver Ansible needs
+  ansible.builtin.dnf:
+    name: [mysql-server, python3-PyMySQL]
+    state: present
+
+- name: Zoo tuning
+  ansible.builtin.template:
+    src: zoo.cnf.j2
+    dest: /etc/my.cnf.d/zoo.cnf
+    mode: "0644"
+  notify: Restart mysqld
+
+- name: mysqld running
+  ansible.builtin.systemd_service:
+    name: mysqld
+    enabled: true
+    state: started
+
+- name: Root password (first run uses the passwordless socket login)
+  ansible.mysql.mysql_user:
+    name: root
+    host: localhost
+    password: "{{ mysql_root_password }}"
+    check_implicit_admin: true
+    login_unix_socket: /var/lib/mysql/mysql.sock
+  no_log: true
+
+- name: Root client credentials for later tasks
+  ansible.builtin.template:
+    src: root.my.cnf.j2
+    dest: /root/.my.cnf
+    mode: "0600"
+  no_log: true
+
+- name: Zoo database
+  ansible.mysql.mysql_db:
+    name: zoo
+    encoding: utf8mb4
+    collation: utf8mb4_0900_ai_ci
+    login_unix_socket: /var/lib/mysql/mysql.sock
+
+- name: Application user (schema is managed by the app via Flyway)
+  ansible.mysql.mysql_user:
+    name: zoo
+    host: "%"
+    password: "{{ mysql_zoo_password }}"
+    priv: "zoo.*:ALL"
+    login_unix_socket: /var/lib/mysql/mysql.sock
+  no_log: true
+
+- name: Exporter user
+  ansible.mysql.mysql_user:
+    name: exporter
+    host: localhost
+    password: "{{ mysql_exporter_password }}"
+    priv: "*.*:PROCESS,REPLICATION CLIENT,SELECT"
+    resource_limits:
+      MAX_USER_CONNECTIONS: 3
+    login_unix_socket: /var/lib/mysql/mysql.sock
+  no_log: true
+
+- name: MySQL through firewalld
+  ansible.posix.firewalld:
+    port: "{{ port_mysql }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+
+- name: mysqld_exporter system user
+  ansible.builtin.user:
+    name: mysqld_exporter
+    system: true
+    shell: /sbin/nologin
+    create_home: false
+
+- name: mysqld_exporter credentials
+  ansible.builtin.copy:
+    dest: /etc/mysqld_exporter.cnf
+    content: |
+      [client]
+      user=exporter
+      password={{ mysql_exporter_password }}
+      socket=/var/lib/mysql/mysql.sock
+    owner: mysqld_exporter
+    group: mysqld_exporter
+    mode: "0600"
+  no_log: true
+  register: exporter_cnf
+
+- name: mysqld_exporter
+  ansible.builtin.include_role:
+    name: binary_service
+  vars:
+    svc_name: mysqld_exporter
+    svc_description: Prometheus MySQL exporter
+    svc_url: "https://github.com/prometheus/mysqld_exporter/releases/download/v{{ mysqld_exporter_version }}/mysqld_exporter-{{ mysqld_exporter_version }}.linux-arm64.tar.gz"
+    svc_archive_dir: "mysqld_exporter-{{ mysqld_exporter_version }}.linux-arm64"
+    svc_args: "--config.my-cnf=/etc/mysqld_exporter.cnf --web.listen-address=:{{ port_mysqld_exporter }}"
+    svc_port: "{{ port_mysqld_exporter }}"
+    svc_force_restart: "{{ exporter_cnf.changed }}"

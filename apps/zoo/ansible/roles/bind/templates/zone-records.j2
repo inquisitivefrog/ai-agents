@@ -1,0 +1,16 @@
+; hosts
+{% for h in groups['all'] | sort %}
+{{ '%-16s' | format(h) }} IN A     {{ hostvars[h].ansible_host }}
+{% endfor %}
+; service names (one per single-host Ansible group), so configs never hard-code VM names
+{% for g in groups | sort if g not in ['all', 'ungrouped'] and groups[g] | length == 1 and g not in groups['all'] %}
+{{ '%-16s' | format(g) }} IN CNAME {{ groups[g][0] }}
+{% endfor %}
+; friendly aliases
+{% if 'lb' in groups %}
+{{ '%-16s' | format('www') }} IN CNAME {{ groups['lb'][0] }}
+{{ '%-16s' | format('zoo') }} IN CNAME {{ groups['lb'][0] }}
+{% endif %}
+{% if 'elasticsearch' in groups %}
+{{ '%-16s' | format('es') }} IN CNAME {{ groups['elasticsearch'][0] }}
+{% endif %}

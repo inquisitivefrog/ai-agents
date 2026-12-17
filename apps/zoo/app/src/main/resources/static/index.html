@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riverbend Zoo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f2e7; color: #24301c; }
+    header { padding: 16px 24px; background: #2d3b24; color: #fff; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 20px; margin: 0 16px 0 0; }
+    button, select { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #8a9a7b; }
+    main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr); gap: 16px; padding: 16px 24px; }
+    #map img { width: 100%; height: auto; border-radius: 12px; background: #fff; }
+    aside { background: #fff; border-radius: 12px; padding: 16px; max-height: calc(100vh - 120px); overflow: auto; }
+    #seen img, #group img { width: 100%; border-radius: 8px; }
+    details { margin: 6px 0; }
+    summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+    .exhibits button { display: block; width: 100%; margin: 3px 0; text-align: left; background: #f3f6ef; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+    td, th { padding: 3px 4px; text-align: right; border-bottom: 1px solid #eee; }
+    td:first-child, th:first-child { text-align: left; }
+    code { font-size: 12px; }
+    #stage { margin-bottom: 12px; }
+    #stage h4 { margin: 4px 0 8px; }
+    #stage .kind { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #6b7360; }
+    #stage img { width: 100%; border-radius: 10px; }
+    .walk { display: flex; gap: 8px; margin: 8px 0; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Riverbend Zoo</h1>
+  <button id="buy">Buy child ticket</button>
+  <label>Favorite animals <select id="fav"><option value="">(none)</option></select></label>
+  <span id="ticket"></span>
+</header>
+<main>
+  <section id="map"><img alt="Zoo map" src="api/map"></section>
+  <aside>
+    <h3>Walk the trail</h3>
+    <p>Buy a ticket, then follow the trail: each area shows its sign as you enter, and each exhibit shows
+      its animal when you tap your ticket.</p>
+    <div class="walk"><button id="next">Next stop ▶</button><button id="auto">Auto walk</button></div>
+    <div id="stage"></div>
+    <details><summary>Jump to an exhibit</summary><div id="areas"></div></details>
+    <h3>Popular animal types</h3>
+    <table id="types"><thead><tr><th>Type</th><th>Visits / exhibit</th><th>Favorite picks</th></tr></thead><tbody></tbody></table>
+  </aside>
+</main>
+<script>
+  let ticket = null;
+  let steps = [];        // the trail: an area step when entering an area, then one step per exhibit
+  let pos = -1;
+  let timer = null;
+  const $ = (id) => document.getElementById(id);
+  const types = {};
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+  async function load() {
+    for (const t of await (await fetch('api/animal-types')).json()) {
+      types[t.type] = t;
+      const o = document.createElement('option'); o.value = t.type; o.textContent = t.label; $('fav').append(o);
+    }
+    const byType = {};
+    const sites = (await (await fetch('api/sites')).json()).sort((a, b) => a.trailOrder - b.trailOrder);
+    for (const s of sites) {
+      if (!steps.length || steps[steps.length - 1].type !== s.animalType) steps.push({area: true, type: s.animalType});
+      steps.push({area: false, type: s.animalType, site: s});
+      (byType[s.animalType] ??= []).push(s);
+    }
+    for (const [type, sites] of Object.entries(byType)) {
+      const d = document.createElement('details');
+      d.dataset.type = type;
+      d.innerHTML = `<summary style="color:${types[type].color}">${esc(types[type].label)} (${sites.length})</summary>`;
+      const list = document.createElement('div'); list.className = 'exhibits';
+      for (const s of sites) {
+        const b = document.createElement('button');
+        b.textContent = `${s.trailOrder}. ${s.name}`;
+        b.onclick = () => visit(s);
+        list.append(b);
+      }
+      d.append(list);
+      $('areas').append(d);
+    }
+    refreshTypes();
+  }
+
+  async function refreshTypes() {
+    const rows = await (await fetch('api/stats/types')).json();
+    $('types').querySelector('tbody').innerHTML = rows.map(r =>
+      `<tr><td>${esc(r.label)}</td><td>${r.visitsPerExhibit.toFixed(1)}</td><td>${r.favoriteSelections}</td></tr>`).join('');
+  }
+
+  $('buy').onclick = async () => {
+    const r = await fetch('api/tickets', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({type: 'CHILD'})});
+    ticket = (await r.json()).id;
+    $('ticket').innerHTML = `ticket <code>${esc(ticket)}</code>`;
+  };
+
+  $('fav').onchange = () => {
+    const fav = $('fav').value;
+    const q = new URLSearchParams();
+    if (fav) q.set('favorite', fav);
+    if (ticket) q.set('ticket', ticket);
+    $('map').querySelector('img').src = 'api/map?' + q;
+    if (fav) showArea(fav);
+    setTimeout(refreshTypes, 500);
+  };
+
+  // entering an area: show its group image (not counted)
+  function showArea(type) {
+    const t = types[type];
+    const n = steps.filter(s => !s.area && s.type === type).length;
+    $('stage').innerHTML = `<div class="kind">Now entering</div><h4 style="color:${t.color}">${esc(t.label)} · ${n} exhibits</h4>`
+      + `<img src="${t.imageUrl}" alt="${esc(t.label)}">`;
+  }
+
+  // entering an exhibit: the station senses the ticket (READ++) and returns the animal's image
+  async function visit(site) {
+    if (!ticket) { $('stage').textContent = 'Buy a ticket first.'; return false; }
+    const r = await fetch(`api/sites/${site.code}/visit?ticket=${ticket}`);
+    if (!r.ok) { $('stage').textContent = `Station rejected ticket (${r.status})`; return false; }
+    const url = URL.createObjectURL(await r.blob());
+    const name = r.headers.get('X-Zoo-Animal-Name');
+    $('stage').innerHTML = `<div class="kind">Exhibit ${site.trailOrder} · ${esc(types[site.animalType].label)}</div>`
+      + `<h4>${esc(site.name)}${name ? ' · meet ' + esc(name) : ' (empty exhibit)'}</h4><img src="${url}" alt="${esc(site.name)}">`;
+    setTimeout(refreshTypes, 500);
+    return true;
+  }
+
+  async function next() {
+    if (!ticket) { $('stage').textContent = 'Buy a ticket first.'; stopAuto(); return; }
+    pos = (pos + 1) % steps.length;
+    const step = steps[pos];
+    if (step.area) showArea(step.type); else if (!(await visit(step.site))) stopAuto();
+  }
+  function stopAuto() { clearInterval(timer); timer = null; $('auto').textContent = 'Auto walk'; }
+  $('next').onclick = () => { stopAuto(); next(); };
+  $('auto').onclick = () => {
+    if (timer) return stopAuto();
+    $('auto').textContent = 'Stop'; next(); timer = setInterval(next, 2500);
+  };
+
+  load();
+</script>
+</body>
+</html>

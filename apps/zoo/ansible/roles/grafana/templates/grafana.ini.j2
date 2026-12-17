@@ -1,0 +1,30 @@
+; Managed by Ansible (roles/grafana)
+[server]
+http_port = {{ port_grafana }}
+domain = grafana.{{ zoo_domain }}
+root_url = http://grafana.{{ zoo_domain }}:{{ port_grafana }}/
+
+[security]
+admin_user = admin
+admin_password = {{ grafana_admin_password }}
+disable_gravatar = true
+
+[auth.anonymous]
+; read-only dashboards without login (lab convenience; SRE agents read via the API)
+enabled = true
+org_role = Viewer
+
+[users]
+allow_sign_up = false
+
+[analytics]
+reporting_enabled = false
+check_for_updates = false
+check_for_plugin_updates = false
+
+[log]
+mode = console
+level = warn
+
+[metrics]
+enabled = true

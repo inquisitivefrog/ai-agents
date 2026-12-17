@@ -1,0 +1,383 @@
+[
+  {
+    "species": "Bald Eagle",
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": {
+        "style_id": "STYLE_CLAY_MASTER"
+      },
+      "layer_2_setting": {
+        "mode": "SOLID_CANVAS_FOR_TITLE",
+        "canvas_color": "solid light blue background"
+      },
+      "layer_3_action": {
+        "subject": "Bald Eagle",
+        "features": [
+          "Grounded mature eagle build with smooth tactile dark brown clay body plumage",
+          "Crisp white hand-sculpted clay head and neck feathers",
+          "Sharp, large yellow hooked clay beak and intense yellow eyes",
+          "Sturdy yellow legs with sculpted talons gripping a textured rock",
+          "Calm, alert expression with a strictly closed beak"
+        ],
+        "action": "A balanced 1:1 square solo hero portrait of a mature Bald Eagle perched calmly in three-quarter profile facing right on a subtle sandstone clay rock base, with a closed beak, centered above a red mixed-case 3D title 'Bald Eagle' at the bottom.",
+        "title": {
+          "text": "Bald Eagle",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      },
+      "technical_specs": {
+        "aspect_ratio": "1:1",
+        "resolution": "1024x1024",
+        "framing_preset": "SQUARE_HERO_CARD"
+      }
+    }
+  },
+  {
+    "species": "Great Horned Owl",
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": {
+        "style_id": "STYLE_CLAY_MASTER"
+      },
+      "layer_2_setting": {
+        "mode": "SOLID_CANVAS_FOR_TITLE",
+        "canvas_color": "solid light blue background"
+      },
+      "layer_3_action": {
+        "subject": "Great Horned Owl",
+        "features": [
+          "Stocky, mature owl proportions with detailed brown, tan, and dark barred clay feathering",
+          "Prominent, distinct feathered ear tufts and wide facial discs",
+          "Large, calm round yellow eyes with dark pupils",
+          "Small dark hooked beak tightly closed",
+          "Thick feathered legs and talons resting firmly on a rocky clay outcrop"
+        ],
+        "action": "A balanced 1:1 square solo hero portrait of a mature Great Horned Owl perched calmly facing directly forward on a subtle textured rocky clay base, alert and peaceful, centered above a red mixed-case 3D title 'Great Horned Owl' at the bottom.",
+        "title": {
+          "text": "Great Horned Owl",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      },
+      "technical_specs": {
+        "aspect_ratio": "1:1",
+        "resolution": "1024x1024",
+        "framing_preset": "SQUARE_HERO_CARD"
+      }
+    }
+  },
+  {
+    "species": "Golden Eagle",
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": {
+        "style_id": "STYLE_CLAY_MASTER"
+      },
+      "layer_2_setting": {
+        "mode": "SOLID_CANVAS_FOR_TITLE",
+        "canvas_color": "solid light blue background"
+      },
+      "layer_3_action": {
+        "subject": "Golden Eagle",
+        "features": [
+          "Large, powerful mature eagle build with rich dark brown clay feathering",
+          "Golden-brown nape and crown plumage with fine sculpted details",
+          "Strong dark hooked bill with yellow cere, and observant dark eyes",
+          "Heavy feathered trousers and yellow talons clutching natural rock",
+          "Calm, regal posture with a strictly closed beak"
+        ],
+        "action": "A balanced 1:1 square solo hero portrait of a mature Golden Eagle perched calmly in profile facing left on a subtle sandstone clay rock base, centered above a red mixed-case 3D title 'Golden Eagle' at the bottom.",
+        "title": {
+          "text": "Golden Eagle",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      },
+      "technical_specs": {
+        "aspect_ratio": "1:1",
+        "resolution": "1024x1024",
+        "framing_preset": "SQUARE_HERO_CARD"
+      }
+    }
+  },
+  {
+    "species": "Turkey Vulture",
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": {
+        "style_id": "STYLE_CLAY_MASTER"
+      },
+      "layer_2_setting": {
+        "mode": "SOLID_CANVAS_FOR_TITLE",
+        "canvas_color": "solid light blue background"
+      },
+      "layer_3_action": {
+        "subject": "Turkey Vulture",
+        "features": [
+          "Distinctive bare, wrinkled reddish-pink clay head and neck with pale hooked bill",
+          "Heavy, dark charcoal and brownish-black clay plumage with layered feathers",
+          "Characteristic slightly hunched mature posture",
+          "Pale pinkish-grey legs and talons gripping a low rock outcrop",
+          "Quiet, calm expression with closed beak"
+        ],
+        "action": "A balanced 1:1 square solo hero portrait of a mature Turkey Vulture perched calmly in three-quarter profile facing right on a subtle sandy rock base, centered above a red mixed-case 3D title 'Turkey Vulture' at the bottom.",
+        "title": {
+          "text": "Turkey Vulture",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      },
+      "technical_specs": {
+        "aspect_ratio": "1:1",
+        "resolution": "1024x1024",
+        "framing_preset": "SQUARE_HERO_CARD"
+      }
+    }
+  },
+  {
+    "species": "Snowy Owl",
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": {
+        "style_id": "STYLE_CLAY_MASTER"
+      },
+      "layer_2_setting": {
+        "mode": "SOLID_CANVAS_FOR_TITLE",
+        "canvas_color": "solid light blue background"
+      },
+      "layer_3_action": {
+        "subject": "Snowy Owl",
+        "features": [
+          "Rounded, stocky mature owl build in pure white tactile clay",
+          "Subtle dark speckling and horizontal barred patterns across the wings and body",
+          "Luminous bright yellow eyes and small dark beak resting downward",
+          "Thickly feathered white feet and dark talons resting on a rock ledge",
+          "Calm, serene forward-facing expression"
+        ],
+        "action": "A balanced 1:1 square solo hero portrait of a mature Snowy Owl perched calmly facing forward on a subtle snowy/sandy rock clay base, centered above a red mixed-case 3D title 'Snowy Owl' at the bottom.",
+        "title": {
+          "text": "Snowy Owl",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      },
+      "technical_specs": {
+        "aspect_ratio": "1:1",
+        "resolution": "1024x1024",
+        "framing_preset": "SQUARE_HERO_CARD"
+      }
+    }
+  },
+  {
+    "species": "Red Kite",
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": {
+        "style_id": "STYLE_CLAY_MASTER"
+      },
+      "layer_2_setting": {
+        "mode": "SOLID_CANVAS_FOR_TITLE",
+        "canvas_color": "solid light blue background"
+      },
+      "layer_3_action": {
+        "subject": "Red Kite",
+        "features": [
+          "Slender, elegant build with rich rufous and reddish-brown clay plumage",
+          "Pale, finely streaked greyish-buff head with pale yellow eyes",
+          "Slightly hooked bill with yellow cere, and long angled tail",
+          "Yellow legs and small sharp talons gripping a rocky outcrop with deadwood",
+          "Alert, peaceful posture with a tightly closed beak"
+        ],
+        "action": "A balanced 1:1 square solo hero portrait of a mature Red Kite perched calmly in three-quarter profile facing left on a subtle sandstone clay base, centered above a red mixed-case 3D title 'Red Kite' at the bottom.",
+        "title": {
+          "text": "Red Kite",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      },
+      "technical_specs": {
+        "aspect_ratio": "1:1",
+        "resolution": "1024x1024",
+        "framing_preset": "SQUARE_HERO_CARD"
+      }
+    }
+  },
+  {
+    "species": "Red-tailed Hawk",
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": {
+        "style_id": "STYLE_CLAY_MASTER"
+      },
+      "layer_2_setting": {
+        "mode": "SOLID_CANVAS_FOR_TITLE",
+        "canvas_color": "solid light blue background"
+      },
+      "layer_3_action": {
+        "subject": "Red-tailed Hawk",
+        "features": [
+          "Stocky, mature hawk proportions with warm brown clay feathering on the upperparts",
+          "Distinctive brick-red / rufous tail with a dark subterminal band",
+          "Pale belly with a speckled dark belly band",
+          "Hooked beak with yellow cere and keen hazel-brown eyes",
+          "Strong yellow legs and talons grasping a textured rock ledge"
+        ],
+        "action": "A balanced 1:1 square solo hero portrait of a mature Red-tailed Hawk perched calmly in three-quarter profile facing left on a subtle sandy rock base, centered above a red mixed-case 3D title 'Red-tailed Hawk' at the bottom.",
+        "title": {
+          "text": "Red-tailed Hawk",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      },
+      "technical_specs": {
+        "aspect_ratio": "1:1",
+        "resolution": "1024x1024",
+        "framing_preset": "SQUARE_HERO_CARD"
+      }
+    }
+  },
+  {
+    "species": "Barn Owl",
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": {
+        "style_id": "STYLE_CLAY_MASTER"
+      },
+      "layer_2_setting": {
+        "mode": "SOLID_CANVAS_FOR_TITLE",
+        "canvas_color": "solid light blue background"
+      },
+      "layer_3_action": {
+        "subject": "Barn Owl",
+        "features": [
+          "Elegant, heart-shaped white facial disc outlined in warm buff clay",
+          "Delicate golden-tan and buff clay plumage with fine speckled and dotted patterns",
+          "Soft, pale underparts and small dark eyes with a gentle expression",
+          "Long, slender pale feathered legs and talons clutching a small natural branch on rock",
+          "Strictly closed beak, perched calmly upright"
+        ],
+        "action": "A balanced 1:1 square solo hero portrait of a mature Barn Owl perched peacefully facing slightly forward on a subtle sandy clay rock and branch base, centered above a red mixed-case 3D title 'Barn Owl' at the bottom.",
+        "title": {
+          "text": "Barn Owl",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      },
+      "technical_specs": {
+        "aspect_ratio": "1:1",
+        "resolution": "1024x1024",
+        "framing_preset": "SQUARE_HERO_CARD"
+      }
+    }
+  },
+  {
+    "species": "American Kestrel",
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": {
+        "style_id": "STYLE_CLAY_MASTER"
+      },
+      "layer_2_setting": {
+        "mode": "SOLID_CANVAS_FOR_TITLE",
+        "canvas_color": "solid light blue background"
+      },
+      "layer_3_action": {
+        "subject": "American Kestrel",
+        "features": [
+          "Compact, mature falcon proportions with rich slate-blue and warm rufous clay plumage",
+          "Distinctive blue-grey head with rufous crown and vertical black facial 'mustache' markings",
+          "Finely spotted warm breast and barred tail",
+          "Short hooked dark beak with yellow cere, and dark alert eyes",
+          "Small, delicate yellow legs and talons perched on a small rocky pedestal"
+        ],
+        "action": "A balanced 1:1 square solo hero portrait of a mature American Kestrel perched calmly in three-quarter profile facing left on a subtle small rock clay base, centered above a red mixed-case 3D title 'American Kestrel' at the bottom.",
+        "title": {
+          "text": "American Kestrel",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      },
+      "technical_specs": {
+        "aspect_ratio": "1:1",
+        "resolution": "1024x1024",
+        "framing_preset": "SQUARE_HERO_CARD"
+      }
+    }
+  },
+  {
+    "species": "Peregrine Falcon",
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting and ambient occlusion."
+    },
+    "app_image_config": {
+      "layer_1_style": {
+        "style_id": "STYLE_CLAY_MASTER"
+      },
+      "layer_2_setting": {
+        "mode": "SOLID_CANVAS_FOR_TITLE",
+        "canvas_color": "solid light blue background"
+      },
+      "layer_3_action": {
+        "subject": "Peregrine Falcon",
+        "features": [
+          "Sleek, aerodynamic mature falcon build with dark slate-grey and blue-grey clay plumage",
+          "Distinctive dark 'helmet' and broad dark mustache/malar stripe on the face",
+          "Finely barred off-white and pale buff underparts",
+          "Yellow eye-ring, yellow cere, and sharp hooked bill",
+          "Sturdy bright yellow legs and talons firmly gripping a rock ledge",
+          "Calm, alert, non-aggressive posture with tightly closed beak"
+        ],
+        "action": "A balanced 1:1 square solo hero portrait of a mature Peregrine Falcon perched calmly facing slightly left on a subtle sandstone clay rock base, centered above a red mixed-case 3D title 'Peregrine Falcon' at the bottom.",
+        "title": {
+          "text": "Peregrine Falcon",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      },
+      "technical_specs": {
+        "aspect_ratio": "1:1",
+        "resolution": "1024x1024",
+        "framing_preset": "SQUARE_HERO_CARD"
+      }
+    }
+  }
+]

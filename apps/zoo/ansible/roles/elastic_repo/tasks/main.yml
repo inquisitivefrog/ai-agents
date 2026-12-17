@@ -1,0 +1,13 @@
+- name: Elastic signing key
+  ansible.builtin.rpm_key:
+    key: https://artifacts.elastic.co/GPG-KEY-elasticsearch
+    state: present
+
+- name: Elastic {{ elastic_major }} repository
+  ansible.builtin.yum_repository:
+    name: elastic
+    description: Elastic {{ elastic_major }} packages
+    baseurl: "https://artifacts.elastic.co/packages/{{ elastic_major }}/yum"
+    gpgcheck: true
+    gpgkey: https://artifacts.elastic.co/GPG-KEY-elasticsearch
+    enabled: true

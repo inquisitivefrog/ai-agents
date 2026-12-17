@@ -1,0 +1,23 @@
+# Managed by Ansible (roles/kafka). Single-node KRaft: this process is both broker and controller.
+process.roles=broker,controller
+node.id=1
+controller.quorum.voters=1@{{ inventory_hostname }}.{{ zoo_domain }}:{{ port_kafka_controller }}
+controller.listener.names=CONTROLLER
+listeners=PLAINTEXT://0.0.0.0:{{ port_kafka }},CONTROLLER://{{ inventory_hostname }}.{{ zoo_domain }}:{{ port_kafka_controller }}
+advertised.listeners=PLAINTEXT://kafka.{{ zoo_domain }}:{{ port_kafka }}
+listener.security.protocol.map=PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+inter.broker.listener.name=PLAINTEXT
+
+log.dirs=/var/lib/kafka/data
+num.partitions={{ zoo_kafka_partitions }}
+default.replication.factor=1
+offsets.topic.replication.factor=1
+transaction.state.log.replication.factor=1
+transaction.state.log.min.isr=1
+auto.create.topics.enable=false
+
+log.retention.hours={{ kafka_log_retention_hours }}
+log.segment.bytes=134217728
+log.retention.check.interval.ms=300000
+num.network.threads=2
+num.io.threads=4

@@ -1,0 +1,21 @@
+# Managed by Ansible (roles/grafana)
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus.{{ zoo_domain }}:{{ port_prometheus }}
+    isDefault: true
+    jsonData:
+      timeInterval: 15s
+  - name: Zoo logs
+    uid: zoo-logs
+    type: elasticsearch
+    access: proxy
+    url: http://elasticsearch.{{ zoo_domain }}:{{ port_elasticsearch }}
+    jsonData:
+      index: "filebeat-*"
+      timeField: "@timestamp"
+      logMessageField: message
+      logLevelField: log.level

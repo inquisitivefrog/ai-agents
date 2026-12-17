@@ -1,0 +1,22 @@
+- name: NetworkManager must not rewrite resolv.conf
+  ansible.builtin.copy:
+    dest: /etc/NetworkManager/conf.d/90-zoo-dns.conf
+    content: |
+      [main]
+      dns=none
+    mode: "0644"
+  notify: Reload NetworkManager
+
+- name: Apply NetworkManager change before rewriting resolv.conf
+  ansible.builtin.meta: flush_handlers
+
+- name: Resolve via the lab DNS VM (upstream kept as fallback)
+  ansible.builtin.template:
+    src: resolv.conf.j2
+    dest: /etc/resolv.conf
+    mode: "0644"
+    follow: true
+
+- name: Lab names resolve
+  ansible.builtin.command: "getent hosts {{ groups['dns'][0] }}.{{ zoo_domain }}"
+  changed_when: false

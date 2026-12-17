@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1130" viewBox="0 0 1620 1130" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Zoo map">
+<title>Riverbend Zoo visitor map - highlighting Big Cats</title>
+<defs>
+  <pattern id="grass" width="24" height="24" patternUnits="userSpaceOnUse">
+    <rect width="24" height="24" fill="#dcebc9"/>
+    <path d="M4 18 l2 -5 l2 5 M15 9 l2 -5 l2 5" stroke="#c4dbab" stroke-width="1.2" fill="none"/>
+  </pattern>
+  <radialGradient id="water" cx="50%" cy="45%" r="60%">
+    <stop offset="0" stop-color="#bfe0f2"/><stop offset="1" stop-color="#7fb5d9"/>
+  </radialGradient>
+  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="6" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1620" height="1130" fill="#f6f2e7"/>
+<text x="40" y="48" font-size="32" font-weight="700" fill="#2d3b24">Riverbend Zoo</text>
+<text x="40" y="78" font-size="17" fill="#55604c">Your favorite: Big Cats - 6 exhibits highlighted</text>
+<circle cx="600" cy="60" r="10" fill="#d97706" stroke="#f59e0b" stroke-width="4"/>
+<text x="614" y="65" font-size="14" fill="#3b4433" font-weight="700">Big Cats</text>
+<circle cx="696" cy="60" r="8" fill="#7c3aed"/>
+<text x="710" y="65" font-size="14" fill="#3b4433">Primates</text>
+<circle cx="791" cy="60" r="8" fill="#ca8a04"/>
+<text x="805" y="65" font-size="14" fill="#3b4433">Herds</text>
+<circle cx="862" cy="60" r="8" fill="#92400e"/>
+<text x="876" y="65" font-size="14" fill="#3b4433">Ungulates</text>
+<circle cx="966" cy="60" r="8" fill="#be185d"/>
+<text x="980" y="65" font-size="14" fill="#3b4433">Raptors</text>
+<circle cx="1053" cy="60" r="8" fill="#0e7490"/>
+<text x="1067" y="65" font-size="14" fill="#3b4433">Polar</text>
+<circle cx="1124" cy="60" r="8" fill="#1d4ed8"/>
+<text x="1138" y="65" font-size="14" fill="#3b4433">Open Sea</text>
+<circle cx="1220" cy="60" r="8" fill="#4d7c0f"/>
+<text x="1234" y="65" font-size="14" fill="#3b4433">Rodents</text>
+<rect x="40" y="110" width="1540" height="930" rx="38" fill="url(#grass)" stroke="#5f7f4f" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round"/>
+<ellipse cx="810" cy="665" rx="250" ry="125" fill="url(#water)" stroke="#6aa2c8" stroke-width="3"/>
+<path d="M730 695 q40 -14 80 0 q40 14 80 0" stroke="#e9f5fb" stroke-width="2" fill="none" opacity="0.8"/>
+<text x="810" y="661" font-size="20" font-style="italic" fill="#2f5f80" text-anchor="middle">Central Lake</text>
+<circle cx="1149.5" cy="736.6" r="10.5" fill="#6a9455" opacity="0.9"/>
+<circle cx="1146.4" cy="733.5" r="4.7" fill="#9cc386" opacity="0.7"/>
+<circle cx="737.3" cy="470.6" r="13.5" fill="#7fa766" opacity="0.9"/>
+<circle cx="733.2" cy="466.6" r="6.1" fill="#9cc386" opacity="0.7"/>
+<circle cx="598.0" cy="855.3" r="11.3" fill="#7fa766" opacity="0.9"/>
+<circle cx="594.6" cy="851.9" r="5.1" fill="#9cc386" opacity="0.7"/>
+<circle cx="1102.4" cy="972.7" r="12.4" fill="#6a9455" opacity="0.9"/>
+<circle cx="1098.7" cy="969.0" r="5.6" fill="#9cc386" opacity="0.7"/>
+<circle cx="916.9" cy="461.2" r="15.0" fill="#7fa766" opacity="0.9"/>
+<circle cx="912.4" cy="456.7" r="6.7" fill="#9cc386" opacity="0.7"/>
+<circle cx="439.5" cy="472.7" r="8.9" fill="#6a9455" opacity="0.9"/>
+<circle cx="436.9" cy="470.0" r="4.0" fill="#9cc386" opacity="0.7"/>
+<circle cx="1271.2" cy="687.8" r="11.7" fill="#6a9455" opacity="0.9"/>
+<circle cx="1267.7" cy="684.3" r="5.3" fill="#9cc386" opacity="0.7"/>
+<circle cx="460.3" cy="550.1" r="9.1" fill="#7fa766" opacity="0.9"/>
+<circle cx="457.6" cy="547.4" r="4.1" fill="#9cc386" opacity="0.7"/>
+<circle cx="1028.2" cy="813.6" r="15.2" fill="#7fa766" opacity="0.9"/>
+<circle cx="1023.6" cy="809.0" r="6.8" fill="#9cc386" opacity="0.7"/>
+<circle cx="487.6" cy="676.6" r="10.9" fill="#6a9455" opacity="0.9"/>
+<circle cx="484.4" cy="673.3" r="4.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="621.8" cy="514.4" r="10.7" fill="#6a9455" opacity="0.9"/>
+<circle cx="618.6" cy="511.2" r="4.8" fill="#9cc386" opacity="0.7"/>
+<circle cx="655.6" cy="915.4" r="15.3" fill="#6a9455" opacity="0.9"/>
+<circle cx="651.0" cy="910.8" r="6.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="485.0" cy="987.3" r="15.2" fill="#6a9455" opacity="0.9"/>
+<circle cx="480.5" cy="982.8" r="6.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="89.5" cy="401.3" r="12.5" fill="#6a9455" opacity="0.9"/>
+<circle cx="85.7" cy="397.6" r="5.6" fill="#9cc386" opacity="0.7"/>
+<circle cx="1090.9" cy="624.7" r="8.9" fill="#7fa766" opacity="0.9"/>
+<circle cx="1088.2" cy="622.1" r="4.0" fill="#9cc386" opacity="0.7"/>
+<circle cx="1050.3" cy="756.9" r="12.7" fill="#6a9455" opacity="0.9"/>
+<circle cx="1046.5" cy="753.0" r="5.7" fill="#9cc386" opacity="0.7"/>
+<circle cx="452.2" cy="982.7" r="11.2" fill="#7fa766" opacity="0.9"/>
+<circle cx="448.9" cy="979.3" r="5.0" fill="#9cc386" opacity="0.7"/>
+<circle cx="712.9" cy="966.9" r="15.1" fill="#6a9455" opacity="0.9"/>
+<circle cx="708.4" cy="962.3" r="6.8" fill="#9cc386" opacity="0.7"/>
+<circle cx="603.3" cy="784.9" r="14.8" fill="#6a9455" opacity="0.9"/>
+<circle cx="598.9" cy="780.4" r="6.7" fill="#9cc386" opacity="0.7"/>
+<circle cx="817.5" cy="216.7" r="12.1" fill="#7fa766" opacity="0.9"/>
+<circle cx="813.9" cy="213.0" r="5.4" fill="#9cc386" opacity="0.7"/>
+<circle cx="1146.4" cy="835.1" r="14.6" fill="#7fa766" opacity="0.9"/>
+<circle cx="1142.0" cy="830.7" r="6.6" fill="#9cc386" opacity="0.7"/>
+<circle cx="427.2" cy="169.5" r="9.2" fill="#7fa766" opacity="0.9"/>
+<circle cx="424.4" cy="166.8" r="4.1" fill="#9cc386" opacity="0.7"/>
+<circle cx="554.2" cy="769.1" r="11.1" fill="#6a9455" opacity="0.9"/>
+<circle cx="550.9" cy="765.8" r="5.0" fill="#9cc386" opacity="0.7"/>
+<circle cx="649.5" cy="537.9" r="9.5" fill="#7fa766" opacity="0.9"/>
+<circle cx="646.7" cy="535.0" r="4.3" fill="#9cc386" opacity="0.7"/>
+<circle cx="1073.2" cy="884.7" r="14.3" fill="#6a9455" opacity="0.9"/>
+<circle cx="1068.9" cy="880.4" r="6.4" fill="#9cc386" opacity="0.7"/>
+<circle cx="86.4" cy="392.3" r="10.6" fill="#7fa766" opacity="0.9"/>
+<circle cx="83.2" cy="389.2" r="4.8" fill="#9cc386" opacity="0.7"/>
+<circle cx="1149.5" cy="659.7" r="14.5" fill="#7fa766" opacity="0.9"/>
+<circle cx="1145.1" cy="655.4" r="6.5" fill="#9cc386" opacity="0.7"/>
+<circle cx="1008.3" cy="515.9" r="12.9" fill="#7fa766" opacity="0.9"/>
+<circle cx="1004.5" cy="512.0" r="5.8" fill="#9cc386" opacity="0.7"/>
+<circle cx="803.7" cy="289.1" r="12.0" fill="#7fa766" opacity="0.9"/>
+<circle cx="800.1" cy="285.5" r="5.4" fill="#9cc386" opacity="0.7"/>
+<circle cx="757.9" cy="911.8" r="11.7" fill="#7fa766" opacity="0.9"/>
+<circle cx="754.4" cy="908.3" r="5.3" fill="#9cc386" opacity="0.7"/>
+<circle cx="517.1" cy="698.0" r="12.5" fill="#7fa766" opacity="0.9"/>
+<circle cx="513.3" cy="694.2" r="5.6" fill="#9cc386" opacity="0.7"/>
+<circle cx="144.0" cy="689.1" r="13.1" fill="#6a9455" opacity="0.9"/>
+<circle cx="140.1" cy="685.1" r="5.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="1107.2" cy="480.8" r="11.6" fill="#6a9455" opacity="0.9"/>
+<circle cx="1103.7" cy="477.3" r="5.2" fill="#9cc386" opacity="0.7"/>
+<circle cx="717.0" cy="886.4" r="8.1" fill="#6a9455" opacity="0.9"/>
+<circle cx="714.5" cy="884.0" r="3.6" fill="#9cc386" opacity="0.7"/>
+<circle cx="827.0" cy="352.4" r="13.1" fill="#6a9455" opacity="0.9"/>
+<circle cx="823.0" cy="348.5" r="5.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="1168.7" cy="515.3" r="12.1" fill="#6a9455" opacity="0.9"/>
+<circle cx="1165.0" cy="511.6" r="5.4" fill="#9cc386" opacity="0.7"/>
+<circle cx="1146.1" cy="729.8" r="14.7" fill="#6a9455" opacity="0.9"/>
+<circle cx="1141.7" cy="725.4" r="6.6" fill="#9cc386" opacity="0.7"/>
+<circle cx="569.9" cy="774.1" r="13.9" fill="#7fa766" opacity="0.9"/>
+<circle cx="565.8" cy="770.0" r="6.2" fill="#9cc386" opacity="0.7"/>
+<circle cx="497.1" cy="599.0" r="11.4" fill="#7fa766" opacity="0.9"/>
+<circle cx="493.6" cy="595.6" r="5.1" fill="#9cc386" opacity="0.7"/>
+<circle cx="522.9" cy="623.5" r="13.3" fill="#6a9455" opacity="0.9"/>
+<circle cx="518.9" cy="619.5" r="6.0" fill="#9cc386" opacity="0.7"/>
+<circle cx="960.5" cy="956.8" r="15.7" fill="#7fa766" opacity="0.9"/>
+<circle cx="955.8" cy="952.1" r="7.1" fill="#9cc386" opacity="0.7"/>
+<circle cx="1137.9" cy="435.4" r="11.4" fill="#6a9455" opacity="0.9"/>
+<circle cx="1134.4" cy="432.0" r="5.1" fill="#9cc386" opacity="0.7"/>
+<circle cx="213.6" cy="672.8" r="15.4" fill="#6a9455" opacity="0.9"/>
+<circle cx="209.0" cy="668.1" r="6.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="1045.0" cy="783.8" r="9.2" fill="#6a9455" opacity="0.9"/>
+<circle cx="1042.3" cy="781.0" r="4.1" fill="#9cc386" opacity="0.7"/>
+<circle cx="158.3" cy="415.3" r="13.1" fill="#7fa766" opacity="0.9"/>
+<circle cx="154.4" cy="411.3" r="5.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="1485.1" cy="393.8" r="13.0" fill="#6a9455" opacity="0.9"/>
+<circle cx="1481.2" cy="389.9" r="5.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="296.0" cy="687.1" r="11.7" fill="#7fa766" opacity="0.9"/>
+<circle cx="292.4" cy="683.6" r="5.3" fill="#9cc386" opacity="0.7"/>
+<circle cx="1128.0" cy="839.8" r="8.7" fill="#6a9455" opacity="0.9"/>
+<circle cx="1125.4" cy="837.2" r="3.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="775.9" cy="920.4" r="11.9" fill="#6a9455" opacity="0.9"/>
+<circle cx="772.4" cy="916.8" r="5.3" fill="#9cc386" opacity="0.7"/>
+<circle cx="833.1" cy="461.1" r="13.1" fill="#6a9455" opacity="0.9"/>
+<circle cx="829.2" cy="457.2" r="5.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="824.9" cy="185.7" r="13.1" fill="#7fa766" opacity="0.9"/>
+<circle cx="821.0" cy="181.8" r="5.9" fill="#9cc386" opacity="0.7"/>
+<circle cx="465.6" cy="505.7" r="14.7" fill="#7fa766" opacity="0.9"/>
+<circle cx="461.2" cy="501.3" r="6.6" fill="#9cc386" opacity="0.7"/>
+<circle cx="578.2" cy="808.0" r="13.4" fill="#6a9455" opacity="0.9"/>
+<circle cx="574.2" cy="804.0" r="6.0" fill="#9cc386" opacity="0.7"/>
+<circle cx="802.6" cy="339.8" r="15.0" fill="#6a9455" opacity="0.9"/>
+<circle cx="798.1" cy="335.2" r="6.8" fill="#9cc386" opacity="0.7"/>
+<circle cx="919.6" cy="976.9" r="8.1" fill="#7fa766" opacity="0.9"/>
+<circle cx="917.2" cy="974.5" r="3.6" fill="#9cc386" opacity="0.7"/>
+<circle cx="1332.0" cy="1009.7" r="13.3" fill="#6a9455" opacity="0.9"/>
+<circle cx="1328.0" cy="1005.8" r="6.0" fill="#9cc386" opacity="0.7"/>
+<circle cx="1149.4" cy="569.4" r="10.2" fill="#7fa766" opacity="0.9"/>
+<circle cx="1146.4" cy="566.3" r="4.6" fill="#9cc386" opacity="0.7"/>
+<circle cx="774.7" cy="857.5" r="10.3" fill="#7fa766" opacity="0.9"/>
+<circle cx="771.6" cy="854.4" r="4.7" fill="#9cc386" opacity="0.7"/>
+<circle cx="468.7" cy="675.1" r="11.8" fill="#7fa766" opacity="0.9"/>
+<circle cx="465.1" cy="671.5" r="5.3" fill="#9cc386" opacity="0.7"/>
+<circle cx="888.5" cy="913.9" r="14.3" fill="#7fa766" opacity="0.9"/>
+<circle cx="884.2" cy="909.6" r="6.4" fill="#9cc386" opacity="0.7"/>
+<circle cx="228.7" cy="990.7" r="13.8" fill="#6a9455" opacity="0.9"/>
+<circle cx="224.6" cy="986.5" r="6.2" fill="#9cc386" opacity="0.7"/>
+<circle cx="136.9" cy="993.9" r="15.1" fill="#7fa766" opacity="0.9"/>
+<circle cx="132.3" cy="989.4" r="6.8" fill="#9cc386" opacity="0.7"/>
+<circle cx="855.4" cy="456.0" r="12.3" fill="#6a9455" opacity="0.9"/>
+<circle cx="851.7" cy="452.3" r="5.5" fill="#9cc386" opacity="0.7"/>
+<circle cx="1040.1" cy="486.3" r="10.2" fill="#7fa766" opacity="0.9"/>
+<circle cx="1037.0" cy="483.2" r="4.6" fill="#9cc386" opacity="0.7"/>
+<circle cx="909.6" cy="924.9" r="13.6" fill="#7fa766" opacity="0.9"/>
+<circle cx="905.5" cy="920.8" r="6.1" fill="#9cc386" opacity="0.7"/>
+<circle cx="406.2" cy="926.1" r="12.3" fill="#7fa766" opacity="0.9"/>
+<circle cx="402.5" cy="922.4" r="5.5" fill="#9cc386" opacity="0.7"/>
+<circle cx="627.5" cy="494.3" r="8.5" fill="#7fa766" opacity="0.9"/>
+<circle cx="625.0" cy="491.8" r="3.8" fill="#9cc386" opacity="0.7"/>
+<circle cx="1081.4" cy="826.6" r="13.0" fill="#6a9455" opacity="0.9"/>
+<circle cx="1077.5" cy="822.7" r="5.8" fill="#9cc386" opacity="0.7"/>
+<circle cx="1135.4" cy="749.4" r="13.6" fill="#7fa766" opacity="0.9"/>
+<circle cx="1131.3" cy="745.3" r="6.1" fill="#9cc386" opacity="0.7"/>
+<circle cx="327.4" cy="1002.3" r="10.8" fill="#6a9455" opacity="0.9"/>
+<circle cx="324.2" cy="999.0" r="4.9" fill="#9cc386" opacity="0.7"/>
+<path d="M415.0 835.0 L356.0 835.0" stroke="#e2cfa6" stroke-width="12" stroke-linecap="round"/>
+<path d="M415.0 545.0 L356.0 545.0" stroke="#e2cfa6" stroke-width="12" stroke-linecap="round"/>
+<path d="M415.0 395.0 L356.0 350.0" stroke="#e2cfa6" stroke-width="12" stroke-linecap="round"/>
+<path d="M610.0 395.0 L610.0 350.0" stroke="#e2cfa6" stroke-width="12" stroke-linecap="round"/>
+<path d="M1010.0 395.0 L1010.0 350.0" stroke="#e2cfa6" stroke-width="12" stroke-linecap="round"/>
+<path d="M1205.0 395.0 L1264.0 350.0" stroke="#e2cfa6" stroke-width="12" stroke-linecap="round"/>
+<path d="M1205.0 545.0 L1264.0 545.0" stroke="#e2cfa6" stroke-width="12" stroke-linecap="round"/>
+<path d="M1205.0 835.0 L1264.0 835.0" stroke="#e2cfa6" stroke-width="12" stroke-linecap="round"/>
+<path d="M810.0 1040.0 C678.3 1040.0 480.8 917.5 415.0 835.0 C349.2 752.5 415.0 618.3 415.0 545.0 C415.0 471.7 382.5 420.0 415.0 395.0 C447.5 370.0 510.8 395.0 610.0 395.0 C709.2 395.0 910.8 395.0 1010.0 395.0 C1109.2 395.0 1172.5 370.0 1205.0 395.0 C1237.5 420.0 1205.0 471.7 1205.0 545.0 C1205.0 618.3 1270.8 752.5 1205.0 835.0 C1139.2 917.5 941.7 1040.0 810.0 1040.0 Z" fill="none" stroke="#b79f74" stroke-width="26" stroke-linejoin="round" opacity="0.55"/>
+<path d="M810.0 1040.0 C678.3 1040.0 480.8 917.5 415.0 835.0 C349.2 752.5 415.0 618.3 415.0 545.0 C415.0 471.7 382.5 420.0 415.0 395.0 C447.5 370.0 510.8 395.0 610.0 395.0 C709.2 395.0 910.8 395.0 1010.0 395.0 C1109.2 395.0 1172.5 370.0 1205.0 395.0 C1237.5 420.0 1205.0 471.7 1205.0 545.0 C1205.0 618.3 1270.8 752.5 1205.0 835.0 C1139.2 917.5 941.7 1040.0 810.0 1040.0 Z" fill="none" stroke="#e2cfa6" stroke-width="20" stroke-linejoin="round"/>
+<path id="trail" d="M810.0 1040.0 C678.3 1040.0 480.8 917.5 415.0 835.0 C349.2 752.5 415.0 618.3 415.0 545.0 C415.0 471.7 382.5 420.0 415.0 395.0 C447.5 370.0 510.8 395.0 610.0 395.0 C709.2 395.0 910.8 395.0 1010.0 395.0 C1109.2 395.0 1172.5 370.0 1205.0 395.0 C1237.5 420.0 1205.0 471.7 1205.0 545.0 C1205.0 618.3 1270.8 752.5 1205.0 835.0 C1139.2 917.5 941.7 1040.0 810.0 1040.0 Z" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="8 9"/>
+<path d="M-7 -6 L7 0 L-7 6 z" fill="#8a6d3b" transform="translate(587.8 968.4) rotate(-151.1)"/>
+<path d="M-7 -6 L7 0 L-7 6 z" fill="#8a6d3b" transform="translate(390.3 686.6) rotate(-81.2)"/>
+<path d="M-7 -6 L7 0 L-7 6 z" fill="#8a6d3b" transform="translate(402.8 451.9) rotate(-99.2)"/>
+<path d="M-7 -6 L7 0 L-7 6 z" fill="#8a6d3b" transform="translate(487.5 385.6) rotate(5.5)"/>
+<path d="M-7 -6 L7 0 L-7 6 z" fill="#8a6d3b" transform="translate(810.0 395.0) rotate(0.0)"/>
+<path d="M-7 -6 L7 0 L-7 6 z" fill="#8a6d3b" transform="translate(1132.5 385.6) rotate(-5.5)"/>
+<path d="M-7 -6 L7 0 L-7 6 z" fill="#8a6d3b" transform="translate(1217.2 451.9) rotate(99.2)"/>
+<path d="M-7 -6 L7 0 L-7 6 z" fill="#8a6d3b" transform="translate(1229.7 686.6) rotate(81.2)"/>
+<path d="M-7 -6 L7 0 L-7 6 z" fill="#8a6d3b" transform="translate(1032.2 968.4) rotate(151.1)"/>
+<g transform="translate(810 1040)">
+  <rect x="-62" y="-14" width="124" height="28" rx="6" fill="#7a5230"/>
+  <rect x="-70" y="-30" width="16" height="44" fill="#5c3c22"/><rect x="54" y="-30" width="16" height="44" fill="#5c3c22"/>
+  <text y="5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">MAIN ENTRANCE</text>
+  <text y="34" font-size="13" fill="#5c3c22" text-anchor="middle">Tickets &amp; zoo map</text>
+</g>
+<g transform="translate(810 1006)">
+  <path d="M0 0 C-14 -18 -14 -34 0 -34 C14 -34 14 -18 0 0z" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+  <circle cy="-24" r="5" fill="#fff"/>
+  <text x="14" y="-22" font-size="13" font-weight="700" fill="#b91c1c">You are here</text>
+</g>
+<g transform="translate(1545 62)" opacity="0.85">
+  <circle r="26" fill="#fffdf5" stroke="#8b8b7a" stroke-width="2"/>
+  <path d="M0 -20 L6 0 L0 20 L-6 0z" fill="#8b8b7a"/><path d="M0 -20 L6 0 L-6 0z" fill="#b91c1c"/>
+  <text x="34" y="5" font-size="13" font-weight="700" fill="#444">N</text>
+</g>
+<g class="area highlighted" data-type="BIG_CATS">
+  <rect x="56" y="726" width="328" height="218" rx="24" fill="none" stroke="#f59e0b" stroke-width="7" filter="url(#glow)"/>
+  <circle cx="415.0" cy="835.0" r="20" fill="#fbbf24" fill-opacity="0.35">
+    <animate attributeName="r" values="18;32;18" dur="1.8s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0.5;0.05;0.5" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="60" y="730" width="320" height="210" rx="20" fill="#fffdf6" fill-opacity="0.88" stroke="#d97706" stroke-width="2.5"/>
+  <rect x="60" y="730" width="320" height="40" rx="20" fill="#d97706" fill-opacity="0.16"/>
+  <text x="78" y="757" font-size="20" font-weight="700" fill="#d97706">★ Big Cats</text>
+  <text x="362" y="756" font-size="13" fill="#5b6152" text-anchor="end">6 exhibits</text>
+  <g class="exhibit" data-site="black-panther"><circle cx="84" cy="790" r="9.5" fill="#d97706"/><text x="84" y="794" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="99" y="795" font-size="13" fill="#24301c">Black Panther</text></g>
+  <g class="exhibit" data-site="tiger"><circle cx="84" cy="811" r="9.5" fill="#d97706"/><text x="84" y="815" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">2</text><text x="99" y="816" font-size="13" fill="#24301c">Tiger</text></g>
+  <g class="exhibit" data-site="lion"><circle cx="84" cy="832" r="9.5" fill="#d97706"/><text x="84" y="836" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text><text x="99" y="837" font-size="13" fill="#24301c">Lion</text></g>
+  <g class="exhibit" data-site="cougar"><circle cx="234" cy="790" r="9.5" fill="#d97706"/><text x="234" y="794" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">4</text><text x="249" y="795" font-size="13" fill="#24301c">Cougar</text></g>
+  <g class="exhibit" data-site="lynx"><circle cx="234" cy="811" r="9.5" fill="#d97706"/><text x="234" y="815" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5</text><text x="249" y="816" font-size="13" fill="#24301c">Lynx</text></g>
+  <g class="exhibit" data-site="ocelot"><circle cx="234" cy="832" r="9.5" fill="#d97706"/><text x="234" y="836" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">6</text><text x="249" y="837" font-size="13" fill="#24301c">Ocelot</text></g>
+  <circle cx="415.0" cy="835.0" r="11" fill="#d97706" stroke="#fff" stroke-width="3"/>
+</g>
+<g class="area" data-type="PRIMATES" opacity="0.35">
+  <rect x="60" y="440" width="320" height="210" rx="20" fill="#fffdf6" fill-opacity="0.88" stroke="#7c3aed" stroke-width="2.5"/>
+  <rect x="60" y="440" width="320" height="40" rx="20" fill="#7c3aed" fill-opacity="0.16"/>
+  <text x="78" y="467" font-size="20" font-weight="700" fill="#7c3aed">Primates</text>
+  <text x="362" y="466" font-size="13" fill="#5b6152" text-anchor="end">6 exhibits</text>
+  <g class="exhibit" data-site="chimpanzee"><circle cx="84" cy="500" r="9.5" fill="#7c3aed"/><text x="84" y="504" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">7</text><text x="99" y="505" font-size="13" fill="#24301c">Chimpanzee</text></g>
+  <g class="exhibit" data-site="mandrill"><circle cx="84" cy="521" r="9.5" fill="#7c3aed"/><text x="84" y="525" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">8</text><text x="99" y="526" font-size="13" fill="#24301c">Mandrill</text></g>
+  <g class="exhibit" data-site="gorilla"><circle cx="84" cy="542" r="9.5" fill="#7c3aed"/><text x="84" y="546" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">9</text><text x="99" y="547" font-size="13" fill="#24301c">Gorilla</text></g>
+  <g class="exhibit" data-site="baboon"><circle cx="234" cy="500" r="9.5" fill="#7c3aed"/><text x="234" y="504" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">10</text><text x="249" y="505" font-size="13" fill="#24301c">Baboon</text></g>
+  <g class="exhibit" data-site="orangutan"><circle cx="234" cy="521" r="9.5" fill="#7c3aed"/><text x="234" y="525" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">11</text><text x="249" y="526" font-size="13" fill="#24301c">Orangutan</text></g>
+  <g class="exhibit" data-site="spider-monkey"><circle cx="234" cy="542" r="9.5" fill="#7c3aed"/><text x="234" y="546" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">12</text><text x="249" y="547" font-size="13" fill="#24301c">Spider Monkey</text></g>
+  <circle cx="415.0" cy="545.0" r="11" fill="#7c3aed" stroke="#fff" stroke-width="3"/>
+</g>
+<g class="area" data-type="HERDS" opacity="0.35">
+  <rect x="60" y="140" width="320" height="210" rx="20" fill="#fffdf6" fill-opacity="0.88" stroke="#ca8a04" stroke-width="2.5"/>
+  <rect x="60" y="140" width="320" height="40" rx="20" fill="#ca8a04" fill-opacity="0.16"/>
+  <text x="78" y="167" font-size="20" font-weight="700" fill="#ca8a04">Herds</text>
+  <text x="362" y="166" font-size="13" fill="#5b6152" text-anchor="end">7 exhibits</text>
+  <g class="exhibit" data-site="elephant"><circle cx="84" cy="200" r="9.5" fill="#ca8a04"/><text x="84" y="204" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">13</text><text x="99" y="205" font-size="13" fill="#24301c">Elephant</text></g>
+  <g class="exhibit" data-site="giraffe"><circle cx="84" cy="221" r="9.5" fill="#ca8a04"/><text x="84" y="225" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">14</text><text x="99" y="226" font-size="13" fill="#24301c">Giraffe</text></g>
+  <g class="exhibit" data-site="wildebeest"><circle cx="84" cy="242" r="9.5" fill="#ca8a04"/><text x="84" y="246" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">15</text><text x="99" y="247" font-size="13" fill="#24301c">Wildebeest</text></g>
+  <g class="exhibit" data-site="zebra"><circle cx="84" cy="263" r="9.5" fill="#ca8a04"/><text x="84" y="267" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">16</text><text x="99" y="268" font-size="13" fill="#24301c">Zebra</text></g>
+  <g class="exhibit" data-site="springbok"><circle cx="234" cy="200" r="9.5" fill="#ca8a04"/><text x="234" y="204" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">17</text><text x="249" y="205" font-size="13" fill="#24301c">Springbok</text></g>
+  <g class="exhibit" data-site="hippo"><circle cx="234" cy="221" r="9.5" fill="#ca8a04"/><text x="234" y="225" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">18</text><text x="249" y="226" font-size="13" fill="#24301c">Hippo</text></g>
+  <g class="exhibit" data-site="crocodile"><circle cx="234" cy="242" r="9.5" fill="#ca8a04"/><text x="234" y="246" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">19</text><text x="249" y="247" font-size="13" fill="#24301c">Crocodile</text></g>
+  <circle cx="415.0" cy="395.0" r="11" fill="#ca8a04" stroke="#fff" stroke-width="3"/>
+</g>
+<g class="area" data-type="UNGULATES" opacity="0.35">
+  <rect x="450" y="140" width="320" height="210" rx="20" fill="#fffdf6" fill-opacity="0.88" stroke="#92400e" stroke-width="2.5"/>
+  <rect x="450" y="140" width="320" height="40" rx="20" fill="#92400e" fill-opacity="0.16"/>
+  <text x="468" y="167" font-size="20" font-weight="700" fill="#92400e">Ungulates</text>
+  <text x="752" y="166" font-size="13" fill="#5b6152" text-anchor="end">8 exhibits</text>
+  <g class="exhibit" data-site="bison"><circle cx="474" cy="200" r="9.5" fill="#92400e"/><text x="474" y="204" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">20</text><text x="489" y="205" font-size="13" fill="#24301c">Bison</text></g>
+  <g class="exhibit" data-site="moose"><circle cx="474" cy="221" r="9.5" fill="#92400e"/><text x="474" y="225" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">21</text><text x="489" y="226" font-size="13" fill="#24301c">Moose</text></g>
+  <g class="exhibit" data-site="elk"><circle cx="474" cy="242" r="9.5" fill="#92400e"/><text x="474" y="246" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">22</text><text x="489" y="247" font-size="13" fill="#24301c">Elk</text></g>
+  <g class="exhibit" data-site="musk-ox"><circle cx="474" cy="263" r="9.5" fill="#92400e"/><text x="474" y="267" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">23</text><text x="489" y="268" font-size="13" fill="#24301c">Musk Ox</text></g>
+  <g class="exhibit" data-site="bighorn-sheep"><circle cx="624" cy="200" r="9.5" fill="#92400e"/><text x="624" y="204" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">24</text><text x="639" y="205" font-size="13" fill="#24301c">Bighorn Sheep</text></g>
+  <g class="exhibit" data-site="mountain-goat"><circle cx="624" cy="221" r="9.5" fill="#92400e"/><text x="624" y="225" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">25</text><text x="639" y="226" font-size="13" fill="#24301c">Mountain Goat</text></g>
+  <g class="exhibit" data-site="pronghorn"><circle cx="624" cy="242" r="9.5" fill="#92400e"/><text x="624" y="246" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">26</text><text x="639" y="247" font-size="13" fill="#24301c">Pronghorn</text></g>
+  <g class="exhibit" data-site="mule-deer"><circle cx="624" cy="263" r="9.5" fill="#92400e"/><text x="624" y="267" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">27</text><text x="639" y="268" font-size="13" fill="#24301c">Mule Deer</text></g>
+  <circle cx="610.0" cy="395.0" r="11" fill="#92400e" stroke="#fff" stroke-width="3"/>
+</g>
+<g class="area" data-type="RAPTORS" opacity="0.35">
+  <rect x="850" y="140" width="320" height="210" rx="20" fill="#fffdf6" fill-opacity="0.88" stroke="#be185d" stroke-width="2.5"/>
+  <rect x="850" y="140" width="320" height="40" rx="20" fill="#be185d" fill-opacity="0.16"/>
+  <text x="868" y="167" font-size="20" font-weight="700" fill="#be185d">Raptors</text>
+  <text x="1152" y="166" font-size="13" fill="#5b6152" text-anchor="end">10 exhibits</text>
+  <g class="exhibit" data-site="bald-eagle"><circle cx="874" cy="200" r="9.5" fill="#be185d"/><text x="874" y="204" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">28</text><text x="889" y="205" font-size="13" fill="#24301c">Bald Eagle</text></g>
+  <g class="exhibit" data-site="great-horned-owl"><circle cx="874" cy="221" r="9.5" fill="#be185d"/><text x="874" y="225" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">29</text><text x="889" y="226" font-size="13" fill="#24301c">Great Horned Owl</text></g>
+  <g class="exhibit" data-site="golden-eagle"><circle cx="874" cy="242" r="9.5" fill="#be185d"/><text x="874" y="246" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">30</text><text x="889" y="247" font-size="13" fill="#24301c">Golden Eagle</text></g>
+  <g class="exhibit" data-site="snowy-owl"><circle cx="874" cy="263" r="9.5" fill="#be185d"/><text x="874" y="267" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">31</text><text x="889" y="268" font-size="13" fill="#24301c">Snowy Owl</text></g>
+  <g class="exhibit" data-site="peregrine-falcon"><circle cx="874" cy="284" r="9.5" fill="#be185d"/><text x="874" y="288" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">32</text><text x="889" y="289" font-size="13" fill="#24301c">Peregrine Falcon</text></g>
+  <g class="exhibit" data-site="red-tailed-hawk"><circle cx="1024" cy="200" r="9.5" fill="#be185d"/><text x="1024" y="204" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">33</text><text x="1039" y="205" font-size="13" fill="#24301c">Red Tailed Hawk</text></g>
+  <g class="exhibit" data-site="merlin"><circle cx="1024" cy="221" r="9.5" fill="#be185d"/><text x="1024" y="225" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">34</text><text x="1039" y="226" font-size="13" fill="#24301c">Merlin</text></g>
+  <g class="exhibit" data-site="barn-owl"><circle cx="1024" cy="242" r="9.5" fill="#be185d"/><text x="1024" y="246" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">35</text><text x="1039" y="247" font-size="13" fill="#24301c">Barn Owl</text></g>
+  <g class="exhibit" data-site="kite"><circle cx="1024" cy="263" r="9.5" fill="#be185d"/><text x="1024" y="267" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">36</text><text x="1039" y="268" font-size="13" fill="#24301c">Kite</text></g>
+  <g class="exhibit" data-site="turkey-vulture"><circle cx="1024" cy="284" r="9.5" fill="#be185d"/><text x="1024" y="288" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">37</text><text x="1039" y="289" font-size="13" fill="#24301c">Turkey Vulture</text></g>
+  <circle cx="1010.0" cy="395.0" r="11" fill="#be185d" stroke="#fff" stroke-width="3"/>
+</g>
+<g class="area" data-type="POLAR" opacity="0.35">
+  <rect x="1240" y="140" width="320" height="210" rx="20" fill="#fffdf6" fill-opacity="0.88" stroke="#0e7490" stroke-width="2.5"/>
+  <rect x="1240" y="140" width="320" height="40" rx="20" fill="#0e7490" fill-opacity="0.16"/>
+  <text x="1258" y="167" font-size="20" font-weight="700" fill="#0e7490">Polar</text>
+  <text x="1542" y="166" font-size="13" fill="#5b6152" text-anchor="end">9 exhibits</text>
+  <g class="exhibit" data-site="polar-bear"><circle cx="1264" cy="200" r="9.5" fill="#0e7490"/><text x="1264" y="204" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">38</text><text x="1279" y="205" font-size="13" fill="#24301c">Polar Bear</text></g>
+  <g class="exhibit" data-site="seal"><circle cx="1264" cy="221" r="9.5" fill="#0e7490"/><text x="1264" y="225" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">39</text><text x="1279" y="226" font-size="13" fill="#24301c">Seal</text></g>
+  <g class="exhibit" data-site="arctic-tern"><circle cx="1264" cy="242" r="9.5" fill="#0e7490"/><text x="1264" y="246" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">40</text><text x="1279" y="247" font-size="13" fill="#24301c">Arctic Tern</text></g>
+  <g class="exhibit" data-site="wolf"><circle cx="1264" cy="263" r="9.5" fill="#0e7490"/><text x="1264" y="267" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">41</text><text x="1279" y="268" font-size="13" fill="#24301c">Wolf</text></g>
+  <g class="exhibit" data-site="snowshoe-rabbit"><circle cx="1264" cy="284" r="9.5" fill="#0e7490"/><text x="1264" y="288" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">42</text><text x="1279" y="289" font-size="13" fill="#24301c">Snowshoe Rabbit</text></g>
+  <g class="exhibit" data-site="orca"><circle cx="1414" cy="200" r="9.5" fill="#0e7490"/><text x="1414" y="204" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">43</text><text x="1429" y="205" font-size="13" fill="#24301c">Orca</text></g>
+  <g class="exhibit" data-site="sea-lion"><circle cx="1414" cy="221" r="9.5" fill="#0e7490"/><text x="1414" y="225" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">44</text><text x="1429" y="226" font-size="13" fill="#24301c">Sea Lion</text></g>
+  <g class="exhibit" data-site="penguin"><circle cx="1414" cy="242" r="9.5" fill="#0e7490"/><text x="1414" y="246" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">45</text><text x="1429" y="247" font-size="13" fill="#24301c">Penguin</text></g>
+  <g class="exhibit" data-site="walrus"><circle cx="1414" cy="263" r="9.5" fill="#0e7490"/><text x="1414" y="267" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">46</text><text x="1429" y="268" font-size="13" fill="#24301c">Walrus</text></g>
+  <circle cx="1205.0" cy="395.0" r="11" fill="#0e7490" stroke="#fff" stroke-width="3"/>
+</g>
+<g class="area" data-type="OPEN_SEA" opacity="0.35">
+  <rect x="1240" y="440" width="320" height="210" rx="20" fill="#fffdf6" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="2.5"/>
+  <rect x="1240" y="440" width="320" height="40" rx="20" fill="#1d4ed8" fill-opacity="0.16"/>
+  <text x="1258" y="467" font-size="20" font-weight="700" fill="#1d4ed8">Open Sea</text>
+  <text x="1542" y="466" font-size="13" fill="#5b6152" text-anchor="end">13 exhibits</text>
+  <g class="exhibit" data-site="beluga"><circle cx="1264" cy="500" r="9.5" fill="#1d4ed8"/><text x="1264" y="504" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">47</text><text x="1279" y="505" font-size="13" fill="#24301c">Beluga</text></g>
+  <g class="exhibit" data-site="sperm-whale"><circle cx="1264" cy="521" r="9.5" fill="#1d4ed8"/><text x="1264" y="525" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">48</text><text x="1279" y="526" font-size="13" fill="#24301c">Sperm Whale</text></g>
+  <g class="exhibit" data-site="octopus"><circle cx="1264" cy="542" r="9.5" fill="#1d4ed8"/><text x="1264" y="546" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">49</text><text x="1279" y="547" font-size="13" fill="#24301c">Octopus</text></g>
+  <g class="exhibit" data-site="alaskan-king-crab"><circle cx="1264" cy="563" r="9.5" fill="#1d4ed8"/><text x="1264" y="567" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">50</text><text x="1279" y="568" font-size="13" fill="#24301c">Alaskan King Crab</text></g>
+  <g class="exhibit" data-site="mussel"><circle cx="1264" cy="584" r="9.5" fill="#1d4ed8"/><text x="1264" y="588" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">51</text><text x="1279" y="589" font-size="13" fill="#24301c">Mussel</text></g>
+  <g class="exhibit" data-site="great-white-shark"><circle cx="1264" cy="605" r="9.5" fill="#1d4ed8"/><text x="1264" y="609" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">52</text><text x="1279" y="610" font-size="13" fill="#24301c">Great White Shark</text></g>
+  <g class="exhibit" data-site="blue-fin-tuna"><circle cx="1264" cy="626" r="9.5" fill="#1d4ed8"/><text x="1264" y="630" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">53</text><text x="1279" y="631" font-size="13" fill="#24301c">Blue Fin Tuna</text></g>
+  <g class="exhibit" data-site="clam"><circle cx="1414" cy="500" r="9.5" fill="#1d4ed8"/><text x="1414" y="504" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">54</text><text x="1429" y="505" font-size="13" fill="#24301c">Clam</text></g>
+  <g class="exhibit" data-site="dolphin"><circle cx="1414" cy="521" r="9.5" fill="#1d4ed8"/><text x="1414" y="525" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">55</text><text x="1429" y="526" font-size="13" fill="#24301c">Dolphin</text></g>
+  <g class="exhibit" data-site="lobster"><circle cx="1414" cy="542" r="9.5" fill="#1d4ed8"/><text x="1414" y="546" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">56</text><text x="1429" y="547" font-size="13" fill="#24301c">Lobster</text></g>
+  <g class="exhibit" data-site="squid"><circle cx="1414" cy="563" r="9.5" fill="#1d4ed8"/><text x="1414" y="567" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">57</text><text x="1429" y="568" font-size="13" fill="#24301c">Squid</text></g>
+  <g class="exhibit" data-site="salmon"><circle cx="1414" cy="584" r="9.5" fill="#1d4ed8"/><text x="1414" y="588" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">58</text><text x="1429" y="589" font-size="13" fill="#24301c">Salmon</text></g>
+  <g class="exhibit" data-site="shrimp"><circle cx="1414" cy="605" r="9.5" fill="#1d4ed8"/><text x="1414" y="609" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">59</text><text x="1429" y="610" font-size="13" fill="#24301c">Shrimp</text></g>
+  <circle cx="1205.0" cy="545.0" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="3"/>
+</g>
+<g class="area" data-type="RODENTS" opacity="0.35">
+  <rect x="1240" y="730" width="320" height="210" rx="20" fill="#fffdf6" fill-opacity="0.88" stroke="#4d7c0f" stroke-width="2.5"/>
+  <rect x="1240" y="730" width="320" height="40" rx="20" fill="#4d7c0f" fill-opacity="0.16"/>
+  <text x="1258" y="757" font-size="20" font-weight="700" fill="#4d7c0f">Rodents</text>
+  <text x="1542" y="756" font-size="13" fill="#5b6152" text-anchor="end">11 exhibits</text>
+  <g class="exhibit" data-site="beaver"><circle cx="1264" cy="790" r="9.5" fill="#4d7c0f"/><text x="1264" y="794" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">60</text><text x="1279" y="795" font-size="13" fill="#24301c">Beaver</text></g>
+  <g class="exhibit" data-site="raccoon"><circle cx="1264" cy="811" r="9.5" fill="#4d7c0f"/><text x="1264" y="815" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">61</text><text x="1279" y="816" font-size="13" fill="#24301c">Raccoon</text></g>
+  <g class="exhibit" data-site="cottontail-rabbit"><circle cx="1264" cy="832" r="9.5" fill="#4d7c0f"/><text x="1264" y="836" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">62</text><text x="1279" y="837" font-size="13" fill="#24301c">Cottontail Rabbit</text></g>
+  <g class="exhibit" data-site="squirrel"><circle cx="1264" cy="853" r="9.5" fill="#4d7c0f"/><text x="1264" y="857" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">63</text><text x="1279" y="858" font-size="13" fill="#24301c">Squirrel</text></g>
+  <g class="exhibit" data-site="gopher"><circle cx="1264" cy="874" r="9.5" fill="#4d7c0f"/><text x="1264" y="878" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">64</text><text x="1279" y="879" font-size="13" fill="#24301c">Gopher</text></g>
+  <g class="exhibit" data-site="prairie-dog"><circle cx="1264" cy="895" r="9.5" fill="#4d7c0f"/><text x="1264" y="899" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">65</text><text x="1279" y="900" font-size="13" fill="#24301c">Prairie Dog</text></g>
+  <g class="exhibit" data-site="porcupine"><circle cx="1414" cy="790" r="9.5" fill="#4d7c0f"/><text x="1414" y="794" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">66</text><text x="1429" y="795" font-size="13" fill="#24301c">Porcupine</text></g>
+  <g class="exhibit" data-site="field-mouse"><circle cx="1414" cy="811" r="9.5" fill="#4d7c0f"/><text x="1414" y="815" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">67</text><text x="1429" y="816" font-size="13" fill="#24301c">Field Mouse</text></g>
+  <g class="exhibit" data-site="skunk"><circle cx="1414" cy="832" r="9.5" fill="#4d7c0f"/><text x="1414" y="836" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">68</text><text x="1429" y="837" font-size="13" fill="#24301c">Skunk</text></g>
+  <g class="exhibit" data-site="muskrat"><circle cx="1414" cy="853" r="9.5" fill="#4d7c0f"/><text x="1414" y="857" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">69</text><text x="1429" y="858" font-size="13" fill="#24301c">Muskrat</text></g>
+  <g class="exhibit" data-site="chipmunk"><circle cx="1414" cy="874" r="9.5" fill="#4d7c0f"/><text x="1414" y="878" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">70</text><text x="1429" y="879" font-size="13" fill="#24301c">Chipmunk</text></g>
+  <circle cx="1205.0" cy="835.0" r="11" fill="#4d7c0f" stroke="#fff" stroke-width="3"/>
+</g>
+<text x="810" y="1110" font-size="15" fill="#5a5a4f" text-anchor="middle">Follow the dashed trail clockwise from the Main Entrance. Tap your ticket at each numbered exhibit to see the animal.</text>
+</svg>

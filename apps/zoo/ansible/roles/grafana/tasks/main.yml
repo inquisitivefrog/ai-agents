@@ -1,0 +1,80 @@
+- name: Grafana repository
+  ansible.builtin.yum_repository:
+    name: grafana
+    description: Grafana OSS
+    baseurl: https://rpm.grafana.com
+    gpgcheck: true
+    repo_gpgcheck: true
+    gpgkey: https://rpm.grafana.com/gpg.key
+    sslverify: true
+    sslcacert: /etc/pki/tls/certs/ca-bundle.crt
+
+- name: Install Grafana
+  ansible.builtin.dnf:
+    name: grafana
+    state: present
+
+- name: grafana.ini
+  ansible.builtin.template:
+    src: grafana.ini.j2
+    dest: /etc/grafana/grafana.ini
+    owner: root
+    group: grafana
+    mode: "0640"
+  notify: Restart grafana
+
+- name: Provisioning - datasources
+  ansible.builtin.template:
+    src: datasources.yml.j2
+    dest: /etc/grafana/provisioning/datasources/zoo.yml
+    owner: root
+    group: grafana
+    mode: "0640"
+  notify: Restart grafana
+
+- name: Provisioning - dashboard provider
+  ansible.builtin.copy:
+    dest: /etc/grafana/provisioning/dashboards/zoo.yml
+    content: |
+      apiVersion: 1
+      providers:
+        - name: zoo
+          folder: Zoo
+          type: file
+          allowUiUpdates: false
+          options:
+            path: /var/lib/grafana/dashboards
+    owner: root
+    group: grafana
+    mode: "0640"
+  notify: Restart grafana
+
+- name: Dashboards directory
+  ansible.builtin.file:
+    path: /var/lib/grafana/dashboards
+    state: directory
+    owner: grafana
+    group: grafana
+    mode: "0755"
+
+- name: Dashboards (re-read by Grafana every 10s)
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: /var/lib/grafana/dashboards/
+    owner: grafana
+    group: grafana
+    mode: "0644"
+  with_fileglob: ["dashboards/*.json"]
+
+- name: Grafana through firewalld
+  ansible.posix.firewalld:
+    port: "{{ port_grafana }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+
+- name: Grafana running
+  ansible.builtin.systemd_service:
+    name: grafana-server
+    enabled: true
+    state: started

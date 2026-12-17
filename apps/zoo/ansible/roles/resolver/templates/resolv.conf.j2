@@ -1,0 +1,6 @@
+# Managed by Ansible (roles/resolver). NetworkManager is told not to touch this file.
+search {{ zoo_domain }}
+nameserver {{ hostvars[groups['dns'][0]].ansible_host }}
+# Fallback: Lima's upstream resolver (internet names only) if the dns VM is down
+nameserver {{ upstream_dns }}
+options timeout:1 attempts:2

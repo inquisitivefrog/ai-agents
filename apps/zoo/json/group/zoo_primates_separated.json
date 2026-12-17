@@ -1,0 +1,104 @@
+[
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Gorilla",
+        "features": ["Massive seated body, broad shoulders, soft rounded cheeks, gentle brow ridge, friendly eyes, smooth closed-mouth smile."],
+        "action": "Seated calmly facing forward, no aggression or teeth, above a red 3D title 'Gorilla'.",
+        "title": { "text": "Gorilla", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Orangutan",
+        "features": ["Reddish-orange fur, smooth rounded cheek pads, bright expressive eyes, warm closed-mouth smile."],
+        "action": "Seated calmly facing forward, relaxed posture, above a red 3D title 'Orangutan'.",
+        "title": { "text": "Orangutan", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Mandrill",
+        "features": ["Broad chest, stocky build, thick yellow-orange mane, bold facial ridges, soft eyes, closed mouth."],
+        "action": "Standing on all fours facing forward, calm expression, above a red 3D title 'Mandrill'.",
+        "title": { "text": "Mandrill", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Baboon",
+        "features": ["Lean build, longer legs, smooth muzzle, olive-grey fur, long curved tail, calm closed mouth."],
+        "action": "Standing in clean side profile, approachable expression, above a red 3D title 'Baboon'.",
+        "title": { "text": "Baboon", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Chimpanzee",
+        "features": ["Dark brown fur, rounded friendly features, expressive eyes, calm closed-mouth smile."],
+        "action": "Standing calmly facing forward, no aggression or teeth, above a red 3D title 'Chimpanzee'.",
+        "title": { "text": "Chimpanzee", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  },
+  {
+    "style_registry": {
+      "style_id": "STYLE_CLAY_MASTER",
+      "description": "High-poly CGI Octane clay render, smooth tactile clay, grounded mature proportions, soft studio lighting."
+    },
+    "app_image_config": {
+      "layer_1_style": { "style_id": "STYLE_CLAY_MASTER" },
+      "layer_2_setting": { "mode": "SOLID_CANVAS_FOR_TITLE", "canvas_color": "solid light blue background" },
+      "layer_3_action": {
+        "subject": "Spider Monkey",
+        "features": ["Slender dark brown limbs, long prehensile tail, soft friendly eyes, calm closed mouth."],
+        "action": "Perched on a branch with tail curled around it, gentle expression, above a red 3D title 'Spider Monkey'.",
+        "title": { "text": "Spider Monkey", "color": "red", "style": "3D mixed-case", "position": "centered at bottom" }
+      },
+      "technical_specs": { "aspect_ratio": "1:1", "resolution": "1024x1024", "framing_preset": "SQUARE_HERO_CARD" }
+    }
+  }
+]

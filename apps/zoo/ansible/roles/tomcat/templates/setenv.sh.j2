@@ -1,0 +1,8 @@
+# Managed by Ansible (roles/tomcat)
+CATALINA_OPTS="-Xms{{ tomcat_heap }} -Xmx{{ tomcat_heap }} \
+ -XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:+ExitOnOutOfMemoryError \
+ -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/opt/tomcat/temp \
+ -Xlog:gc*:file=/opt/tomcat/logs/gc.log:time,uptime:filecount=3,filesize=10m \
+ -Djava.awt.headless=true -Djava.security.egd=file:/dev/urandom \
+ -Duser.timezone=UTC \
+ -Dspring.config.additional-location=optional:file:/opt/zoo/config/"

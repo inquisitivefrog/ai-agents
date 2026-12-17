@@ -1,0 +1,140 @@
+```json
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly 3D animation style, cinematic CGI, Octane render, smooth tactile clay textures, soft studio lighting with ambient occlusion."
+  },
+  "shared_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "blank light blue canvas"
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  },
+  "species_cards": [
+    {
+      "species_id": "black_panther",
+      "layer_3_action": {
+        "subject": "Black Panther",
+        "features": [
+          "Sleek dark charcoal-black clay coat with subtle, delicately sculpted rosette patterns catching soft highlights",
+          "Long, gracefully curved muscular tail resting naturally along the ground",
+          "Warm, luminous golden-amber eyes with gentle, calm gaze",
+          "Serene, approachable closed-mouth expression with zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Black Panther seated comfortably in three-quarter profile on a blank light blue canvas, showcasing its smooth tactile clay sculpting, muscular build, and long curved tail, positioned above a bright red mixed-case 3D title 'Black Panther' centered at the bottom.",
+        "title": {
+          "text": "Black Panther",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "tiger",
+      "layer_3_action": {
+        "subject": "Tiger",
+        "features": [
+          "Tall, stately and muscular clay build with rich orange-tan fur textures",
+          "Boldly sculpted, dark charcoal-black tiger stripes and white clay muzzle, cheek fluffs, and underbelly",
+          "Attentive, friendly amber-brown eyes and broad textured clay paws",
+          "Calm, peaceful closed-mouth expression with zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Tiger sitting upright on a blank light blue canvas, emphasizing its regal stature, striking clay stripe patterns, and dense tactile fur modeling, positioned above a bright red mixed-case 3D title 'Tiger' centered at the bottom.",
+        "title": {
+          "text": "Tiger",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "lion",
+      "layer_3_action": {
+        "subject": "Lion",
+        "features": [
+          "Large, majestic golden-tan clay build with natural mature proportions",
+          "Vast, densely layered and textured warm brown-and-gold clay mane frame surrounding the head",
+          "Soft, gentle dark eyes and broad clay muzzle with a warm, subtle closed-mouth smile",
+          "Heavy front paws resting naturally and a long tail with a dark tufted tip",
+          "Completely calm and serene expression with zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature male Lion seated nobly facing forward on a blank light blue canvas, highlighting its voluminous sculpted clay mane and gentle presence, positioned above a bright red mixed-case 3D title 'Lion' centered at the bottom.",
+        "title": {
+          "text": "Lion",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "cougar",
+      "layer_3_action": {
+        "subject": "Cougar",
+        "features": [
+          "Smooth, tawny fawn-and-tan clay coat with pale cream underside, throat, and muzzle",
+          "Subtle dark markings outlining the muzzle and behind the rounded ears",
+          "Gentle, warm hazel-green eyes with an approachable, alert gaze",
+          "Sleek, powerful build with a long, dark-tipped tail curving on the ground",
+          "Calm, friendly closed-mouth expression with zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Cougar seated calmly on its haunches on a blank light blue canvas, showcasing its smooth clay muscle modeling and graceful, solid build, positioned above a bright red mixed-case 3D title 'Cougar' centered at the bottom.",
+        "title": {
+          "text": "Cougar",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "lynx",
+      "layer_3_action": {
+        "subject": "Lynx",
+        "features": [
+          "Compact, thick-set clay build with spotted warm tan-and-grey fur textures",
+          "Iconic long, pointed black ear tufts and flared, sculpted cheek ruffs",
+          "Large, heavily padded paws and a short, stubby black-tipped bobbed tail",
+          "Attentive, gentle amber eyes and a calm, approachable closed-mouth expression with zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Lynx seated upright facing slightly to the side on a blank light blue canvas, displaying its prominent ear tufts, flared ruffs, and textured clay spotted coat, positioned above a bright red mixed-case 3D title 'Lynx' centered at the bottom.",
+        "title": {
+          "text": "Lynx",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    },
+    {
+      "species_id": "ocelot",
+      "layer_3_action": {
+        "subject": "Ocelot",
+        "features": [
+          "Smaller, slender clay build with an intricate pattern of dark rosettes, spots, and chain-like stripes on warm golden-tan clay",
+          "Distinctive parallel facial stripes running from the inner eyes to the crown",
+          "Graceful ringed and banded tail resting alongside the body",
+          "Large, warm, curious dark eyes and an approachable, friendly closed-mouth expression with zero visible teeth"
+        ],
+        "action": "A centered 1:1 square solo portrait of a mature Ocelot seated attentively on a blank light blue canvas, highlighting its complex, hand-sculpted clay markings, slender build, and curious expression, positioned above a bright red mixed-case 3D title 'Ocelot' centered at the bottom.",
+        "title": {
+          "text": "Ocelot",
+          "color": "red",
+          "style": "3D mixed-case",
+          "position": "centered at bottom"
+        }
+      }
+    }
+  ]
+}
+

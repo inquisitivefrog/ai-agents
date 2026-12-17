@@ -1,0 +1,113 @@
+- name: The WAR must be built first (make build)
+  ansible.builtin.stat:
+    path: "{{ zoo_war }}"
+  delegate_to: localhost
+  become: false
+  register: war
+  run_once: true
+
+- name: Fail early without a WAR
+  ansible.builtin.assert:
+    that: war.stat.exists
+    fail_msg: "{{ zoo_war }} not found - run `make build` first"
+  run_once: true
+
+- name: App configuration
+  ansible.builtin.template:
+    src: application.properties.j2
+    dest: /opt/zoo/config/application.properties
+    owner: root
+    group: tomcat
+    mode: "0640"
+  register: app_config
+
+- name: Animal images (images/group, images/individual/<area>)
+  ansible.builtin.copy:
+    src: "{{ zoo_images_src }}"
+    dest: /opt/zoo/images/
+    owner: root
+    group: tomcat
+    mode: "0644"
+    directory_mode: "0755"
+
+- name: Compare deployed WAR checksum
+  ansible.builtin.stat:
+    path: /opt/zoo/zoo.war
+    checksum_algorithm: sha256
+  register: deployed
+
+- name: Checksum of the new WAR
+  ansible.builtin.stat:
+    path: "{{ zoo_war }}"
+    checksum_algorithm: sha256
+  delegate_to: localhost
+  become: false
+  register: built
+
+- name: Roll this server
+  when: app_config.changed or not deployed.stat.exists or deployed.stat.checksum != built.stat.checksum or (zoo_force_restart | default(false) | bool)
+  block:
+    - name: Drain in HAProxy
+      community.general.haproxy:
+        state: disabled
+        host: "{{ inventory_hostname }}"
+        backend: zoo_web
+        socket: /var/lib/haproxy/stats
+        drain: true
+        wait: false
+      delegate_to: "{{ groups['lb'][0] }}"
+      failed_when: false
+
+    - name: Let in-flight requests finish
+      ansible.builtin.pause:
+        seconds: "{{ zoo_drain_seconds }}"
+
+    - name: Stop Tomcat
+      ansible.builtin.systemd_service:
+        name: tomcat
+        state: stopped
+
+    - name: Stage WAR
+      ansible.builtin.copy:
+        src: "{{ zoo_war }}"
+        dest: /opt/zoo/zoo.war
+        mode: "0644"
+
+    - name: Remove the old exploded app
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop: [/opt/tomcat/webapps/zoo, /opt/tomcat/webapps/zoo.war, /opt/tomcat/work/Catalina/localhost/zoo]
+
+    - name: Deploy WAR
+      ansible.builtin.copy:
+        src: /opt/zoo/zoo.war
+        dest: /opt/tomcat/webapps/zoo.war
+        remote_src: true
+        owner: tomcat
+        group: tomcat
+        mode: "0640"
+
+    - name: Start Tomcat
+      ansible.builtin.systemd_service:
+        name: tomcat
+        state: started
+
+    - name: Wait until ready (MySQL reachable, migrations applied)
+      ansible.builtin.uri:
+        url: "http://localhost:{{ port_tomcat }}/zoo/actuator/health/readiness"
+      register: ready
+      retries: 40
+      delay: 5
+      until: ready.status == 200
+
+    - name: Back into rotation
+      community.general.haproxy:
+        state: enabled
+        host: "{{ inventory_hostname }}"
+        backend: zoo_web
+        socket: /var/lib/haproxy/stats
+        wait: true
+        wait_retries: 20
+        wait_interval: 3
+      delegate_to: "{{ groups['lb'][0] }}"

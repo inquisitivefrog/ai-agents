@@ -1,0 +1,56 @@
+# Managed by Ansible (roles/haproxy)
+global
+    log /dev/log local0
+    maxconn 4000
+    user haproxy
+    group haproxy
+    # admin socket: rolling deploys drain/enable servers through it (roles/zoo_app)
+    stats socket /var/lib/haproxy/stats mode 660 level admin expose-fd listeners
+    stats timeout 30s
+
+# Backend names resolve at runtime through the lab DNS, so HAProxy starts even if DNS is briefly down.
+resolvers labdns
+    nameserver dns {{ hostvars[groups['dns'][0]].ansible_host }}:53
+    resolve_retries 3
+    timeout resolve 1s
+    timeout retry 1s
+    hold valid 10s
+
+defaults
+    mode http
+    log global
+    option httplog
+    option dontlognull
+    option forwardfor
+    option redispatch
+    retries 2
+    timeout connect 3s
+    timeout client 30s
+    timeout server 30s
+    timeout http-request 10s
+    timeout http-keep-alive 5s
+
+frontend www
+    bind :{{ port_http }}
+    http-request redirect location /zoo/ code 302 if { path / }
+    http-response set-header X-Served-By %s
+    default_backend zoo_web
+
+backend zoo_web
+    balance roundrobin
+    option httpchk GET /zoo/actuator/health/readiness
+    http-check expect status 200
+    default-server inter 3s fall 3 rise 2 slowstart 20s resolvers labdns init-addr last,libc,none
+{% for h in groups['tomcat'] %}
+    server {{ h }} {{ h }}.{{ zoo_domain }}:{{ port_tomcat }} check
+{% endfor %}
+
+frontend stats
+    bind :{{ port_haproxy_stats }}
+{% if haproxy_promex %}
+    http-request use-service prometheus-exporter if { path /metrics }
+{% endif %}
+    stats enable
+    stats uri /stats
+    stats refresh 10s
+    stats show-legends

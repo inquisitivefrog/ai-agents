@@ -1,0 +1,96 @@
+- name: Elastic repo
+  ansible.builtin.include_role:
+    name: elastic_repo
+
+- name: vm.max_map_count for Lucene mmap
+  ansible.posix.sysctl:
+    name: vm.max_map_count
+    value: "262144"
+    sysctl_file: /etc/sysctl.d/90-elasticsearch.conf
+
+- name: Install Elasticsearch
+  ansible.builtin.dnf:
+    name: elasticsearch
+    state: present
+
+# The RPM's post-install auto-configures TLS + passwords. This lab runs ES on a private, host-only
+# network without security (docs/decisions/0011-logging-elastic.md), so remove the TLS keystore entries
+# the auto-config left behind; they would otherwise reference certs our config no longer uses.
+- name: Drop auto-generated TLS keystore entries
+  ansible.builtin.shell: |
+    set -o pipefail
+    changed=0
+    for k in $(/usr/share/elasticsearch/bin/elasticsearch-keystore list | grep '^xpack.security.*ssl' || true); do
+      /usr/share/elasticsearch/bin/elasticsearch-keystore remove "$k" && changed=1
+    done
+    echo "changed=$changed"
+  args:
+    executable: /bin/bash
+  register: es_keystore
+  changed_when: "'changed=1' in es_keystore.stdout"
+  notify: Restart elasticsearch
+
+- name: elasticsearch.yml
+  ansible.builtin.template:
+    src: elasticsearch.yml.j2
+    dest: /etc/elasticsearch/elasticsearch.yml
+    owner: root
+    group: elasticsearch
+    mode: "0660"
+  notify: Restart elasticsearch
+
+- name: Heap size
+  ansible.builtin.copy:
+    dest: /etc/elasticsearch/jvm.options.d/heap.options
+    content: |
+      -Xms{{ elasticsearch_heap }}
+      -Xmx{{ elasticsearch_heap }}
+    owner: root
+    group: elasticsearch
+    mode: "0660"
+  notify: Restart elasticsearch
+
+- name: Elasticsearch through firewalld
+  ansible.posix.firewalld:
+    port: "{{ port_elasticsearch }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+
+- name: Elasticsearch running
+  ansible.builtin.systemd_service:
+    name: elasticsearch
+    enabled: true
+    daemon_reload: true
+    state: started
+
+- name: Apply pending restarts
+  ansible.builtin.meta: flush_handlers
+
+- name: Wait for cluster health
+  ansible.builtin.uri:
+    url: "http://localhost:{{ port_elasticsearch }}/_cluster/health?wait_for_status=yellow&timeout=50s"
+  register: es_health
+  retries: 12
+  delay: 10
+  until: es_health.status == 200
+
+# Small disks: keep only a few days of logs. Filebeat keeps an existing "filebeat" policy.
+- name: Short retention for Filebeat indices
+  ansible.builtin.uri:
+    url: "http://localhost:{{ port_elasticsearch }}/_ilm/policy/filebeat"
+    method: PUT
+    body_format: json
+    body:
+      policy:
+        phases:
+          hot:
+            actions:
+              rollover:
+                max_age: 1d
+                max_primary_shard_size: 1gb
+          delete:
+            min_age: "{{ elasticsearch_log_retention }}"
+            actions:
+              delete: {}
+  changed_when: false

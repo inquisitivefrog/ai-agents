@@ -1,0 +1,69 @@
+# Full configuration of the zoo lab. Order matters: DNS first (everything resolves *.zoo.lab),
+# data tier before the webapp tier, HAProxy before the rolling app deploy (it drains servers).
+- name: Base OS, sshd hardening, firewall
+  hosts: all
+  become: true
+  roles: [common]
+
+- name: Authoritative DNS for the lab zone
+  hosts: dns
+  become: true
+  roles: [bind]
+
+- name: Point every VM at the lab DNS
+  hosts: all
+  become: true
+  roles: [resolver, node_exporter]
+
+- name: MySQL
+  hosts: mysql
+  become: true
+  roles: [mysql]
+
+- name: Valkey
+  hosts: valkey
+  become: true
+  roles: [valkey]
+
+- name: Kafka (KRaft, single node)
+  hosts: kafka
+  become: true
+  roles: [kafka]
+
+- name: Elasticsearch
+  hosts: elasticsearch
+  become: true
+  roles: [elasticsearch]
+
+- name: Kibana
+  hosts: kibana
+  become: true
+  roles: [kibana]
+
+- name: Ship logs to Elasticsearch
+  hosts: all
+  become: true
+  roles: [filebeat]
+
+- name: Tomcat webapp tier
+  hosts: tomcat
+  become: true
+  roles: [tomcat]
+
+- name: HAProxy load balancer
+  hosts: lb
+  become: true
+  roles: [haproxy]
+
+- name: Deploy the zoo application
+  import_playbook: deploy-app.yml
+
+- name: Prometheus
+  hosts: prometheus
+  become: true
+  roles: [prometheus]
+
+- name: Grafana
+  hosts: grafana
+  become: true
+  roles: [grafana]

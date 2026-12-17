@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+<hashTree>
+<TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Zoo visitors and zookeepers"><stringProp name="TestPlan.comments">Load for the zoo lab. Properties: host, port, duration (s), visitors, keepers, managers, fraudsters, think_ms, rampup.</stringProp><boolProp name="TestPlan.functional_mode">false</boolProp><boolProp name="TestPlan.serialize_threadgroups">false</boolProp><elementProp name="TestPlan.user_defined_variables" elementType="Arguments"><collectionProp name="Arguments.arguments"/></elementProp></TestPlan>
+<hashTree>
+<ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP defaults (HAProxy)"><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"/></elementProp><stringProp name="HTTPSampler.domain">${__P(host,zoo.zoo.lab)}</stringProp><stringProp name="HTTPSampler.port">${__P(port,80)}</stringProp><stringProp name="HTTPSampler.protocol">http</stringProp><stringProp name="HTTPSampler.connect_timeout">3000</stringProp><stringProp name="HTTPSampler.response_timeout">10000</stringProp></ConfigTestElement>
+<hashTree>
+
+</hashTree>
+<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="JSON headers"><collectionProp name="HeaderManager.headers"><elementProp name="" elementType="Header"><stringProp name="Header.name">Content-Type</stringProp><stringProp name="Header.value">application/json</stringProp></elementProp><elementProp name="" elementType="Header"><stringProp name="Header.name">User-Agent</stringProp><stringProp name="Header.value">zoo-jmeter</stringProp></elementProp></collectionProp></HeaderManager>
+<hashTree>
+
+</hashTree>
+<OpenModelThreadGroup guiclass="OpenModelThreadGroupGui" testclass="OpenModelThreadGroup" testname="Visitors"><elementProp name="ThreadGroup.main_controller" elementType="OpenModelThreadGroupController"/><stringProp name="ThreadGroup.on_sample_error">continue</stringProp><stringProp name="OpenModelThreadGroup.schedule">${__groovy(// One zoo day (9:00-17:00) compressed into day_seconds (default: duration). Tickets: tickets_per_day or random in tickets_min..tickets_max. Arrival rate follows day_shape at the hour boundaries (linear in between).
+def d = (props.getProperty('day_seconds') ?: props.getProperty('duration') ?: '600') as double
+def n = props.getProperty('tickets_per_day')
+if (!n) { def lo = (props.getProperty('tickets_min') ?: '400') as int; def hi = (props.getProperty('tickets_max') ?: '600') as int; n = lo + new Random().nextInt(hi - lo + 1) }
+n = n as double
+def shape = (props.getProperty('day_shape') ?: '0.3:1.0:1.3:1.1:1.0:0.9:0.7:0.4:0').split(':').collect { it as double }
+int hours = shape.size() - 1
+def t = d / hours
+double area = 0
+for (int i = 0; i &lt; hours; i++) area += (shape[i] + shape[i + 1]) / 2
+def k = n / (t * area) * 60
+def sb = new StringBuilder()
+for (int i = 0; i &lt; hours; i++) sb &lt;&lt; 'rate(' + Math.round(k * shape[i] * 1000) / 1000.0 + '/min) random_arrivals(' + Math.round(t * 10) / 10.0 + ' s) '
+sb &lt;&lt; 'rate(0/min)'
+log.info('zoo day: about ' + (n as int) + ' tickets over ' + d + ' s: ' + sb)
+sb.toString())}</stringProp><stringProp name="OpenModelThreadGroup.random_seed"></stringProp></OpenModelThreadGroup>
+<hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Buy ticket"><boolProp name="HTTPSampler.postBodyRaw">true</boolProp><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"><elementProp name="" elementType="HTTPArgument"><boolProp name="HTTPArgument.always_encode">false</boolProp><stringProp name="Argument.value">{"type":"${ticketType}"}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/tickets</stringProp><stringProp name="HTTPSampler.method">POST</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+<JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="plan visit"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="parameters"></stringProp><stringProp name="filename"></stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script">// Exhibit catalog (catalog/exhibits.csv), loaded once per JMeter run; -Jcatalog=&lt;path&gt; overrides it.
+def cat = props.get('zooCatalog')
+if (cat == null) {
+  synchronized (props) {
+    cat = props.get('zooCatalog')
+    if (cat == null) {
+      def f = new File(props.getProperty('catalog', '../catalog/exhibits.csv'))
+      if (!f.isAbsolute()) f = new File(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir(), f.path)
+      def lines = f.readLines().findAll { it.trim() }
+      def head = lines[0].split(',')
+      cat = lines.drop(1).collect { l -&gt; def v = l.split(','); [head.toList(), v.toList()].transpose().collectEntries() }
+      props.put('zooCatalog', cat)
+    }
+  }
+}
+// New visitor: ticket type, favorite animal type, and which exhibits they stop at (trail order).
+// Favorites lean toward the types children ask for; every visitor stops at almost all exhibits of their
+// favorite type and elsewhere with the exhibit's kid_appeal, so penguins, giraffes and sharks draw crowds.
+def r = new Random()
+def types = ['ADULT','ADULT','CHILD','CHILD','CHILD','SENIOR']
+def favWeights = [POLAR: 4, OPEN_SEA: 4, BIG_CATS: 4, HERDS: 3, PRIMATES: 3, RAPTORS: 1, RODENTS: 1, UNGULATES: 1]
+vars.put('ticketType', types[r.nextInt(types.size())])
+def pool = favWeights.collectMany { k, w -&gt; [k] * w }
+def fav = pool[r.nextInt(pool.size())]
+vars.put('favorite', fav)
+double appeal = (props.getProperty('appeal_scale', '0.6')) as double
+def plan = cat.findAll { it.animal_type == fav ? r.nextDouble() &lt; 0.9 : r.nextDouble() &lt; (it.kid_appeal as double) * appeal }.collect { it.code }
+if (plan.isEmpty()) plan = [cat[r.nextInt(cat.size())].code]
+// stops as code|AREA|enter, where enter=1 on the first stop in each area (the visitor sees the area sign)
+def areaOf = cat.collectEntries { [it.code, it.animal_type] }
+def prev = null
+def stops = plan.collect { code -&gt; def a = areaOf[code]; def e = a != prev ? 1 : 0; prev = a; code + '|' + a + '|' + e }
+vars.put('visitPlan', stops.join(','))
+vars.put('visitCount', String.valueOf(stops.size()))
+def first = stops[0].tokenize('|')
+vars.put('site', first[0]); vars.put('area', first[1]); vars.put('enterArea', first[2]); vars.put('visitIdx', '1')</stringProp></JSR223PreProcessor>
+<hashTree>
+
+</hashTree>
+<JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="ticketId"><stringProp name="JSONPostProcessor.referenceNames">ticketId</stringProp><stringProp name="JSONPostProcessor.jsonPathExprs">$.id</stringProp><stringProp name="JSONPostProcessor.match_numbers">1</stringProp><stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp></JSONPostProcessor>
+<hashTree>
+
+</hashTree>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="View map with favorite (SEARCH)"><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/map?favorite=${favorite}&amp;ticket=${ticketId}</stringProp><stringProp name="HTTPSampler.method">GET</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+<UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="think time"><stringProp name="ConstantTimer.delay">${__P(think_ms,800)}</stringProp><stringProp name="RandomTimer.range">1500</stringProp></UniformRandomTimer>
+<hashTree>
+
+</hashTree>
+</hashTree>
+<LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="Walk the trail"><boolProp name="LoopController.continue_forever">true</boolProp><stringProp name="LoopController.loops">${visitCount}</stringProp></LoopController>
+<hashTree>
+<IfController guiclass="IfControllerPanel" testclass="IfController" testname="Entering a new area?"><stringProp name="IfController.condition">${__jexl3("${enterArea}" == "1",)}</stringProp><boolProp name="IfController.evaluateAll">false</boolProp><boolProp name="IfController.useExpression">true</boolProp></IfController>
+<hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Area sign (group image)"><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/animal-types/${area}/image</stringProp><stringProp name="HTTPSampler.method">GET</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+<UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="look at the sign"><stringProp name="ConstantTimer.delay">${__P(think_ms,800)}</stringProp><stringProp name="RandomTimer.range">1000</stringProp></UniformRandomTimer>
+<hashTree>
+
+</hashTree>
+</hashTree>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Station scan (READ)"><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/sites/${site}/visit?ticket=${ticketId}</stringProp><stringProp name="HTTPSampler.method">GET</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+<JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="next stop"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="parameters"></stringProp><stringProp name="filename"></stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script">// after each scan, move to the next stop
+def plan = vars.get('visitPlan').split(',')
+int i = vars.get('visitIdx') as int
+if (i &lt; plan.size()) {
+  def p = plan[i].tokenize('|')
+  vars.put('site', p[0]); vars.put('area', p[1]); vars.put('enterArea', p[2])
+}
+vars.put('visitIdx', String.valueOf(i + 1))</stringProp></JSR223PostProcessor>
+<hashTree>
+
+</hashTree>
+<UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="think time"><stringProp name="ConstantTimer.delay">${__P(think_ms,800)}</stringProp><stringProp name="RandomTimer.range">2000</stringProp></UniformRandomTimer>
+<hashTree>
+
+</hashTree>
+</hashTree>
+</hashTree>
+<IfController guiclass="IfControllerPanel" testclass="IfController" testname="20% check ticket history"><stringProp name="IfController.condition">${__groovy(Math.random() &lt; 0.2)}</stringProp><boolProp name="IfController.evaluateAll">false</boolProp><boolProp name="IfController.useExpression">true</boolProp></IfController>
+<hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Ticket history"><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/tickets/${ticketId}</stringProp><stringProp name="HTTPSampler.method">GET</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+
+</hashTree>
+</hashTree>
+</hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Zookeepers"><stringProp name="ThreadGroup.on_sample_error">continue</stringProp><elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController"><boolProp name="LoopController.continue_forever">false</boolProp><intProp name="LoopController.loops">-1</intProp></elementProp><stringProp name="ThreadGroup.num_threads">${__P(keepers,3)}</stringProp><stringProp name="ThreadGroup.ramp_time">10</stringProp><boolProp name="ThreadGroup.scheduler">true</boolProp><stringProp name="ThreadGroup.duration">${__P(duration,600)}</stringProp><stringProp name="ThreadGroup.delay">0</stringProp><boolProp name="ThreadGroup.same_user_on_next_iteration">false</boolProp></ThreadGroup>
+<hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Look up site"><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/sites/${keeperSite}</stringProp><stringProp name="HTTPSampler.method">GET</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+<JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="pick site"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="parameters"></stringProp><stringProp name="filename"></stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script">// Exhibit catalog (catalog/exhibits.csv), loaded once per JMeter run; -Jcatalog=&lt;path&gt; overrides it.
+def cat = props.get('zooCatalog')
+if (cat == null) {
+  synchronized (props) {
+    cat = props.get('zooCatalog')
+    if (cat == null) {
+      def f = new File(props.getProperty('catalog', '../catalog/exhibits.csv'))
+      if (!f.isAbsolute()) f = new File(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir(), f.path)
+      def lines = f.readLines().findAll { it.trim() }
+      def head = lines[0].split(',')
+      cat = lines.drop(1).collect { l -&gt; def v = l.split(','); [head.toList(), v.toList()].transpose().collectEntries() }
+      props.put('zooCatalog', cat)
+    }
+  }
+}
+vars.put('keeperSite', cat[new Random().nextInt(cat.size())].code)</stringProp></JSR223PreProcessor>
+<hashTree>
+
+</hashTree>
+<JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="animalIds"><stringProp name="JSONPostProcessor.referenceNames">animalIds</stringProp><stringProp name="JSONPostProcessor.jsonPathExprs">$.animals[*].id</stringProp><stringProp name="JSONPostProcessor.match_numbers">-1</stringProp><stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp></JSONPostProcessor>
+<hashTree>
+
+</hashTree>
+<UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="think time"><stringProp name="ConstantTimer.delay">2000</stringProp><stringProp name="RandomTimer.range">3000</stringProp></UniformRandomTimer>
+<hashTree>
+
+</hashTree>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Care: feed / vaccinate / sample (UPDATE)"><boolProp name="HTTPSampler.postBodyRaw">true</boolProp><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"><elementProp name="" elementType="HTTPArgument"><boolProp name="HTTPArgument.always_encode">false</boolProp><stringProp name="Argument.value">${careBody}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/sites/${keeperSite}/care</stringProp><stringProp name="HTTPSampler.method">POST</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+<JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="care body"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="parameters"></stringProp><stringProp name="filename"></stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script">def r = new Random()
+int n = (vars.get('animalIds_matchNr') ?: '0') as int
+def careTypes = ['FEEDING','FEEDING','FEEDING','VACCINATION','WASTE_SAMPLE','WASTE_SAMPLE']
+def keepers = ['ana','ben','chen','dara','eli']
+def body = [type: careTypes[r.nextInt(careTypes.size())], keeper: keepers[r.nextInt(keepers.size())], notes: 'jmeter load test']
+if (n &gt; 0) body.animalId = vars.get('animalIds_' + (r.nextInt(n) + 1)) as long
+vars.put('careBody', groovy.json.JsonOutput.toJson(body))</stringProp></JSR223PreProcessor>
+<hashTree>
+
+</hashTree>
+</hashTree>
+</hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Zoo management"><stringProp name="ThreadGroup.on_sample_error">continue</stringProp><elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController"><boolProp name="LoopController.continue_forever">false</boolProp><intProp name="LoopController.loops">-1</intProp></elementProp><stringProp name="ThreadGroup.num_threads">${__P(managers,1)}</stringProp><stringProp name="ThreadGroup.ramp_time">1</stringProp><boolProp name="ThreadGroup.scheduler">true</boolProp><stringProp name="ThreadGroup.duration">${__P(duration,600)}</stringProp><stringProp name="ThreadGroup.delay">0</stringProp><boolProp name="ThreadGroup.same_user_on_next_iteration">false</boolProp></ThreadGroup>
+<hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Buy animal (CREATE)"><boolProp name="HTTPSampler.postBodyRaw">true</boolProp><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"><elementProp name="" elementType="HTTPArgument"><boolProp name="HTTPArgument.always_encode">false</boolProp><stringProp name="Argument.value">${animalBody}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/sites/${mgmtSite}/animals</stringProp><stringProp name="HTTPSampler.method">POST</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+<JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="choose animal"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="parameters"></stringProp><stringProp name="filename"></stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script">// Exhibit catalog (catalog/exhibits.csv), loaded once per JMeter run; -Jcatalog=&lt;path&gt; overrides it.
+def cat = props.get('zooCatalog')
+if (cat == null) {
+  synchronized (props) {
+    cat = props.get('zooCatalog')
+    if (cat == null) {
+      def f = new File(props.getProperty('catalog', '../catalog/exhibits.csv'))
+      if (!f.isAbsolute()) f = new File(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir(), f.path)
+      def lines = f.readLines().findAll { it.trim() }
+      def head = lines[0].split(',')
+      cat = lines.drop(1).collect { l -&gt; def v = l.split(','); [head.toList(), v.toList()].transpose().collectEntries() }
+      props.put('zooCatalog', cat)
+    }
+  }
+}
+// Buy another animal for a random exhibit; species and image default to the exhibit's.
+def r = new Random()
+def c = cat[r.nextInt(cat.size())]
+def names = ['Nova','Ziggy','Luna','Odin','Maple','Pebble','Kofi','Ayo','Indra','Juno']
+vars.put('mgmtSite', c.code)
+vars.put('animalBody', groovy.json.JsonOutput.toJson([name: names[r.nextInt(names.size())], animalType: c.animal_type]))</stringProp></JSR223PreProcessor>
+<hashTree>
+
+</hashTree>
+<JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="newAnimalId"><stringProp name="JSONPostProcessor.referenceNames">newAnimalId</stringProp><stringProp name="JSONPostProcessor.jsonPathExprs">$.id</stringProp><stringProp name="JSONPostProcessor.match_numbers">1</stringProp><stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp></JSONPostProcessor>
+<hashTree>
+
+</hashTree>
+<UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="think time"><stringProp name="ConstantTimer.delay">${__P(mgmt_pause_ms,15000)}</stringProp><stringProp name="RandomTimer.range">10000</stringProp></UniformRandomTimer>
+<hashTree>
+
+</hashTree>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Rename animal (UPDATE)"><boolProp name="HTTPSampler.postBodyRaw">true</boolProp><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"><elementProp name="" elementType="HTTPArgument"><boolProp name="HTTPArgument.always_encode">false</boolProp><stringProp name="Argument.value">{"name":"${__RandomString(6,abcdefghijklmnop)}"}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/sites/${mgmtSite}/animals/${newAnimalId}</stringProp><stringProp name="HTTPSampler.method">PUT</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+<UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="think time"><stringProp name="ConstantTimer.delay">5000</stringProp><stringProp name="RandomTimer.range">5000</stringProp></UniformRandomTimer>
+<hashTree>
+
+</hashTree>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Sell animal (DELETE)"><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/sites/${mgmtSite}/animals/${newAnimalId}</stringProp><stringProp name="HTTPSampler.method">DELETE</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+<UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="think time"><stringProp name="ConstantTimer.delay">${__P(mgmt_pause_ms,15000)}</stringProp><stringProp name="RandomTimer.range">10000</stringProp></UniformRandomTimer>
+<hashTree>
+
+</hashTree>
+</hashTree>
+</hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Invalid tickets"><stringProp name="ThreadGroup.on_sample_error">continue</stringProp><elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController"><boolProp name="LoopController.continue_forever">false</boolProp><intProp name="LoopController.loops">-1</intProp></elementProp><stringProp name="ThreadGroup.num_threads">${__P(fraudsters,1)}</stringProp><stringProp name="ThreadGroup.ramp_time">1</stringProp><boolProp name="ThreadGroup.scheduler">true</boolProp><stringProp name="ThreadGroup.duration">${__P(duration,600)}</stringProp><stringProp name="ThreadGroup.delay">0</stringProp><boolProp name="ThreadGroup.same_user_on_next_iteration">false</boolProp></ThreadGroup>
+<hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Station scan with bogus ticket"><elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"></collectionProp></elementProp><stringProp name="HTTPSampler.path">/zoo/api/sites/lion/visit?ticket=forged-${__RandomString(8,0123456789abcdef)}</stringProp><stringProp name="HTTPSampler.method">GET</stringProp><boolProp name="HTTPSampler.follow_redirects">true</boolProp><boolProp name="HTTPSampler.use_keepalive">true</boolProp></HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="expect 403"><collectionProp name="Asserion.test_strings"><stringProp name="c">403</stringProp></collectionProp><stringProp name="Assertion.custom_message"></stringProp><stringProp name="Assertion.test_field">Assertion.response_code</stringProp><boolProp name="Assertion.assume_success">true</boolProp><intProp name="Assertion.test_type">8</intProp></ResponseAssertion>
+<hashTree>
+
+</hashTree>
+<UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="think time"><stringProp name="ConstantTimer.delay">5000</stringProp><stringProp name="RandomTimer.range">5000</stringProp></UniformRandomTimer>
+<hashTree>
+
+</hashTree>
+</hashTree>
+</hashTree>
+</hashTree>
+</hashTree>
+</jmeterTestPlan>

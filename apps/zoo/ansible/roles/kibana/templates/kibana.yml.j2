@@ -1,0 +1,9 @@
+# Managed by Ansible (roles/kibana)
+server.host: "0.0.0.0"
+server.port: {{ port_kibana }}
+server.name: kibana
+server.publicBaseUrl: "http://kibana.{{ zoo_domain }}:{{ port_kibana }}"
+elasticsearch.hosts: ["http://elasticsearch.{{ zoo_domain }}:{{ port_elasticsearch }}"]
+telemetry.optIn: false
+telemetry.allowChangingOptInStatus: false
+logging.root.level: warn

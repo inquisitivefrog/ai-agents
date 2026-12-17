@@ -1,0 +1,43 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+  },
+  "app_image_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "solid light blue background"
+    },
+    "layer_3_action": {
+      "subject": "Eleven animals: Beaver, Raccoon, Cottontail Rabbit, Squirrel, Gopher, Prairie Dog, Porcupine, Field Mouse, Skunk, Muskrat, and Chipmunk",
+      "features": [
+        "Beaver: large grounded brown clay build in the center-back with a broad flat scaly tail, small rounded ears, and a calm closed-mouth expression",
+        "Porcupine: stocky dark brown-and-tan clay body in the back right covered in sculpted blunt quills, with a gentle closed-mouth expression",
+        "Raccoon: medium build standing on the back left with grey-brown fur, black eye mask, ringed tail, and a friendly closed-mouth expression",
+        "Skunk: medium black clay body with bold white dorsal stripes and a fluffy raised tail, seated on the left with a calm expression",
+        "Cottontail Rabbit: brown-and-tan clay coat seated on the right with upright ears, white fluffy tail, and gentle eyes",
+        "Muskrat: sleek dark brown clay build with a long thin tail, seated next to the Beaver with a calm closed-mouth expression",
+        "Squirrel: reddish-grey clay coat with a large curled bushy tail, seated in the middle row with friendly eyes",
+        "Prairie Dog: sandy tan clay build standing upright in the front-center with short ears, slim tail, and a calm expression",
+        "Gopher: compact brown clay body in the front-left with small ears, sturdy paws, and a gentle closed-mouth expression",
+        "Chipmunk: small striped reddish-brown clay body seated in the front-right with dark and white back stripes and a friendly expression",
+        "Field Mouse: tiny warm brown clay build with large rounded ears, long slender tail, and gentle dark eyes seated in the very front"
+      ],
+      "action": "A balanced 1:1 square group portrait featuring all eleven animals arranged together on the solid light blue background with clear size and silhouette variety from the larger Beaver, Porcupine, and Raccoon down to the tiny Chipmunk and Field Mouse. Every animal has smooth tactile clay textures and exhibits a calm, gentle, and approachable expression with strictly closed mouths, zero visible teeth, and no aggression, hunting, or bared teeth, positioned above a bright red mixed-case 3D title 'Rodents' centered at the bottom.",
+      "title": {
+        "text": "Rodents",
+        "color": "red",
+        "style": "3D mixed-case",
+        "position": "centered at bottom"
+      }
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly 3D animation style, cinematic CGI, Octane render, smooth tactile clay textures, soft studio lighting with ambient occlusion."
+  },
+  "app_image_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "blank light blue canvas"
+    },
+    "layer_3_action": {
+      "subject": "Group of six primates: Chimpanzee, Mandrill, Gorilla, Baboon, Orangutan, Spider Monkey",
+      "features": [
+        "Gorilla: massive seated body and broad shoulders from v2, paired with v1's soft rounded cheeks, gentle brow ridge, wider friendly eyes, and a smooth approachable smile (no heavy angular brow or blocky jawline)",
+        "Orangutan: positioned behind the baboon as in v2, paired with v1's warm open smiling expression, smooth rounded cheek pads, and bright expressive eyes (no overly heavy flat flanges or stern straight mouth)",
+        "Mandrill: broad chest, stockier build, thick yellow-orange mane, and bold facial ridges facing forward on all fours as in v2, with a calm closed-mouth expression and soft eyes (no visible teeth)",
+        "Baboon: standing in a clean side profile showing a leaner build, longer legs, smooth muzzle, and long curved tail as in v2",
+        "Chimpanzee: standing on the left with rounded, friendly clay features",
+        "Spider Monkey: perched on a branch on the upper right with its prehensile tail curled securely around an upper branch"
+      ],
+      "action": "A tight 1:1 square group portrait using v2's blocking and distinct silhouettes, softened with v1's warm, approachable facial expressions across all six animals. Every primate looks relaxed and friendly with no aggression, stern angularity, or bared teeth, above a bright red mixed-case 3D title reading Primates centered at the bottom."
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  }
+}

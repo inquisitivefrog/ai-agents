@@ -1,0 +1,81 @@
+- name: "{{ svc_name }} - controller download cache"
+  ansible.builtin.file:
+    path: "{{ download_cache }}"
+    state: directory
+    mode: "0755"
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: "{{ svc_name }} - download once on the controller"
+  ansible.builtin.get_url:
+    url: "{{ svc_url }}"
+    dest: "{{ download_cache }}/{{ svc_url | basename }}"
+    mode: "0644"
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: "{{ svc_name }} - system user"
+  ansible.builtin.user:
+    name: "{{ svc_user }}"
+    system: true
+    shell: /sbin/nologin
+    create_home: false
+
+- name: "{{ svc_name }} - unpack"
+  ansible.builtin.unarchive:
+    src: "{{ download_cache }}/{{ svc_url | basename }}"
+    dest: /opt
+    creates: "/opt/{{ svc_archive_dir }}/{{ svc_binaries[0] }}"
+
+# /usr/local/bin gets the bin_t SELinux label, so systemd may execute it under enforcing mode.
+- name: "{{ svc_name }} - install binaries"
+  ansible.builtin.copy:
+    src: "/opt/{{ svc_archive_dir }}/{{ item }}"
+    dest: "/usr/local/bin/{{ item }}"
+    remote_src: true
+    mode: "0755"
+  loop: "{{ svc_binaries }}"
+  register: svc_bin
+
+- name: "{{ svc_name }} - directories"
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ svc_user }}"
+    group: "{{ svc_user }}"
+    mode: "0750"
+  loop: "{{ svc_dirs }}"
+
+- name: "{{ svc_name }} - environment (may hold secrets)"
+  ansible.builtin.copy:
+    dest: "/etc/default/{{ svc_name }}"
+    content: |
+      {% for k, v in svc_env.items() %}
+      {{ k }}={{ v }}
+      {% endfor %}
+    mode: "0600"
+  register: svc_envfile
+
+- name: "{{ svc_name }} - systemd unit"
+  ansible.builtin.template:
+    src: service.j2
+    dest: "/etc/systemd/system/{{ svc_name }}.service"
+    mode: "0644"
+  register: svc_unit
+
+- name: "{{ svc_name }} - firewall"
+  ansible.posix.firewalld:
+    port: "{{ svc_port }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+  when: svc_port is not none
+
+- name: "{{ svc_name }} - running"
+  ansible.builtin.systemd_service:
+    name: "{{ svc_name }}"
+    enabled: true
+    daemon_reload: "{{ svc_unit.changed }}"
+    state: "{{ 'restarted' if (svc_bin.changed or svc_unit.changed or svc_envfile.changed or svc_force_restart | default(false)) else 'started' }}"

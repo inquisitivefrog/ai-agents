@@ -1,0 +1,33 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly CGI Octane clay render, smooth tactile clay textures, grounded mature animal proportions (no chibi, toy, or cub scaling), soft studio lighting and ambient occlusion."
+  },
+  "app_image_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "solid light blue background"
+    },
+    "layer_3_action": {
+      "subject": "Single animal: Field Mouse",
+      "features": [
+        "Field Mouse: tiny warm brown clay build with large rounded ears, long slender tail, and gentle dark eyes seated in the very front"
+      ],
+      "action": "A balanced 1:1 square solo portrait of a Field Mouse centered on the solid light blue background. The animal has smooth tactile clay textures and exhibits a calm, gentle, and approachable expression with a strictly closed mouth, zero visible teeth, and no aggression, hunting, or bared teeth, positioned above a bright red mixed-case 3D title 'Field Mouse' centered at the bottom.",
+      "title": {
+        "text": "Field Mouse",
+        "color": "red",
+        "style": "3D mixed-case",
+        "position": "centered at bottom"
+      }
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  }
+}

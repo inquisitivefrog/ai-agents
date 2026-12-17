@@ -1,0 +1,32 @@
+{
+  "style_registry": {
+    "style_id": "STYLE_CLAY_MASTER",
+    "description": "High-poly 3D animation style, cinematic CGI, Octane render, smooth tactile clay textures, soft studio lighting with ambient occlusion."
+  },
+  "app_image_config": {
+    "layer_1_style": {
+      "style_id": "STYLE_CLAY_MASTER"
+    },
+    "layer_2_setting": {
+      "mode": "SOLID_CANVAS_FOR_TITLE",
+      "canvas_color": "blank light blue canvas"
+    },
+    "layer_3_action": {
+      "subject": "Group of six felines: Black Panther, Tiger, Lion, Cougar, Lynx, Ocelot",
+      "features": [
+        "Black Panther: sleek dark charcoal-black coat, long curved tail, warm golden-amber eyes, gentle closed-mouth expression",
+        "Tiger: tall and stately in the back row with rich orange fur, dark stripes, white muzzle/cheeks, and a calm friendly expression",
+        "Lion: large golden-tan mane and body with a soft, warm closed-mouth smile and gentle eyes",
+        "Cougar: smooth tan/fawn coat with a pale underside and muzzle, seated calmly on the right with friendly eyes",
+        "Lynx: spotted tan coat, distinctive pointed ear tufts and flared cheek ruffs, seated in front with a gentle expression",
+        "Ocelot: smaller spotted and chain-patterned coat with a ringed tail, seated in front beside the lynx with warm friendly eyes"
+      ],
+      "action": "A balanced 1:1 square group portrait with clear size and silhouette variety across all six felines. Every animal looks calm, gentle, and approachable with closed-mouth expressions and zero aggression, hunting, or bared teeth, above a bright red mixed-case 3D title reading Big Cats centered at the bottom."
+    },
+    "technical_specs": {
+      "aspect_ratio": "1:1",
+      "resolution": "1024x1024",
+      "framing_preset": "SQUARE_HERO_CARD"
+    }
+  }
+}

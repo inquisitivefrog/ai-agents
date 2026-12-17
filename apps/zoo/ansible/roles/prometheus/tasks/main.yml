@@ -1,0 +1,50 @@
+- name: Config directory
+  ansible.builtin.file:
+    path: /etc/prometheus
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: prometheus.yml
+  ansible.builtin.template:
+    src: prometheus.yml.j2
+    dest: /etc/prometheus/prometheus.yml
+    mode: "0644"
+  register: prom_config
+
+- name: Alert rules
+  ansible.builtin.template:
+    src: zoo-alerts.yml.j2
+    dest: /etc/prometheus/zoo-alerts.yml
+    mode: "0644"
+  register: prom_rules
+
+- name: Prometheus server
+  ansible.builtin.include_role:
+    name: binary_service
+  vars:
+    svc_name: prometheus
+    svc_description: Prometheus server
+    svc_url: "https://github.com/prometheus/prometheus/releases/download/v{{ prometheus_version }}/prometheus-{{ prometheus_version }}.linux-arm64.tar.gz"
+    svc_archive_dir: "prometheus-{{ prometheus_version }}.linux-arm64"
+    svc_binaries: [prometheus, promtool]
+    svc_dirs: [/var/lib/prometheus]
+    svc_port: "{{ port_prometheus }}"
+    svc_args: >-
+      --config.file=/etc/prometheus/prometheus.yml
+      --storage.tsdb.path=/var/lib/prometheus
+      --storage.tsdb.retention.time={{ prometheus_retention_time }}
+      --storage.tsdb.retention.size={{ prometheus_retention_size }}
+      --web.listen-address=:{{ port_prometheus }}
+      --web.enable-lifecycle
+
+- name: Validate config and rules
+  ansible.builtin.command: promtool check config /etc/prometheus/prometheus.yml
+  changed_when: false
+
+- name: Reload on config change
+  ansible.builtin.systemd_service:
+    name: prometheus
+    state: reloaded
+  when: prom_config.changed or prom_rules.changed
