@@ -14,7 +14,8 @@ The lab is built up in small pull requests. This stage provides the **VMs only**
 cd apps/zoo
 make prereqs   # brew install lima (if missing)
 make check     # RAM / disk / tools preflight
-make infra     # download + verify the image, create the VMs, write the Ansible inventory
+make infra     # download + verify the image, create/start the VMs, write the Ansible inventory
+               # (or step by step: make start && make plan, review it, then make apply)
 make status    # VM state and IPs
 make ssh-web1  # log in to a VM as zooadmin
 make down      # destroy the VMs

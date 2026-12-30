@@ -55,8 +55,13 @@ Consequences worth knowing:
   Forcing `terraform_data` to re-run on every apply isn't an option: re-running means replacing, and
   replacing runs the destroy provisioner, which deletes the VM.
 - **A change to a VM's rendered YAML replaces it**: delete and recreate, so its data is lost. That
-  includes cpus, memory, disk and the SSH key. Use `make plan` first.
-- `make infra` runs `apply -auto-approve`. It touches only Lima instances named `zoo-*`.
+  includes cpus, memory, disk and the SSH key. Read `make plan` before applying.
+- **Two ways to apply.** `make infra` starts stopped VMs, then runs `apply -auto-approve`, for quick
+  rebuilds. For a reviewed change: `make start`, `make plan` (saves `terraform/tfplan`), read the plan,
+  then `make apply`, which applies exactly that plan and deletes it. Terraform refuses a saved plan if the
+  state changed after it was made. Terraform options can't be passed through `make` (`make plan -out=x`
+  goes to Make, not Terraform); run `terraform -chdir=infra/terraform …` directly for anything unusual.
+  Either way, only Lima instances named `zoo-*` are touched.
 - `lima-up.sh` keeps a copy of the config each VM was created with (`~/.lima/zoo-<name>/zoo-config.yaml`).
   A stopped VM whose config differs, or that has no copy (for example, an interrupted create), is recreated.
 

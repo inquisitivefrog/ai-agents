@@ -11,10 +11,11 @@ IMAGE_URL := https://cloud.centos.org/centos/9-stream/aarch64/images/CentOS-Stre
 IMAGE     := $(HOME)/.cache/zoo-lab/$(notdir $(IMAGE_URL))
 
 TF_VARS ?=
+TF_PLAN := $(TF_DIR)/tfplan
 TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var ssh_private_key_path=$(SSH_KEY) \
            $(if $(TF_VARS),-var-file=$(TF_VARS))
 
-.PHONY: help prereqs check keys image start stop plan infra status down
+.PHONY: help prereqs check keys image start stop plan apply infra status down
 
 help: ## List targets
 	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -49,13 +50,21 @@ stop: ## Stop all running zoo-* VMs (frees their RAM; disks are kept)
 	@limactl list --format '{{.Name}} {{.Status}}' | awk '$$1 ~ /^zoo-/ && $$2 == "Running" {print $$1}' \
 	  | xargs -n1 -P4 limactl stop
 
-plan: keys image ## Terraform plan (TF_VARS=compact.tfvars for the 8-VM layout)
+# Saved-plan workflow: `make plan` writes infra/terraform/tfplan, you review it, `make apply` applies exactly
+# that plan (Terraform refuses it if the state changed since). `make infra` = start + plan + apply in one step.
+plan: keys image ## Terraform plan, saved to infra/terraform/tfplan (TF_VARS=compact.tfvars for 8 VMs)
 	terraform -chdir=$(TF_DIR) init -input=false >/dev/null
-	terraform -chdir=$(TF_DIR) plan -input=false $(TF_ARGS)
+	terraform -chdir=$(TF_DIR) plan -input=false -out=$(TF_PLAN) $(TF_ARGS)
+
+apply: ## Apply the plan saved by `make plan`, then delete it
+	@[ -f $(TF_PLAN) ] || { echo "no saved plan - run make plan first"; exit 1; }
+	terraform -chdir=$(TF_DIR) apply -input=false -parallelism=4 $(TF_PLAN)
+	rm -f $(TF_PLAN)
 
 infra: keys image start ## Create/start VMs and write ansible/inventory/hosts.yml
 	terraform -chdir=$(TF_DIR) init -input=false >/dev/null
 	terraform -chdir=$(TF_DIR) apply -input=false -auto-approve -parallelism=4 $(TF_ARGS)
+	rm -f $(TF_PLAN)
 
 status: ## VM state and IPs
 	@limactl list | awk 'NR==1 || /^zoo-/'
@@ -67,4 +76,4 @@ ssh-%: ## SSH to a VM as zooadmin, e.g. make ssh-web1
 
 down: ## Destroy all zoo VMs (keeps the cached image and SSH key)
 	terraform -chdir=$(TF_DIR) destroy -input=false -auto-approve $(TF_ARGS)
-	rm -f $(SSH_DIR)/known_hosts
+	rm -f $(SSH_DIR)/known_hosts $(TF_PLAN)
