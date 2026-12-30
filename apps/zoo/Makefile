@@ -14,7 +14,7 @@ TF_VARS ?=
 TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var ssh_private_key_path=$(SSH_KEY) \
            $(if $(TF_VARS),-var-file=$(TF_VARS))
 
-.PHONY: help prereqs check keys image plan infra status down
+.PHONY: help prereqs check keys image start stop plan infra status down
 
 help: ## List targets
 	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -39,11 +39,20 @@ $(IMAGE):
 	  [ "$$expected" = "$$actual" ] || { echo "checksum mismatch: $$actual != $$expected"; exit 1; }
 	mv $@.part $@
 
-plan: keys image ## Terraform plan (TF_VARS=compact.tfvars for the 8-VM layout)
+# Terraform starts a VM only when it creates it, so VMs stopped since (reboot, `make stop`) are started here.
+start: ## Start any stopped zoo-* VMs
+	@limactl list --format '{{.Name}} {{.Status}}' | awk '$$1 ~ /^zoo-/ && $$2 == "Stopped" {print $$1}' \
+	  | xargs -n1 -P4 limactl start --tty=false
+
+stop: ## Stop all running zoo-* VMs (frees their RAM; disks are kept)
+	@limactl list --format '{{.Name}} {{.Status}}' | awk '$$1 ~ /^zoo-/ && $$2 == "Running" {print $$1}' \
+	  | xargs -n1 -P4 limactl stop
+
+plan: keys image start ## Terraform plan (TF_VARS=compact.tfvars for the 8-VM layout)
 	terraform -chdir=$(TF_DIR) init -input=false >/dev/null
 	terraform -chdir=$(TF_DIR) plan -input=false $(TF_ARGS)
 
-infra: keys image ## Create/start VMs and write ansible/inventory/hosts.yml
+infra: keys image start ## Create/start VMs and write ansible/inventory/hosts.yml
 	terraform -chdir=$(TF_DIR) init -input=false >/dev/null
 	terraform -chdir=$(TF_DIR) apply -input=false -auto-approve -parallelism=4 $(TF_ARGS)
 

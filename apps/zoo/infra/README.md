@@ -47,8 +47,12 @@ There is no official Lima provider, so [`terraform/main.tf`](terraform/main.tf) 
 
 Consequences worth knowing:
 
-- **State tracks "created", not "running".** `terraform plan` won't notice a stopped VM; `make status`
-  (`limactl list`) shows the real state. `make infra` starts stopped VMs again.
+- **State tracks "created", not "running".** `terraform_data.vm` runs `lima-up.sh` only when the
+  resource is created or replaced, so Terraform never starts a VM that was stopped later (by a reboot or
+  `make stop`). `make start` does, and `make plan` / `make infra` run it first. `vm-facts.sh` refuses
+  a VM that isn't running rather than waiting for it. `make status` (`limactl list`) shows the real state.
+  Forcing `terraform_data` to re-run on every apply isn't an option: re-running means replacing, and
+  replacing runs the destroy provisioner, which deletes the VM.
 - **A change to a VM's rendered YAML replaces it**: delete and recreate, so its data is lost. That
   includes cpus, memory, disk and the SSH key. Use `make plan` first.
 - `make infra` runs `apply -auto-approve`. It touches only Lima instances named `zoo-*`.
@@ -68,8 +72,9 @@ Consequences worth knowing:
 | Symptom | Check |
 |---|---|
 | `make infra` hangs or fails on one VM | `limactl list`; logs in `~/.lima/zoo-<name>/` (`ha.stderr.log`, `serial*.log`) |
+| `zoo-… is Stopped; run 'make start'` | Run `make start`, or `make infra` (which runs it first) |
 | `no vzNAT address found for zoo-…` | The VM booted without its vzNAT NIC. `limactl stop zoo-<name>`, then `make infra` |
-| A VM was deleted outside Terraform | `make infra` fails in `vm-facts.sh`. Run `terraform -chdir=terraform state rm 'terraform_data.vm["<name>"]'`, then `make infra` |
+| `zoo-… does not exist` (deleted outside Terraform) | Run `terraform -chdir=terraform state rm 'terraform_data.vm["<name>"]'`, then `make infra` |
 | VMs won't start, or the disk fills up | `make check`. The VMs need ~20-25 GB (compact ~17 GB) plus room to grow; `df -h ~` |
 | `ssh: Permission denied` | `make ssh-<name>` uses `infra/.ssh/zoo_ed25519`. If the key was regenerated, the VMs must be recreated |
 | Wrong Terraform version | `tfenv list` should show `* 1.17.3 … (set by …/.terraform-version)`; run `tfenv install` |

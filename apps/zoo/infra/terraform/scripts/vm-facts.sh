@@ -4,6 +4,14 @@
 set -euo pipefail
 instance="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["instance"])')"
 
+# Terraform only starts a VM when it creates it, so a VM stopped since then can't answer. Fail fast.
+status="$(limactl list --format '{{.Status}}' "$instance" 2>/dev/null || true)"
+case "$status" in
+  Running) ;;
+  "") echo "$instance does not exist (deleted outside Terraform?); see infra/README.md" >&2; exit 1 ;;
+  *)  echo "$instance is $status; run 'make start' (make infra does this first)" >&2; exit 1 ;;
+esac
+
 for _ in $(seq 1 60); do
   ip="$(limactl shell --workdir / "$instance" -- ip -4 -o addr show scope global 2>/dev/null \
         | awk '{split($4,a,"/"); print a[1]}' | grep -v '^192\.168\.5\.' | head -n1 || true)"
