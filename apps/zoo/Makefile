@@ -1,0 +1,79 @@
+# Zoo lab: local VMs on Apple Silicon (Lima, driven by Terraform).
+# `make help` lists targets. Typical first run:  make check && make infra && make status
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+ROOT      := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+TF_DIR    := $(ROOT)/infra/terraform
+SSH_DIR   := $(ROOT)/infra/.ssh
+SSH_KEY   := $(SSH_DIR)/zoo_ed25519
+IMAGE_URL := https://cloud.centos.org/centos/9-stream/aarch64/images/CentOS-Stream-GenericCloud-9-latest.aarch64.qcow2
+IMAGE     := $(HOME)/.cache/zoo-lab/$(notdir $(IMAGE_URL))
+
+TF_VARS ?=
+TF_PLAN := $(TF_DIR)/tfplan
+TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var ssh_private_key_path=$(SSH_KEY) \
+           $(if $(TF_VARS),-var-file=$(TF_VARS))
+
+.PHONY: help prereqs check keys image start stop plan apply infra status down
+
+help: ## List targets
+	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
+
+prereqs: ## Install missing host tools with Homebrew (lima)
+	@command -v limactl >/dev/null || brew install lima
+
+check: ## Preflight: tools, RAM, free disk
+	@$(ROOT)/scripts/preflight.sh
+
+keys: $(SSH_KEY) ## SSH key for the zooadmin automation user
+$(SSH_KEY):
+	@mkdir -p $(SSH_DIR) && chmod 700 $(SSH_DIR)
+	ssh-keygen -q -t ed25519 -N '' -C zoo-lab-automation -f $@
+
+image: $(IMAGE) ## Download + verify the CentOS Stream 9 aarch64 cloud image (once)
+$(IMAGE):
+	@mkdir -p $(dir $@)
+	curl -fL --progress-bar -o $@.part $(IMAGE_URL)
+	@expected=$$(curl -fsSL $(IMAGE_URL).SHA256SUM | awk '/^SHA256/{print $$NF}'); \
+	  actual=$$(shasum -a 256 $@.part | awk '{print $$1}'); \
+	  [ "$$expected" = "$$actual" ] || { echo "checksum mismatch: $$actual != $$expected"; exit 1; }
+	mv $@.part $@
+
+# Terraform starts a VM only when it creates it, so VMs stopped since (reboot, `make stop`) are started here.
+# `make infra` runs this first; `make plan` does not (a plan changes nothing), so run it yourself before a plan.
+start: ## Start any stopped zoo-* VMs
+	@limactl list --format '{{.Name}} {{.Status}}' | awk '$$1 ~ /^zoo-/ && $$2 == "Stopped" {print $$1}' \
+	  | xargs -n1 -P4 limactl start --tty=false
+
+stop: ## Stop all running zoo-* VMs (frees their RAM; disks are kept)
+	@limactl list --format '{{.Name}} {{.Status}}' | awk '$$1 ~ /^zoo-/ && $$2 == "Running" {print $$1}' \
+	  | xargs -n1 -P4 limactl stop
+
+# Saved-plan workflow: `make plan` writes infra/terraform/tfplan, you review it, `make apply` applies exactly
+# that plan (Terraform refuses it if the state changed since). `make infra` = start + plan + apply in one step.
+plan: keys image ## Terraform plan, saved to infra/terraform/tfplan (TF_VARS=compact.tfvars for 8 VMs)
+	terraform -chdir=$(TF_DIR) init -input=false >/dev/null
+	terraform -chdir=$(TF_DIR) plan -input=false -out=$(TF_PLAN) $(TF_ARGS)
+
+apply: ## Apply the plan saved by `make plan`, then delete it
+	@[ -f $(TF_PLAN) ] || { echo "no saved plan - run make plan first"; exit 1; }
+	terraform -chdir=$(TF_DIR) apply -input=false -parallelism=4 $(TF_PLAN)
+	rm -f $(TF_PLAN)
+
+infra: keys image start ## Create/start VMs and write ansible/inventory/hosts.yml
+	terraform -chdir=$(TF_DIR) init -input=false >/dev/null
+	terraform -chdir=$(TF_DIR) apply -input=false -auto-approve -parallelism=4 $(TF_ARGS)
+	rm -f $(TF_PLAN)
+
+status: ## VM state and IPs
+	@limactl list | awk 'NR==1 || /^zoo-/'
+	@terraform -chdir=$(TF_DIR) output hosts 2>/dev/null || true
+
+ssh-%: ## SSH to a VM as zooadmin, e.g. make ssh-web1
+	@ip=$$(terraform -chdir=$(TF_DIR) output -json hosts | python3 -c 'import json,sys; print(json.load(sys.stdin)["$*"])'); \
+	ssh -i $(SSH_KEY) -o UserKnownHostsFile=$(SSH_DIR)/known_hosts -o StrictHostKeyChecking=accept-new zooadmin@$$ip
+
+down: ## Destroy all zoo VMs (keeps the cached image and SSH key)
+	terraform -chdir=$(TF_DIR) destroy -input=false -auto-approve $(TF_ARGS)
+	rm -f $(SSH_DIR)/known_hosts $(TF_PLAN)

@@ -1,0 +1,11 @@
+# terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/.generated/
+infra/terraform/tfplan
+# secrets / per-machine state
+infra/.ssh/
+ansible/inventory/hosts.yml
+# macOS
+.DS_Store
