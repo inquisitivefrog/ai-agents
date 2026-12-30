@@ -24,10 +24,11 @@ make down      # destroy the VMs
 
 | Path | Contents |
 |---|---|
-| [`infra/terraform/`](infra/terraform) | VM definitions; drives `limactl`; generates the Ansible inventory |
+| [`infra/`](infra/README.md) | VM definitions (Terraform drives `limactl`), Lima primer, troubleshooting |
 | [`scripts/`](scripts) | `preflight.sh` (`make check`) |
 | [`docs/decisions/`](docs/decisions/README.md) | Architecture Decision Records |
 
 ## Requirements
 macOS on Apple Silicon, 24 GB RAM (16 GB with `TF_VARS=compact.tfvars`), and **at least ~30 GB free disk
-(40+ recommended)**. Tools: Homebrew, Terraform, Lima.
+(40+ recommended)**. Tools: Homebrew, Terraform 1.17 (via tfenv, pinned in
+`infra/terraform/.terraform-version`), Lima 2.x. See [infra/README.md](infra/README.md).
