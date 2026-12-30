@@ -14,12 +14,16 @@ each choice are in ADRs [0001](../docs/decisions/0001-topology-one-vm-per-compon
 | Tool | Version | How it is pinned |
 |---|---|---|
 | Terraform | 1.17.3 | `terraform/.terraform-version` (read by [tfenv](https://github.com/tfutils/tfenv) and by CI); `versions.tf` requires `~> 1.17` (1.17 or newer, below 2.0) |
-| Providers | `hashicorp/local` ~> 2.5, `hashicorp/external` ~> 2.3 | `versions.tf` + the committed `.terraform.lock.hcl` |
+| Providers | `hashicorp/local` ~> 2.5, `hashicorp/external` ~> 2.3 | `versions.tf` + the committed `.terraform.lock.hcl`, with checksums for darwin_arm64 (Mac), linux_amd64 and linux_arm64 (CI) |
 | Lima | 2.x | `brew install lima` (`make prereqs`) |
 
 Use tfenv as the only Terraform on the Mac. In `terraform/`, it switches to the pinned version on its own
 (`tfenv install` fetches it the first time). Don't also install Homebrew's `terraform`: whichever binary
 comes first on `PATH` would win, and versions would drift without anyone noticing.
+
+After changing provider versions, record checksums for every platform, or CI's
+`init -lockfile=readonly` fails:
+`terraform -chdir=terraform providers lock -platform=darwin_arm64 -platform=linux_amd64 -platform=linux_arm64`.
 
 ## Lima in 60 seconds (for Terraform folks)
 
@@ -72,6 +76,20 @@ Consequences worth knowing:
 - **Scaling the web tier:** add `web3 = { groups = ["tomcat"], ... }` to `var.vms`.
 - **Sizes** use Lima syntax (`"1536MiB"`, `"10GiB"`). Disks must be at least `10GiB`, the size of the base
   image; a validation rule enforces this.
+
+## Tests
+
+`terraform/tests/` holds plan-only unit tests: Lima configs, group membership, the compact layout and the
+disk validation. They need no Lima and touch no VM, so CI runs them on every PR:
+
+```bash
+make test   # from apps/zoo: both layouts, exactly as CI runs them
+make lint   # terraform fmt + validate, tflint, shellcheck
+```
+
+Keep every test `command = plan`. Terraform runs `local-exec` provisioners even for overridden or mocked
+resources, so an `apply` test would create real VMs, and its teardown would delete them.
+The vzNAT IPs only exist once the VMs do, so the tests can't check them; `make infra` does.
 
 ## Troubleshooting
 

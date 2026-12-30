@@ -1,0 +1,22 @@
+# Pipeline 1: the gate. Runs on every PR into develop or main and on every push to develop.
+# Branch protection requires it to pass before a PR can merge, including the develop -> main PR.
+name: ci-develop
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or PR cancels the run it replaces.
+concurrency:
+  group: ci-develop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
