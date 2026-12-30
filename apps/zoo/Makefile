@@ -12,19 +12,38 @@ IMAGE     := $(HOME)/.cache/zoo-lab/$(notdir $(IMAGE_URL))
 
 TF_VARS ?=
 TF_PLAN := $(TF_DIR)/tfplan
+TF      := terraform -chdir=$(TF_DIR)
+# -lockfile=readonly: fail instead of silently changing the committed provider lock file.
+TF_INIT := $(TF) init -backend=false -input=false -lockfile=readonly >/dev/null
 TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var ssh_private_key_path=$(SSH_KEY) \
            $(if $(TF_VARS),-var-file=$(TF_VARS))
 
-.PHONY: help prereqs check keys image start stop plan apply infra status down
+.PHONY: help prereqs check lint test keys image start stop plan apply infra status down
 
 help: ## List targets
 	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
-prereqs: ## Install missing host tools with Homebrew (lima)
+prereqs: ## Install missing host tools with Homebrew (lima, tflint, shellcheck)
 	@command -v limactl >/dev/null || brew install lima
+	@command -v tflint >/dev/null || brew install tflint
+	@command -v shellcheck >/dev/null || brew install shellcheck
 
 check: ## Preflight: tools, RAM, free disk
 	@$(ROOT)/scripts/preflight.sh
+
+# lint and test are exactly what CI runs (.github/workflows/checks.yml calls them), so a green
+# `make lint test` on the Mac means a green CI. Neither needs Lima or touches a VM.
+lint: ## Static checks: terraform fmt + validate, tflint, shellcheck
+	$(TF) fmt -check -recursive -diff
+	$(TF_INIT)
+	$(TF) validate
+	cd $(TF_DIR) && tflint --init >/dev/null && tflint --format compact
+	shellcheck $(ROOT)/scripts/*.sh $(TF_DIR)/scripts/*.sh
+
+test: ## Unit tests: plan-only Terraform tests, default and compact layouts
+	$(TF_INIT)
+	$(TF) test -filter=tests/vms.tftest.hcl
+	$(TF) test -filter=tests/compact.tftest.hcl -var-file=compact.tfvars
 
 keys: $(SSH_KEY) ## SSH key for the zooadmin automation user
 $(SSH_KEY):

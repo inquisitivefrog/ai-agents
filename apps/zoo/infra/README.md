@@ -14,12 +14,16 @@ each choice are in ADRs [0001](../docs/decisions/0001-topology-one-vm-per-compon
 | Tool | Version | How it is pinned |
 |---|---|---|
 | Terraform | 1.17.3 | `terraform/.terraform-version` (read by [tfenv](https://github.com/tfutils/tfenv) and by CI); `versions.tf` requires `~> 1.17` (1.17 or newer, below 2.0) |
-| Providers | `hashicorp/local` ~> 2.5, `hashicorp/external` ~> 2.3 | `versions.tf` + the committed `.terraform.lock.hcl` |
+| Providers | `hashicorp/local` ~> 2.5, `hashicorp/external` ~> 2.3 | `versions.tf` + the committed `.terraform.lock.hcl`, with checksums for darwin_arm64 (Mac), linux_amd64 and linux_arm64 (CI) |
 | Lima | 2.x | `brew install lima` (`make prereqs`) |
 
 Use tfenv as the only Terraform on the Mac. In `terraform/`, it switches to the pinned version on its own
 (`tfenv install` fetches it the first time). Don't also install Homebrew's `terraform`: whichever binary
 comes first on `PATH` would win, and versions would drift without anyone noticing.
+
+After changing provider versions, record checksums for every platform, or CI's
+`init -lockfile=readonly` fails:
+`terraform -chdir=terraform providers lock -platform=darwin_arm64 -platform=linux_amd64 -platform=linux_arm64`.
 
 ## Lima in 60 seconds (for Terraform folks)
 
@@ -79,9 +83,8 @@ Consequences worth knowing:
 disk validation. They need no Lima and touch no VM, so CI runs them on every PR:
 
 ```bash
-cd infra/terraform
-terraform test -filter=tests/vms.tftest.hcl                               # default 11-VM layout
-terraform test -filter=tests/compact.tftest.hcl -var-file=compact.tfvars  # compact 8-VM layout
+make test   # from apps/zoo: both layouts, exactly as CI runs them
+make lint   # terraform fmt + validate, tflint, shellcheck
 ```
 
 Keep every test `command = plan`. Terraform runs `local-exec` provisioners even for overridden or mocked
