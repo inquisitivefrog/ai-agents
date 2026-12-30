@@ -1,0 +1,80 @@
+# The shared test suite. Not triggered on its own: ci-develop.yml and ci-main.yml call it, so both
+# pipelines always run exactly the same checks. Each later PR adds the checks for what it brings
+# (ansible-lint, Maven tests, ...).
+#
+# Actions are pinned to full commit SHAs (the tag is in the comment): a tag can be moved to other
+# code, a SHA can't.
+name: checks
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: terraform
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/zoo/infra/terraform
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Read the pinned Terraform version
+        id: tf
+        run: echo "version=$(cat .terraform-version)" >> "$GITHUB_OUTPUT"
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ steps.tf.outputs.version }}
+          terraform_wrapper: false
+
+      - name: terraform fmt
+        run: terraform fmt -check -recursive -diff
+
+      # -lockfile=readonly: fail instead of silently changing the committed provider lock file.
+      - name: terraform init
+        run: terraform init -backend=false -input=false -lockfile=readonly
+
+      - name: terraform validate
+        run: terraform validate
+
+      - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
+        with:
+          tflint_version: v0.66.0
+
+      - name: tflint
+        run: |
+          tflint --init
+          tflint --format compact
+
+      # Plan-only unit tests with no Lima: see the header of each test file.
+      - name: terraform test (default 11-VM layout)
+        run: terraform test -filter=tests/vms.tftest.hcl
+
+      - name: terraform test (compact 8-VM layout)
+        run: terraform test -filter=tests/compact.tftest.hcl -var-file=compact.tfvars
+
+  shell:
+    name: shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # shellcheck is preinstalled on GitHub's Ubuntu runners.
+      - name: shellcheck
+        run: |
+          shellcheck --version | head -2
+          shellcheck apps/zoo/scripts/*.sh apps/zoo/infra/terraform/scripts/*.sh
+
+  make:
+    name: makefile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Catches syntax errors and broken targets without running anything (-n = dry run).
+      - name: make help / dry runs
+        run: |
+          make -C apps/zoo help
+          make -C apps/zoo -n infra plan apply down

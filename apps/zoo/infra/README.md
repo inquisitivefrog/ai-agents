@@ -73,6 +73,21 @@ Consequences worth knowing:
 - **Sizes** use Lima syntax (`"1536MiB"`, `"10GiB"`). Disks must be at least `10GiB`, the size of the base
   image; a validation rule enforces this.
 
+## Tests
+
+`terraform/tests/` holds plan-only unit tests: Lima configs, group membership, the compact layout and the
+disk validation. They need no Lima and touch no VM, so CI runs them on every PR:
+
+```bash
+cd infra/terraform
+terraform test -filter=tests/vms.tftest.hcl                               # default 11-VM layout
+terraform test -filter=tests/compact.tftest.hcl -var-file=compact.tfvars  # compact 8-VM layout
+```
+
+Keep every test `command = plan`. Terraform runs `local-exec` provisioners even for overridden or mocked
+resources, so an `apply` test would create real VMs, and its teardown would delete them.
+The vzNAT IPs only exist once the VMs do, so the tests can't check them; `make infra` does.
+
 ## Troubleshooting
 
 | Symptom | Check |

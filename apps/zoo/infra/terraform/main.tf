@@ -59,6 +59,8 @@ locals {
     }
   }
   all_groups = distinct(flatten([for v in var.vms : v.groups]))
+  # Ansible group -> sorted member hosts. Known at plan time (unlike the IPs), so tests can check it.
+  groups = { for g in local.all_groups : g => sort([for k, v in var.vms : k if contains(v.groups, g)]) }
 }
 
 resource "local_file" "inventory" {
@@ -66,7 +68,7 @@ resource "local_file" "inventory" {
   file_permission = "0644"
   content = templatefile("${path.module}/templates/inventory.yml.tftpl", {
     hosts            = local.hosts
-    groups           = { for g in local.all_groups : g => sort([for k, v in local.hosts : k if contains(v.groups, g)]) }
+    groups           = local.groups
     domain           = var.domain
     private_key_path = abspath(var.ssh_private_key_path)
   })
