@@ -13,7 +13,7 @@ each choice are in ADRs [0001](../docs/decisions/0001-topology-one-vm-per-compon
 
 | Tool | Version | How it is pinned |
 |---|---|---|
-| Terraform | 1.17.3 | `terraform/.terraform-version` (read by [tfenv](https://github.com/tfutils/tfenv) and by CI); `versions.tf` rejects anything older than 1.17 |
+| Terraform | 1.17.3 | `terraform/.terraform-version` (read by [tfenv](https://github.com/tfutils/tfenv) and by CI); `versions.tf` requires `~> 1.17` (1.17 or newer, below 2.0) |
 | Providers | `hashicorp/local` ~> 2.5, `hashicorp/external` ~> 2.3 | `versions.tf` + the committed `.terraform.lock.hcl` |
 | Lima | 2.x | `brew install lima` (`make prereqs`) |
 
