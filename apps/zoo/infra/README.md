@@ -49,7 +49,8 @@ Consequences worth knowing:
 
 - **State tracks "created", not "running".** `terraform_data.vm` runs `lima-up.sh` only when the
   resource is created or replaced, so Terraform never starts a VM that was stopped later (by a reboot or
-  `make stop`). `make start` does, and `make plan` / `make infra` run it first. `vm-facts.sh` refuses
+  `make stop`). `make start` does, and `make infra` runs it first. `make plan` doesn't, so that a plan changes
+  nothing: run `make start` yourself before planning against stopped VMs. `vm-facts.sh` refuses
   a VM that isn't running rather than waiting for it. `make status` (`limactl list`) shows the real state.
   Forcing `terraform_data` to re-run on every apply isn't an option: re-running means replacing, and
   replacing runs the destroy provisioner, which deletes the VM.
@@ -72,7 +73,7 @@ Consequences worth knowing:
 | Symptom | Check |
 |---|---|
 | `make infra` hangs or fails on one VM | `limactl list`; logs in `~/.lima/zoo-<name>/` (`ha.stderr.log`, `serial*.log`) |
-| `zoo-… is Stopped; run 'make start'` | Run `make start`, or `make infra` (which runs it first) |
+| `zoo-… is Stopped; run 'make start'` | Run `make start` (`make infra` runs it first; `make plan` doesn't) |
 | `no vzNAT address found for zoo-…` | The VM booted without its vzNAT NIC. `limactl stop zoo-<name>`, then `make infra` |
 | `zoo-… does not exist` (deleted outside Terraform) | Run `terraform -chdir=terraform state rm 'terraform_data.vm["<name>"]'`, then `make infra` |
 | VMs won't start, or the disk fills up | `make check`. The VMs need ~20-25 GB (compact ~17 GB) plus room to grow; `df -h ~` |

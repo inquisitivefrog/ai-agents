@@ -40,6 +40,7 @@ $(IMAGE):
 	mv $@.part $@
 
 # Terraform starts a VM only when it creates it, so VMs stopped since (reboot, `make stop`) are started here.
+# `make infra` runs this first; `make plan` does not (a plan changes nothing), so run it yourself before a plan.
 start: ## Start any stopped zoo-* VMs
 	@limactl list --format '{{.Name}} {{.Status}}' | awk '$$1 ~ /^zoo-/ && $$2 == "Stopped" {print $$1}' \
 	  | xargs -n1 -P4 limactl start --tty=false
@@ -48,7 +49,7 @@ stop: ## Stop all running zoo-* VMs (frees their RAM; disks are kept)
 	@limactl list --format '{{.Name}} {{.Status}}' | awk '$$1 ~ /^zoo-/ && $$2 == "Running" {print $$1}' \
 	  | xargs -n1 -P4 limactl stop
 
-plan: keys image start ## Terraform plan (TF_VARS=compact.tfvars for the 8-VM layout)
+plan: keys image ## Terraform plan (TF_VARS=compact.tfvars for the 8-VM layout)
 	terraform -chdir=$(TF_DIR) init -input=false >/dev/null
 	terraform -chdir=$(TF_DIR) plan -input=false $(TF_ARGS)
 
