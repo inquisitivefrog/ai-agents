@@ -4,6 +4,7 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 ROOT        := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+REPO        := $(abspath $(ROOT)/../..)
 TF_DIR      := $(ROOT)/infra/terraform
 ANSIBLE_DIR := $(ROOT)/ansible
 SSH_DIR     := $(ROOT)/infra/.ssh
@@ -24,12 +25,13 @@ TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var
 help: ## List targets
 	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
-prereqs: ## Install missing host tools with Homebrew (lima, ansible, ansible-lint, tflint, shellcheck, trivy)
+prereqs: ## Install missing host tools with Homebrew (lima, ansible, ansible-lint, tflint, shellcheck, actionlint, trivy)
 	@command -v limactl >/dev/null || brew install lima
 	@command -v ansible-playbook >/dev/null || brew install ansible
 	@command -v ansible-lint >/dev/null || brew install ansible-lint
 	@command -v tflint >/dev/null || brew install tflint
 	@command -v shellcheck >/dev/null || brew install shellcheck
+	@command -v actionlint >/dev/null || brew install actionlint
 	@command -v trivy >/dev/null || brew install trivy
 
 check: ## Preflight: tools, RAM, free disk
@@ -37,13 +39,14 @@ check: ## Preflight: tools, RAM, free disk
 
 # lint and test are exactly what CI runs (.github/workflows/checks.yml calls them), so a green
 # `make lint test` on the Mac means a green CI. Neither needs Lima or touches a VM.
-lint: collections ## Static checks: terraform fmt + validate, tflint, shellcheck, ansible-lint
+lint: collections ## Static checks: terraform fmt + validate, tflint, shellcheck, ansible-lint, actionlint
 	$(TF) fmt -check -recursive -diff
 	$(TF_INIT)
 	$(TF) validate
 	cd $(TF_DIR) && tflint --init >/dev/null && tflint --format compact
 	shellcheck $(ROOT)/scripts/*.sh $(TF_DIR)/scripts/*.sh
 	cd $(ANSIBLE_DIR) && ansible-lint
+	cd $(REPO) && actionlint
 
 test: ## Unit tests: plan-only Terraform tests (layouts, generated YAML parses), default and compact
 	$(TF_INIT)
