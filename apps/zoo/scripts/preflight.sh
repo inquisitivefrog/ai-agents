@@ -11,9 +11,9 @@ if [[ "$(uname -s)/$(uname -m)" == "Darwin/arm64" ]]; then ok "macOS on Apple Si
 else bad "needs macOS on Apple Silicon (vz + aarch64 guests)"; fi
 
 echo "tools"
-for t in limactl terraform curl; do
-  if command -v "$t" >/dev/null; then ok "$t"; else bad "$t missing (make prereqs installs lima)"; fi
-done
+if command -v curl >/dev/null; then ok "curl"; else bad "curl missing"; fi
+# Every tool in TOOLS.md: missing fails, a version different from the list warns.
+"$(dirname "$0")/tool-versions.sh" installed || fail=1
 
 echo "capacity"
 mem_gb=$(( $(sysctl -n hw.memsize) / 1024 / 1024 / 1024 ))

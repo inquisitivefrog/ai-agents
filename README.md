@@ -16,5 +16,5 @@ feature/* --PR--> develop --PR--> main
 | [`ci-main`](.github/workflows/ci-main.yml) | Every push to `main` (after the merge) | The same suite on the merged result, plus a Trivy scan for IaC misconfigurations and leaked secrets (`make -C apps/zoo scan` runs it locally) |
 
 Run the same checks locally before pushing: `make -C apps/zoo lint test` (`make prereqs` installs the
-linters). GitHub's hosted runners can't start Lima VMs, so creating the VMs (`make infra`) is tested by hand before
+linters; [`apps/zoo/TOOLS.md`](apps/zoo/TOOLS.md) lists every tool version, and `make lint` fails if CI's pins differ from it). GitHub's hosted runners can't start Lima VMs, so creating the VMs (`make infra`) is tested by hand before
 merging; see [`apps/zoo/infra/README.md`](apps/zoo/infra/README.md).
