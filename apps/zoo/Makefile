@@ -6,8 +6,8 @@ SHELL := /bin/bash
 ROOT        := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 REPO        := $(abspath $(ROOT)/../..)
 # Homebrew no longer packages TFLint, so prereqs builds it with go install (Go checks the module hash
-# against its public checksum database). Keep in step with tflint_version in .github/workflows/checks.yml.
-TFLINT_VERSION := v0.66.0
+# against its public checksum database), at the version listed in TOOLS.md.
+TFLINT_VERSION := v$(shell $(ROOT)/scripts/tool-versions.sh get tflint)
 TF_DIR      := $(ROOT)/infra/terraform
 ANSIBLE_DIR := $(ROOT)/ansible
 SSH_DIR     := $(ROOT)/infra/.ssh
@@ -38,17 +38,18 @@ prereqs: ## Install missing host tools: Homebrew (lima, ansible, ansible-lint, s
 	@command -v actionlint >/dev/null || brew install actionlint
 	@command -v trivy >/dev/null || brew install trivy
 
-check: ## Preflight: tools, RAM, free disk
+check: ## Preflight: tools and their versions (TOOLS.md), RAM, free disk
 	@$(ROOT)/scripts/preflight.sh
 
 # lint and test are exactly what CI runs (.github/workflows/checks.yml calls them), so a green
 # `make lint test` on the Mac means a green CI. Neither needs Lima or touches a VM.
-lint: collections ## Static checks: terraform fmt + validate, tflint, shellcheck, ansible-lint, actionlint
+lint: collections ## Static checks: terraform fmt + validate, tflint, shellcheck, pins match TOOLS.md, ansible-lint, actionlint
 	$(TF) fmt -check -recursive -diff
 	$(TF_INIT)
 	$(TF) validate
 	cd $(TF_DIR) && tflint --init >/dev/null && tflint --format compact
 	shellcheck $(ROOT)/scripts/*.sh $(TF_DIR)/scripts/*.sh
+	$(ROOT)/scripts/tool-versions.sh pins
 	cd $(ANSIBLE_DIR) && ansible-lint
 	cd $(REPO) && actionlint
 

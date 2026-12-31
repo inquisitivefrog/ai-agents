@@ -16,7 +16,7 @@ Later stages install the services and deploy the app.
 ```bash
 cd apps/zoo
 make prereqs   # installs what's missing: lima, ansible, ansible-lint, shellcheck, actionlint, trivy (brew), tflint (go install)
-make check     # RAM / disk / tools preflight
+make check     # RAM / disk / tools preflight, and tool versions against TOOLS.md
 make up        # = make infra + make configure
   make infra     # download + verify the image, create/start the VMs, write the Ansible inventory
                  # (or step by step: make start && make plan, review it, then make apply)
@@ -40,11 +40,11 @@ make scan      # the Trivy scan ci-main runs after a merge to main
 |---|---|
 | [`infra/`](infra/README.md) | VM definitions (Terraform drives `limactl`), Lima primer, troubleshooting |
 | [`ansible/`](ansible/site.yml) | `site.yml` and one role per component: `common`, `bind`, `resolver` so far |
-| [`scripts/`](scripts) | `preflight.sh` (`make check`) |
+| [`scripts/`](scripts) | `preflight.sh` (`make check`), `tool-versions.sh` (reads `TOOLS.md`) |
+| [`TOOLS.md`](TOOLS.md) | Every tool and the version the lab is built with, which tools to upgrade together |
 | [`docs/decisions/`](docs/decisions/README.md) | Architecture Decision Records |
 
 ## Requirements
 macOS on Apple Silicon, 24 GB RAM (16 GB with `TF_VARS=compact.tfvars`), and **at least ~30 GB free disk
-(40+ recommended)**. Tools: Homebrew, Terraform 1.17 (via tfenv, pinned in
-`infra/terraform/.terraform-version`), Lima 2.x, Ansible (ansible-core 2.22, ansible-lint 26.11, the
-versions CI pins). See [infra/README.md](infra/README.md).
+(40+ recommended)**. Tools and their versions: [TOOLS.md](TOOLS.md) (`make prereqs` installs what's
+missing, `make check` reports versions that differ). See also [infra/README.md](infra/README.md).
