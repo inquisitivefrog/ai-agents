@@ -74,4 +74,4 @@ jobs:
       - name: make help / dry runs
         run: |
           make -C apps/zoo help
-          make -C apps/zoo -n infra plan apply down configure up host-dns
+          make -C apps/zoo -n infra plan apply down configure up host-dns scan

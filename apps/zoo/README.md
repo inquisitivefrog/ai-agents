@@ -15,7 +15,7 @@ Later stages install the services and deploy the app.
 
 ```bash
 cd apps/zoo
-make prereqs   # brew install lima, ansible, ansible-lint, tflint, shellcheck (if missing)
+make prereqs   # brew install lima, ansible, ansible-lint, tflint, shellcheck, trivy (if missing)
 make check     # RAM / disk / tools preflight
 make up        # = make infra + make configure
   make infra     # download + verify the image, create/start the VMs, write the Ansible inventory
@@ -31,6 +31,7 @@ Before pushing, run what CI runs:
 
 ```bash
 make lint test # what every PR must pass (ci-develop)
+make scan      # the Trivy scan ci-main runs after a merge to main
 ```
 
 ## Layout

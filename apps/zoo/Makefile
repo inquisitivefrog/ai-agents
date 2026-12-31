@@ -19,17 +19,18 @@ TF_INIT := $(TF) init -backend=false -input=false -lockfile=readonly >/dev/null
 TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var ssh_private_key_path=$(SSH_KEY) \
            $(if $(TF_VARS),-var-file=$(TF_VARS))
 
-.PHONY: help prereqs check lint test keys image start stop plan apply infra collections configure up status host-dns down
+.PHONY: help prereqs check lint test scan keys image start stop plan apply infra collections configure up status host-dns down
 
 help: ## List targets
 	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
-prereqs: ## Install missing host tools with Homebrew (lima, ansible, ansible-lint, tflint, shellcheck)
+prereqs: ## Install missing host tools with Homebrew (lima, ansible, ansible-lint, tflint, shellcheck, trivy)
 	@command -v limactl >/dev/null || brew install lima
 	@command -v ansible-playbook >/dev/null || brew install ansible
 	@command -v ansible-lint >/dev/null || brew install ansible-lint
 	@command -v tflint >/dev/null || brew install tflint
 	@command -v shellcheck >/dev/null || brew install shellcheck
+	@command -v trivy >/dev/null || brew install trivy
 
 check: ## Preflight: tools, RAM, free disk
 	@$(ROOT)/scripts/preflight.sh
@@ -48,6 +49,16 @@ test: ## Unit tests: plan-only Terraform tests, default and compact layouts
 	$(TF_INIT)
 	$(TF) test -filter=tests/vms.tftest.hcl
 	$(TF) test -filter=tests/compact.tftest.hcl -var-file=compact.tfvars
+
+# The same Trivy scan ci-main runs after a merge to main, so you can see its result before pushing.
+# CI pins the Trivy version in .github/workflows/ci-main.yml; a different local version can disagree.
+# Trivy ignores .gitignore, so the skips below are the git-ignored folders CI never has: your SSH key
+# (a real private key, which Trivy rightly flags), Terraform's provider cache and the Ansible caches
+# and third-party collections.
+SCAN_SKIP := infra/.ssh,infra/terraform/.terraform,ansible/.cache,ansible/.collections
+scan: ## Security scan (Trivy): IaC misconfigurations + leaked secrets, HIGH/CRITICAL fail
+	@trivy --version | head -1
+	cd $(ROOT) && trivy fs --scanners misconfig,secret --severity HIGH,CRITICAL --exit-code 1 --skip-dirs $(SCAN_SKIP) .
 
 keys: $(SSH_KEY) ## SSH key for the zooadmin automation user
 $(SSH_KEY):
