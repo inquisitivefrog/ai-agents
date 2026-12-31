@@ -45,10 +45,10 @@ lint: collections ## Static checks: terraform fmt + validate, tflint, shellcheck
 	shellcheck $(ROOT)/scripts/*.sh $(TF_DIR)/scripts/*.sh
 	cd $(ANSIBLE_DIR) && ansible-lint
 
-test: ## Unit tests: plan-only Terraform tests, default and compact layouts
+test: ## Unit tests: plan-only Terraform tests (layouts, generated YAML parses), default and compact
 	$(TF_INIT)
-	$(TF) test -filter=tests/vms.tftest.hcl
-	$(TF) test -filter=tests/compact.tftest.hcl -var-file=compact.tfvars
+	$(TF) test -filter=tests/vms.tftest.hcl -filter=tests/yaml.tftest.hcl
+	$(TF) test -filter=tests/compact.tftest.hcl -filter=tests/yaml.tftest.hcl -var-file=compact.tfvars
 
 # The same Trivy scan ci-main runs after a merge to main, so you can see its result before pushing.
 # CI pins the Trivy version in .github/workflows/ci-main.yml; a different local version can disagree.

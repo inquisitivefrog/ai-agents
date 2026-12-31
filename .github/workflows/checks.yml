@@ -61,7 +61,8 @@ jobs:
           terraform_version: ${{ steps.tf.outputs.version }}
           terraform_wrapper: false
 
-      # Plan-only Terraform tests for both layouts; no Lima, no VMs (see the test file headers).
+      # Plan-only Terraform tests for both layouts, including that every generated YAML file parses;
+      # no Lima, no VMs (see the test file headers).
       - name: make test
         run: make -C apps/zoo test
 
