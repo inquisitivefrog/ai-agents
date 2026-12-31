@@ -13,3 +13,5 @@ ansible/.cache/
 ansible/.collections/
 # macOS
 .DS_Store
+# python bytecode (make lint compiles scripts/*.py)
+__pycache__/
