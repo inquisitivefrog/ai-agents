@@ -79,17 +79,20 @@ Consequences worth knowing:
 
 ## Tests
 
-`terraform/tests/` holds plan-only unit tests: Lima configs, group membership, the compact layout and the
-disk validation. They need no Lima and touch no VM, so CI runs them on every PR:
+`terraform/tests/` holds plan-only unit tests: Lima configs, group membership, the compact layout, the
+disk validation, and `yaml.tftest.hcl`, which parses every generated Lima config and the rendered
+inventory with `yamldecode`, so a template edit that breaks the YAML fails here and not at `limactl start`
+or `make configure`. They need no Lima and touch no VM, so CI runs them on every PR:
 
 ```bash
 make test   # from apps/zoo: both layouts, exactly as CI runs them
-make lint   # terraform fmt + validate, tflint, shellcheck
+make lint   # terraform fmt + validate, tflint (every rule: terraform/.tflint.hcl), shellcheck, ...
 ```
 
 Keep every test `command = plan`. Terraform runs `local-exec` provisioners even for overridden or mocked
 resources, so an `apply` test would create real VMs, and its teardown would delete them.
-The vzNAT IPs only exist once the VMs do, so the tests can't check them; `make infra` does.
+The vzNAT IPs only exist once the VMs do, so the tests can't check them; `make infra` does. For the same
+reason the inventory test renders the template itself with fixed IPs (see the header of `yaml.tftest.hcl`).
 
 ## Troubleshooting
 

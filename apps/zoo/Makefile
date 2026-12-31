@@ -4,6 +4,10 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 ROOT        := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+REPO        := $(abspath $(ROOT)/../..)
+# Homebrew no longer packages TFLint, so prereqs builds it with go install (Go checks the module hash
+# against its public checksum database). Keep in step with tflint_version in .github/workflows/checks.yml.
+TFLINT_VERSION := v0.66.0
 TF_DIR      := $(ROOT)/infra/terraform
 ANSIBLE_DIR := $(ROOT)/ansible
 SSH_DIR     := $(ROOT)/infra/.ssh
@@ -24,12 +28,14 @@ TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var
 help: ## List targets
 	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
-prereqs: ## Install missing host tools with Homebrew (lima, ansible, ansible-lint, tflint, shellcheck, trivy)
+prereqs: ## Install missing host tools: Homebrew (lima, ansible, ansible-lint, shellcheck, actionlint, trivy), go install (tflint)
 	@command -v limactl >/dev/null || brew install lima
 	@command -v ansible-playbook >/dev/null || brew install ansible
 	@command -v ansible-lint >/dev/null || brew install ansible-lint
-	@command -v tflint >/dev/null || brew install tflint
+	@command -v go >/dev/null || brew install go
+	@command -v tflint >/dev/null || go install github.com/terraform-linters/tflint@$(TFLINT_VERSION)
 	@command -v shellcheck >/dev/null || brew install shellcheck
+	@command -v actionlint >/dev/null || brew install actionlint
 	@command -v trivy >/dev/null || brew install trivy
 
 check: ## Preflight: tools, RAM, free disk
@@ -37,18 +43,19 @@ check: ## Preflight: tools, RAM, free disk
 
 # lint and test are exactly what CI runs (.github/workflows/checks.yml calls them), so a green
 # `make lint test` on the Mac means a green CI. Neither needs Lima or touches a VM.
-lint: collections ## Static checks: terraform fmt + validate, tflint, shellcheck, ansible-lint
+lint: collections ## Static checks: terraform fmt + validate, tflint, shellcheck, ansible-lint, actionlint
 	$(TF) fmt -check -recursive -diff
 	$(TF_INIT)
 	$(TF) validate
 	cd $(TF_DIR) && tflint --init >/dev/null && tflint --format compact
 	shellcheck $(ROOT)/scripts/*.sh $(TF_DIR)/scripts/*.sh
 	cd $(ANSIBLE_DIR) && ansible-lint
+	cd $(REPO) && actionlint
 
-test: ## Unit tests: plan-only Terraform tests, default and compact layouts
+test: ## Unit tests: plan-only Terraform tests (layouts, generated YAML parses), default and compact
 	$(TF_INIT)
-	$(TF) test -filter=tests/vms.tftest.hcl
-	$(TF) test -filter=tests/compact.tftest.hcl -var-file=compact.tfvars
+	$(TF) test -filter=tests/vms.tftest.hcl -filter=tests/yaml.tftest.hcl
+	$(TF) test -filter=tests/compact.tftest.hcl -filter=tests/yaml.tftest.hcl -var-file=compact.tfvars
 
 # The same Trivy scan ci-main runs after a merge to main, so you can see its result before pushing.
 # CI pins the Trivy version in .github/workflows/ci-main.yml; a different local version can disagree.

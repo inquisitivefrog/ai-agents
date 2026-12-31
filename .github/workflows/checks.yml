@@ -41,8 +41,16 @@ jobs:
           pipx inject --include-apps ansible-core ansible-lint==26.11.1
           ansible --version && ansible-lint --version
 
+      # Built from source at a pinned tag; Go (preinstalled on the runners) checks the module's hash
+      # against the public checksum database, so a re-tagged release can't change what runs.
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
       # terraform fmt + validate, tflint, shellcheck (preinstalled on GitHub's Ubuntu runners),
-      # ansible-lint (installs the collections in ansible/requirements.yml first).
+      # ansible-lint (installs the collections in ansible/requirements.yml first), actionlint
+      # (workflow syntax, expressions, and shellcheck on every run: block).
       - name: make lint
         run: make -C apps/zoo lint
 
@@ -61,7 +69,8 @@ jobs:
           terraform_version: ${{ steps.tf.outputs.version }}
           terraform_wrapper: false
 
-      # Plan-only Terraform tests for both layouts; no Lima, no VMs (see the test file headers).
+      # Plan-only Terraform tests for both layouts, including that every generated YAML file parses;
+      # no Lima, no VMs (see the test file headers).
       - name: make test
         run: make -C apps/zoo test
 
