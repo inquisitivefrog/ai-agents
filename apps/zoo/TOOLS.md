@@ -23,6 +23,7 @@ missed one.
 | `actionlint` | `1.7.12` | | Homebrew | `go install` (`checks.yml`) |
 | `shellcheck` | `0.12.x` | | Homebrew | the runner's own copy: **not pinned** |
 | `limactl` | `2.x` | | Homebrew `lima` | not used: CI starts no VMs |
+| `socket_vmnet` | `1.2.2` | | Homebrew, run as root by `sudo brew services` (ADR 0016) | not used: CI starts no VMs |
 | `go` | `any` | | Homebrew | the runner's own copy |
 <!-- tools:end -->
 
@@ -56,6 +57,7 @@ Sources: `eol:<product>/<cycle>` (endoflife.date), `github:<owner>/<repo>` (arch
 | actionlint | `github:rhysd/actionlint` `brew:actionlint` | |
 | ShellCheck | `github:koalaman/shellcheck` `brew:shellcheck` | |
 | Lima | `github:lima-vm/lima` `brew:lima` | |
+| socket_vmnet (lab network) | `github:lima-vm/socket_vmnet` `brew:socket_vmnet` | Runs as root; see ADR 0016 |
 <!-- lifecycle:end -->
 
 ## Upgrade a group together, never one tool alone

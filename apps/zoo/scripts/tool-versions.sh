@@ -45,6 +45,8 @@ installed_version() {
       local dir="$coll/${tool%%.*}/${tool#*.}"
       [[ -f $dir/MANIFEST.json ]] && python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["collection_info"]["version"])' "$dir/MANIFEST.json" ;;
     go)           command -v go >/dev/null && go version | first_version ;;
+    # Keg-only in Homebrew (root runs it, so it stays off PATH): ask the binary the service runs.
+    socket_vmnet) local b=/opt/homebrew/opt/socket_vmnet/bin/socket_vmnet; [[ -x $b ]] && "$b" --version 2>&1 | first_version ;;
     *)            command -v "$tool" >/dev/null && "$tool" --version 2>&1 | first_version ;;
   esac
 }
