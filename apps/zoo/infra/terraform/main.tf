@@ -13,12 +13,13 @@ resource "local_file" "lima_config" {
   filename        = "${local.generated_dir}/${each.value.instance}.yaml"
   file_permission = "0644"
   content = templatefile("${path.module}/templates/lima.yaml.tftpl", {
-    hostname   = each.key
-    cpus       = each.value.cpus
-    memory     = each.value.memory
-    disk       = each.value.disk
-    image_path = abspath(var.image_path)
-    ssh_pubkey = local.ssh_pubkey
+    hostname     = each.key
+    cpus         = each.value.cpus
+    memory       = each.value.memory
+    disk         = each.value.disk
+    image_path   = abspath(var.image_path)
+    ssh_pubkey   = local.ssh_pubkey
+    vmnet_socket = var.vmnet_socket
   })
 }
 
@@ -42,7 +43,7 @@ resource "terraform_data" "vm" {
   }
 }
 
-# Address on the vzNAT network (reachable from the Mac and from the other VMs) + the Lima login user.
+# Address on the socket_vmnet lab network (reachable from the Mac and from the other VMs) + the Lima login user.
 data "external" "vm" {
   for_each = terraform_data.vm
   program  = ["${path.module}/scripts/vm-facts.sh"]

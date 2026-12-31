@@ -4,7 +4,7 @@
 # - plan never writes files, so no Lima YAML or inventory is created.
 # Never switch a run to `command = apply`: Terraform runs local-exec provisioners even for overridden
 # or mocked resources, so an apply here would create real VMs and its teardown would delete them.
-# The vzNAT IPs come from vm-facts.sh after the VMs exist, so they are unknown at plan time; the
+# The lab IPs come from vm-facts.sh after the VMs exist, so they are unknown at plan time; the
 # tests check everything that is known: Lima configs, group membership, host names, validation.
 # Compare lists with tolist([...]): sort() returns a list, [..] is a tuple, and list == tuple is false.
 # Run: terraform -chdir=infra/terraform test -filter=tests/vms.tftest.hcl
@@ -34,7 +34,7 @@ run "default_layout_has_11_vms" {
   }
 }
 
-run "lima_config_is_isolated_vz_with_vznat" {
+run "lima_config_is_isolated_vz_on_socket_vmnet" {
   command = plan
 
   assert {
@@ -42,11 +42,12 @@ run "lima_config_is_isolated_vz_with_vznat" {
       strcontains(local_file.lima_config["web1"].content, "vmType: vz"),
       strcontains(local_file.lima_config["web1"].content, "cpus: 2"),
       strcontains(local_file.lima_config["web1"].content, "memory: \"1536MiB\""),
-      strcontains(local_file.lima_config["web1"].content, "- vzNAT: true"),
+      strcontains(local_file.lima_config["web1"].content, "- socket: \"/opt/homebrew/var/run/socket_vmnet\""),
+      !strcontains(local_file.lima_config["web1"].content, "vzNAT: true"),
       strcontains(local_file.lima_config["web1"].content, "mounts: []"),
       strcontains(local_file.lima_config["web1"].content, "loadDotSSHPubKeys: false"),
     ])
-    error_message = "web1's Lima config lost vz, its size, vzNAT, or its isolation settings."
+    error_message = "web1's Lima config lost vz, its size, the socket_vmnet network (or got vzNAT back), or its isolation settings."
   }
 
   assert {

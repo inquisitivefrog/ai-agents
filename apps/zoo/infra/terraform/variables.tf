@@ -15,6 +15,12 @@ variable "image_path" {
   type        = string
 }
 
+variable "vmnet_socket" {
+  description = "Unix socket of the socket_vmnet service the VMs' lab NIC connects to (ADR 0016)."
+  type        = string
+  default     = "/opt/homebrew/var/run/socket_vmnet"
+}
+
 variable "ssh_public_key_path" {
   description = "Public key installed for the zooadmin automation user (Ansible)."
   type        = string
