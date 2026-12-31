@@ -1,3 +1,23 @@
+# Fail fast on a wrong clock. A VM left running while the Mac sleeps can come back hours (once, 95 years)
+# off, and then every TLS download fails with a misleading "certificate has expired". Asks the VM now
+# instead of using ansible_date_time, which fact caching (ansible.cfg) can serve from an hour ago.
+- name: Read the VM's clock
+  ansible.builtin.command: date +%s
+  register: clock_vm
+  changed_when: false
+
+- name: VM clock is within {{ clock_max_skew_seconds }}s of the Mac's
+  vars:
+    clock_skew: "{{ (clock_vm.stdout | int) - (lookup('ansible.builtin.pipe', 'date +%s') | int) }}"
+  ansible.builtin.assert:
+    that: (clock_skew | int) | abs <= (clock_max_skew_seconds | int)
+    fail_msg: >-
+      {{ inventory_hostname }}'s clock is {{ clock_skew }}s off the Mac's. chrony usually steps it back
+      within minutes (`sudo chronyc makestep` on the VM does it now); then re-run. If it won't (a jump of
+      years can't be stepped), restart the VM: limactl stop {{ lima_instance }} && limactl start
+      {{ lima_instance }}. `make stop` before closing the lid avoids this.
+    quiet: true
+
 - name: Keep the Ansible-managed hostname across reboots (cloud-init would reset it)
   ansible.builtin.copy:
     dest: /etc/cloud/cloud.cfg.d/99-zoo-hostname.cfg
@@ -31,6 +51,15 @@
   ansible.builtin.dnf:
     name: "{{ common_packages }}"
     state: present
+
+# CentOS ships `makestep 1.0 3`: chrony may step the clock only in its first three updates after boot,
+# and slews (slowly) after that. Sleep drift happens later, so let it step whenever it is >1s off.
+- name: Chrony steps the clock whenever it is more than 1s off
+  ansible.builtin.lineinfile:
+    path: /etc/chrony.conf
+    regexp: '^makestep\s'
+    line: makestep 1.0 -1
+  notify: Restart chronyd
 
 - name: Chrony and firewalld running
   ansible.builtin.systemd_service:
