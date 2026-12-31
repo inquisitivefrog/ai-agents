@@ -5,6 +5,9 @@ SHELL := /bin/bash
 
 ROOT        := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 REPO        := $(abspath $(ROOT)/../..)
+# Homebrew no longer packages TFLint, so prereqs builds it with go install (Go checks the module hash
+# against its public checksum database). Keep in step with tflint_version in .github/workflows/checks.yml.
+TFLINT_VERSION := v0.66.0
 TF_DIR      := $(ROOT)/infra/terraform
 ANSIBLE_DIR := $(ROOT)/ansible
 SSH_DIR     := $(ROOT)/infra/.ssh
@@ -25,11 +28,12 @@ TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var
 help: ## List targets
 	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
-prereqs: ## Install missing host tools with Homebrew (lima, ansible, ansible-lint, tflint, shellcheck, actionlint, trivy)
+prereqs: ## Install missing host tools: Homebrew (lima, ansible, ansible-lint, shellcheck, actionlint, trivy), go install (tflint)
 	@command -v limactl >/dev/null || brew install lima
 	@command -v ansible-playbook >/dev/null || brew install ansible
 	@command -v ansible-lint >/dev/null || brew install ansible-lint
-	@command -v tflint >/dev/null || brew install tflint
+	@command -v go >/dev/null || brew install go
+	@command -v tflint >/dev/null || go install github.com/terraform-linters/tflint@$(TFLINT_VERSION)
 	@command -v shellcheck >/dev/null || brew install shellcheck
 	@command -v actionlint >/dev/null || brew install actionlint
 	@command -v trivy >/dev/null || brew install trivy
