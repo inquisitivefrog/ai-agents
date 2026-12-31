@@ -15,6 +15,12 @@ if command -v curl >/dev/null; then ok "curl"; else bad "curl missing"; fi
 # Every tool in TOOLS.md: missing fails, a version different from the list warns.
 "$(dirname "$0")/tool-versions.sh" installed || fail=1
 
+echo "lab network (ADR 0016)"
+sock=/opt/homebrew/var/run/socket_vmnet
+if [[ -S $sock && -w $sock ]]; then ok "socket_vmnet running ($sock)"
+elif [[ -S $sock ]]; then bad "$sock exists but you can't write to it (expected root:staff, mode 770)"
+else bad "socket_vmnet not running: brew install socket_vmnet && sudo brew services start socket_vmnet"; fi
+
 echo "capacity"
 mem_gb=$(( $(sysctl -n hw.memsize) / 1024 / 1024 / 1024 ))
 if (( mem_gb >= 24 )); then ok "${mem_gb} GB RAM (default layout reserves ~13 GiB for VMs)"

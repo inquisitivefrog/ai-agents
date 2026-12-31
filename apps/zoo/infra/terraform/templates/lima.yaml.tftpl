@@ -13,10 +13,12 @@ mounts: []
 containerd:
   system: false
   user: false
-# Second NIC on Apple's vmnet NAT (192.168.64.0/24 by default): VM<->VM and Mac->VM traffic.
+# Second NIC (lima0) on the socket_vmnet switch run by `brew services` (ADR 0016): the lab network for
+# VM<->VM and Mac->VM traffic. Not vzNAT: Apple marks every vzNAT VM's bridge port private, so vzNAT VMs
+# reach the Mac but never each other (tested 2026-12-31).
 networks:
-  - vzNAT: true
-# Don't auto-forward guest ports to the Mac's localhost (11 VMs would collide); use the vzNAT IPs.
+  - socket: "${vmnet_socket}"
+# Don't auto-forward guest ports to the Mac's localhost (11 VMs would collide); use the lab IPs.
 portForwards:
   - guestIP: "0.0.0.0"
     guestPortRange: [1, 65535]

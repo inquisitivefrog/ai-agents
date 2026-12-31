@@ -28,8 +28,10 @@ TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var
 help: ## List targets
 	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
-prereqs: ## Install missing host tools: Homebrew (lima, ansible, ansible-lint, shellcheck, actionlint, trivy), go install (tflint)
+prereqs: ## Install missing host tools: Homebrew (lima, socket_vmnet, ansible, ansible-lint, shellcheck, actionlint, trivy), go install (tflint)
 	@command -v limactl >/dev/null || brew install lima
+	@[ -x /opt/homebrew/opt/socket_vmnet/bin/socket_vmnet ] || brew install socket_vmnet
+	@[ -S /opt/homebrew/var/run/socket_vmnet ] || echo "socket_vmnet isn't running: sudo brew services start socket_vmnet (runs as root; see docs/decisions/0016)"
 	@command -v ansible-playbook >/dev/null || brew install ansible
 	@command -v ansible-lint >/dev/null || brew install ansible-lint
 	@command -v go >/dev/null || brew install go

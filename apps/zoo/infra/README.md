@@ -31,9 +31,12 @@ After changing provider versions, record checksums for every platform, or CI's
   Each instance lives in `~/.lima/<name>/` (disk, logs, the config it was created with).
 - **`vmType: vz`** uses Apple's Virtualization.framework, the native hypervisor: no QEMU emulation, fast
   aarch64 guests.
-- **Two NICs per VM.** Lima's user-mode network (`192.168.5.x`, the same address in every VM) is used
-  only by Lima itself for SSH and provisioning. A second NIC on **vzNAT** (`192.168.64.x` by DHCP) is
-  what the Mac and the other VMs use. `scripts/vm-facts.sh` reports the vzNAT address.
+- **Two NICs per VM.** Lima's user-mode network (`eth0`, `192.168.5.x`, the same address in every VM) is
+  used only by Lima itself for SSH and provisioning. A second NIC (`lima0`, `192.168.105.x` by DHCP) is
+  plugged into **socket_vmnet**, a small virtual switch that runs as root on the Mac (ADR 0016). That is
+  what the Mac and the other VMs use. `scripts/vm-facts.sh` reports the `lima0` address.
+- **Not vzNAT.** Lima's root-free `vzNAT` network looks like it should work, but macOS marks each VM's port
+  on its bridge `PRIVATE`: VMs reach the Mac and never each other. `ifconfig -v bridge100` shows it.
 - **`provision:`** scripts in the YAML run as root on every boot. Ours creates the `zooadmin` user and
   installs the generated public key. Ansible logs in as `zooadmin`; nothing else gets a key.
 - **Nothing is shared with the Mac:** no mounts, no port forwards, no container runtime.
@@ -46,7 +49,7 @@ There is no official Lima provider, so [`terraform/main.tf`](terraform/main.tf) 
 2. `local_file.lima_config` renders `templates/lima.yaml.tftpl` into `terraform/.generated/zoo-<name>.yaml`.
 3. `terraform_data.vm` runs `scripts/lima-up.sh`, which creates the VM if it is missing, starts it if it
    is stopped, and does nothing if it is running. On destroy it runs `limactl delete`.
-4. `data.external.vm` runs `scripts/vm-facts.sh` to read each VM's vzNAT IP and Lima login user.
+4. `data.external.vm` runs `scripts/vm-facts.sh` to read each VM's lab-network IP and Lima login user.
 5. `local_file.inventory` writes `../ansible/inventory/hosts.yml` for the configuration stage.
 
 Consequences worth knowing:
@@ -91,7 +94,7 @@ make lint   # terraform fmt + validate, tflint (every rule: terraform/.tflint.hc
 
 Keep every test `command = plan`. Terraform runs `local-exec` provisioners even for overridden or mocked
 resources, so an `apply` test would create real VMs, and its teardown would delete them.
-The vzNAT IPs only exist once the VMs do, so the tests can't check them; `make infra` does. For the same
+The lab IPs only exist once the VMs do, so the tests can't check them; `make infra` does. For the same
 reason the inventory test renders the template itself with fixed IPs (see the header of `yaml.tftest.hcl`).
 
 ## Troubleshooting
@@ -100,7 +103,8 @@ reason the inventory test renders the template itself with fixed IPs (see the he
 |---|---|
 | `make infra` hangs or fails on one VM | `limactl list`; logs in `~/.lima/zoo-<name>/` (`ha.stderr.log`, `serial*.log`) |
 | `zoo-… is Stopped; run 'make start'` | Run `make start` (`make infra` runs it first; `make plan` doesn't) |
-| `no vzNAT address found for zoo-…` | The VM booted without its vzNAT NIC. `limactl stop zoo-<name>`, then `make infra` |
+| `no lab-network (lima0) address found for zoo-…` | socket_vmnet isn't running (`make check`). Start it (`sudo brew services start socket_vmnet`), then `limactl stop zoo-<name>` and `make infra` |
+| VMs reach the Mac but not each other | They're on vzNAT, not socket_vmnet (ADR 0016): `limactl shell zoo-<name> ip -br addr` should show `lima0` on `192.168.105.x` |
 | `zoo-… does not exist` (deleted outside Terraform) | Run `terraform -chdir=terraform state rm 'terraform_data.vm["<name>"]'`, then `make infra` |
 | VMs won't start, or the disk fills up | `make check`. The VMs need ~20-25 GB (compact ~17 GB) plus room to grow; `df -h ~` |
 | `ssh: Permission denied` | `make ssh-<name>` uses `infra/.ssh/zoo_ed25519`. If the key was regenerated, the VMs must be recreated |

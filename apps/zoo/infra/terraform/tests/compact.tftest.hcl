@@ -4,7 +4,7 @@
 # - plan never writes files, so no Lima YAML or inventory is created.
 # Never switch a run to `command = apply`: Terraform runs local-exec provisioners even for overridden
 # or mocked resources, so an apply here would create real VMs and its teardown would delete them.
-# The vzNAT IPs come from vm-facts.sh after the VMs exist, so they are unknown at plan time; the
+# The lab IPs come from vm-facts.sh after the VMs exist, so they are unknown at plan time; the
 # tests check everything that is known: Lima configs, group membership, host names, validation.
 # Compare lists with tolist([...]): sort() returns a list, [..] is a tuple, and list == tuple is false.
 # Run: terraform -chdir=infra/terraform test -filter=tests/compact.tftest.hcl -var-file=compact.tfvars

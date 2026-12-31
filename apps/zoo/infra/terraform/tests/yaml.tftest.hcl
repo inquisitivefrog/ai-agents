@@ -3,7 +3,7 @@
 # (see vms.tftest.hcl for why never `command = apply`). Default 11-VM layout.
 #
 # The Lima configs are fully known at plan time, so the real local_file contents are parsed.
-# The inventory is not: it holds each VM's vzNAT IP and Lima user, which vm-facts.sh reads from the
+# The inventory is not: it holds each VM's lab IP and Lima user, which vm-facts.sh reads from the
 # running VM after apply. Overriding data.external.vm doesn't help, because Terraform defers reading a
 # data source until apply while a resource it depends on (terraform_data.vm) is still being created.
 # So the inventory test renders the same template with the real groups and fixed IPs. Keep its
@@ -25,11 +25,11 @@ run "lima_configs_are_valid_yaml" {
       yamldecode(f.content).cpus == var.vms[k].cpus &&
       yamldecode(f.content).memory == var.vms[k].memory &&
       yamldecode(f.content).disk == var.vms[k].disk &&
-      yamldecode(f.content).networks == [{ vzNAT = true }] &&
+      yamldecode(f.content).networks == [{ socket = var.vmnet_socket }] &&
       length(yamldecode(f.content).mounts) == 0 &&
       startswith(yamldecode(f.content).provision[0].script, "#!/bin/bash\n")
     )])
-    error_message = "Every Lima config must parse as YAML with vz, its own cpus/memory/disk, one vzNAT network, no mounts and the provision script."
+    error_message = "Every Lima config must parse as YAML with vz, its own cpus/memory/disk, one socket_vmnet network, no mounts and the provision script."
   }
 }
 
@@ -42,7 +42,7 @@ run "inventory_template_renders_valid_yaml" {
   assert {
     condition = alltrue([for inv in [yamldecode(templatefile("templates/inventory.yml.tftpl", {
       hosts = { for k, v in var.vms : k => {
-        instance = "zoo-${k}", ip = "192.168.64.10", lima_user = "tester", groups = v.groups
+        instance = "zoo-${k}", ip = "192.168.105.10", lima_user = "tester", groups = v.groups
       } }
       groups           = local.groups
       domain           = var.domain
@@ -51,7 +51,7 @@ run "inventory_template_renders_valid_yaml" {
       [toset(keys(inv.all.hosts)) == toset(keys(var.vms))],
       [for g, members in local.groups : toset(keys(inv.all.children[g].hosts)) == toset(members)],
       [
-        inv.all.hosts["web1"].ansible_host == "192.168.64.10",
+        inv.all.hosts["web1"].ansible_host == "192.168.105.10",
         inv.all.hosts["web1"].lima_user == "tester",
         inv.all.hosts["web1"].lima_instance == "zoo-web1",
         inv.all.vars.ansible_user == "zooadmin",
