@@ -44,6 +44,13 @@
     policy: targeted
     state: "{{ selinux_state }}"
 
+# The CentOS Stream 9 cloud image ships without this drop-in directory, and copy won't create it.
+- name: Journald drop-in directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/journald.conf.d
+    state: directory
+    mode: "0755"
+
 - name: Persistent, size-capped journal (journald is the log source for Filebeat)
   ansible.builtin.copy:
     dest: /etc/systemd/journald.conf.d/zoo.conf
