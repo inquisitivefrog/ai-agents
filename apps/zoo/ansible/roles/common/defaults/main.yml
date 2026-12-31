@@ -1,0 +1,16 @@
+common_packages:
+  - chrony
+  - firewalld
+  - tar
+  - gzip
+  - unzip
+  - jq
+  - bind-utils
+  - lsof
+  - sysstat
+  - policycoreutils-python-utils
+  - python3-libselinux
+selinux_state: enforcing
+journald_max_use: 150M
+# Largest clock difference from the Mac (Ansible controller) the common role accepts before it stops.
+clock_max_skew_seconds: 60

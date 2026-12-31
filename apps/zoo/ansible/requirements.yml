@@ -1,0 +1,9 @@
+# Installed into ansible/.collections by `make collections` (also run by `make configure` and `make lint`).
+# ansible.posix: firewalld, selinux. community.general: timezone. Later stages add ansible.mysql.
+# Exact versions, listed in TOOLS.md (make lint checks they agree): a range like ">=10.0.0" let CI install
+# whatever was newest, so a new major release could break the roles without a change in this repo.
+collections:
+  - name: ansible.posix
+    version: "2.2.2"
+  - name: community.general
+    version: "14.1.0"

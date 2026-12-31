@@ -1,0 +1,17 @@
+# terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/.generated/
+infra/terraform/tfplan
+# secrets / per-machine state
+infra/.ssh/
+ansible/inventory/hosts.yml
+ansible/group_vars/all/vault.yml
+# ansible caches (facts, downloads) and collections installed by make collections
+ansible/.cache/
+ansible/.collections/
+# macOS
+.DS_Store
+# python bytecode (make lint compiles scripts/*.py)
+__pycache__/

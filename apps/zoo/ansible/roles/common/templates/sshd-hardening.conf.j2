@@ -1,0 +1,19 @@
+# Managed by Ansible (roles/common). Zoo lab sshd hardening.
+# Files in sshd_config.d are read before /etc/ssh/sshd_config and the first value wins, so this
+# file (10-) overrides 50-redhat.conf and the distro defaults.
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+# zooadmin = Ansible/automation; {{ lima_user }} = Lima's own management user (limactl shell)
+AllowUsers zooadmin {{ lima_user }}
+MaxAuthTries 3
+MaxSessions 10
+LoginGraceTime 30
+X11Forwarding no
+AllowAgentForwarding no
+ClientAliveInterval 300
+ClientAliveCountMax 2
+LogLevel VERBOSE

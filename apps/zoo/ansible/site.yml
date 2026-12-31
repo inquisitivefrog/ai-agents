@@ -1,0 +1,16 @@
+# Full configuration of the zoo lab. Order matters: DNS first (everything resolves *.zoo.lab).
+# Later stages add the data tier, the webapp tier, the app deploy and observability after these plays.
+- name: Base OS, sshd hardening, firewall
+  hosts: all
+  become: true
+  roles: [common]
+
+- name: Authoritative DNS for the lab zone
+  hosts: dns
+  become: true
+  roles: [bind]
+
+- name: Point every VM at the lab DNS
+  hosts: all
+  become: true
+  roles: [resolver]
