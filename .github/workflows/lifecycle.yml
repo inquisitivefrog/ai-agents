@@ -1,0 +1,59 @@
+# Monthly lifecycle report: is anything in apps/zoo/TOOLS.md losing support (end of life within 180 days,
+# archived repository, dropped by Homebrew)? It never reports "a newer version exists".
+#
+# Keeps ONE issue, labeled `lifecycle`, up to date instead of opening a new one each month:
+# - something is warn or eol: the issue is created (first time), or updated and reopened;
+# - everything is ok: an open issue is updated and closed.
+# Run it any time from the Actions tab (workflow_dispatch), or locally with `make -C apps/zoo eol`.
+name: lifecycle
+
+on:
+  schedule:
+    - cron: "17 6 1 * *" # 06:17 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    name: lifecycle report
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Exit 1 means something is past end of life. The issue step still runs and records it, then the
+      # job fails, so the run shows red in the Actions tab too.
+      - name: Lifecycle report
+        id: report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 apps/zoo/scripts/eol.py --markdown --status-file status.txt > report.md
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the lifecycle issue up to date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=$(cat status.txt)
+          gh label create lifecycle --color FBCA04 --description "Monthly lifecycle report (TOOLS.md)" --force
+          issue=$(gh issue list --label lifecycle --state all --limit 1 --json number --jq '.[0].number // empty')
+          if [ "$status" != ok ]; then
+            if [ -z "$issue" ]; then
+              gh issue create --title "Lifecycle report: something in TOOLS.md is losing support" --label lifecycle --body-file report.md
+            else
+              gh issue edit "$issue" --body-file report.md
+              gh issue reopen "$issue" 2>/dev/null || true
+            fi
+          elif [ -n "$issue" ] && [ "$(gh issue view "$issue" --json state --jq .state)" = OPEN ]; then
+            gh issue edit "$issue" --body-file report.md
+            gh issue close "$issue" --comment "Everything in TOOLS.md is supported again."
+          fi
+
+      - name: Fail if anything is past end of life
+        if: steps.report.outputs.exit != '0'
+        run: exit 1

@@ -23,7 +23,7 @@ TF_INIT := $(TF) init -backend=false -input=false -lockfile=readonly >/dev/null
 TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var ssh_private_key_path=$(SSH_KEY) \
            $(if $(TF_VARS),-var-file=$(TF_VARS))
 
-.PHONY: help prereqs check lint test scan keys image start stop plan apply infra collections configure up status host-dns down
+.PHONY: help prereqs check lint test scan eol keys image start stop plan apply infra collections configure up status host-dns down
 
 help: ## List targets
 	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -50,6 +50,7 @@ lint: collections ## Static checks: terraform fmt + validate, tflint, shellcheck
 	cd $(TF_DIR) && tflint --init >/dev/null && tflint --format compact
 	shellcheck $(ROOT)/scripts/*.sh $(TF_DIR)/scripts/*.sh
 	$(ROOT)/scripts/tool-versions.sh pins
+	python3 -m py_compile $(ROOT)/scripts/*.py
 	cd $(ANSIBLE_DIR) && ansible-lint
 	cd $(REPO) && actionlint
 
@@ -57,6 +58,12 @@ test: ## Unit tests: plan-only Terraform tests (layouts, generated YAML parses),
 	$(TF_INIT)
 	$(TF) test -filter=tests/vms.tftest.hcl -filter=tests/yaml.tftest.hcl
 	$(TF) test -filter=tests/compact.tftest.hcl -filter=tests/yaml.tftest.hcl -var-file=compact.tfvars
+
+# Loss of support only (end of life, archived repo, dropped by Homebrew), never "newer version available".
+# Uses your gh login, if any, for GitHub's API (60 anonymous requests an hour would be enough today, barely).
+EOL_WARN_DAYS ?= 180
+eol: ## Lifecycle report: anything in TOOLS.md losing support within EOL_WARN_DAYS (180)
+	GITHUB_TOKEN=$${GITHUB_TOKEN:-$$(gh auth token 2>/dev/null)} python3 $(ROOT)/scripts/eol.py --warn-days $(EOL_WARN_DAYS)
 
 # The same Trivy scan ci-main runs after a merge to main, so you can see its result before pushing.
 # CI pins the Trivy version in .github/workflows/ci-main.yml; a different local version can disagree.

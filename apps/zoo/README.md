@@ -32,6 +32,7 @@ Before pushing, run what CI runs:
 ```bash
 make lint test # what every PR must pass (ci-develop)
 make scan      # the Trivy scan ci-main runs after a merge to main
+make eol       # is anything in TOOLS.md losing support? (also runs monthly in CI)
 ```
 
 ## Layout
