@@ -1,0 +1,48 @@
+- name: Install BIND
+  ansible.builtin.dnf:
+    name: [bind, bind-utils]
+    state: present
+
+- name: Render zone records (used to derive a content-based serial)
+  ansible.builtin.set_fact:
+    zone_records: "{{ lookup('ansible.builtin.template', 'zone-records.j2') }}"
+
+- name: Zone serial changes only when records change
+  ansible.builtin.set_fact:
+    zone_serial: "{{ (zone_records | hash('md5'))[0:7] | int(base=16) }}"
+
+- name: named.conf
+  ansible.builtin.template:
+    src: named.conf.j2
+    dest: /etc/named.conf
+    owner: root
+    group: named
+    mode: "0640"
+    validate: named-checkconf %s
+  notify: Reload named
+
+- name: Lab zone
+  ansible.builtin.template:
+    src: zone.j2
+    dest: "/var/named/{{ zoo_domain }}.zone"
+    owner: root
+    group: named
+    mode: "0640"
+    validate: "named-checkzone {{ zoo_domain }} %s"
+  notify: Reload named
+
+- name: named running
+  ansible.builtin.systemd_service:
+    name: named
+    enabled: true
+    state: started
+
+- name: DNS through firewalld
+  ansible.posix.firewalld:
+    service: dns
+    permanent: true
+    immediate: true
+    state: enabled
+
+- name: Flush handlers so later plays can resolve lab names
+  ansible.builtin.meta: flush_handlers

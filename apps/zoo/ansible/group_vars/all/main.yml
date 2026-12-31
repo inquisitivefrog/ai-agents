@@ -1,0 +1,6 @@
+# Lab-wide settings, read directly by every role (see docs/decisions/0005-ansible-layout.md).
+# Later stages add pinned versions, service ports, sizing and lab-default credentials here.
+# Real secrets never go in this file: see docs/decisions/0012-secrets.md.
+
+zoo_domain: zoo.lab
+zoo_timezone: America/Los_Angeles

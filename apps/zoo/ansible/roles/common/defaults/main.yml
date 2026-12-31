@@ -1,0 +1,14 @@
+common_packages:
+  - chrony
+  - firewalld
+  - tar
+  - gzip
+  - unzip
+  - jq
+  - bind-utils
+  - lsof
+  - sysstat
+  - policycoreutils-python-utils
+  - python3-libselinux
+selinux_state: enforcing
+journald_max_use: 150M

@@ -1,14 +1,15 @@
-# Zoo lab: local VMs on Apple Silicon (Lima, driven by Terraform).
-# `make help` lists targets. Typical first run:  make check && make infra && make status
+# Zoo lab: local VMs on Apple Silicon (Lima, driven by Terraform), configured by Ansible.
+# `make help` lists targets. Typical first run:  make check && make up && make status
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-ROOT      := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
-TF_DIR    := $(ROOT)/infra/terraform
-SSH_DIR   := $(ROOT)/infra/.ssh
-SSH_KEY   := $(SSH_DIR)/zoo_ed25519
-IMAGE_URL := https://cloud.centos.org/centos/9-stream/aarch64/images/CentOS-Stream-GenericCloud-9-latest.aarch64.qcow2
-IMAGE     := $(HOME)/.cache/zoo-lab/$(notdir $(IMAGE_URL))
+ROOT        := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+TF_DIR      := $(ROOT)/infra/terraform
+ANSIBLE_DIR := $(ROOT)/ansible
+SSH_DIR     := $(ROOT)/infra/.ssh
+SSH_KEY     := $(SSH_DIR)/zoo_ed25519
+IMAGE_URL   := https://cloud.centos.org/centos/9-stream/aarch64/images/CentOS-Stream-GenericCloud-9-latest.aarch64.qcow2
+IMAGE       := $(HOME)/.cache/zoo-lab/$(notdir $(IMAGE_URL))
 
 TF_VARS ?=
 TF_PLAN := $(TF_DIR)/tfplan
@@ -18,32 +19,46 @@ TF_INIT := $(TF) init -backend=false -input=false -lockfile=readonly >/dev/null
 TF_ARGS  = -var image_path=$(IMAGE) -var ssh_public_key_path=$(SSH_KEY).pub -var ssh_private_key_path=$(SSH_KEY) \
            $(if $(TF_VARS),-var-file=$(TF_VARS))
 
-.PHONY: help prereqs check lint test keys image start stop plan apply infra status down
+.PHONY: help prereqs check lint test scan keys image start stop plan apply infra collections configure up status host-dns down
 
 help: ## List targets
 	@grep -hE '^[a-zA-Z%_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
-prereqs: ## Install missing host tools with Homebrew (lima, tflint, shellcheck)
+prereqs: ## Install missing host tools with Homebrew (lima, ansible, ansible-lint, tflint, shellcheck, trivy)
 	@command -v limactl >/dev/null || brew install lima
+	@command -v ansible-playbook >/dev/null || brew install ansible
+	@command -v ansible-lint >/dev/null || brew install ansible-lint
 	@command -v tflint >/dev/null || brew install tflint
 	@command -v shellcheck >/dev/null || brew install shellcheck
+	@command -v trivy >/dev/null || brew install trivy
 
 check: ## Preflight: tools, RAM, free disk
 	@$(ROOT)/scripts/preflight.sh
 
 # lint and test are exactly what CI runs (.github/workflows/checks.yml calls them), so a green
 # `make lint test` on the Mac means a green CI. Neither needs Lima or touches a VM.
-lint: ## Static checks: terraform fmt + validate, tflint, shellcheck
+lint: collections ## Static checks: terraform fmt + validate, tflint, shellcheck, ansible-lint
 	$(TF) fmt -check -recursive -diff
 	$(TF_INIT)
 	$(TF) validate
 	cd $(TF_DIR) && tflint --init >/dev/null && tflint --format compact
 	shellcheck $(ROOT)/scripts/*.sh $(TF_DIR)/scripts/*.sh
+	cd $(ANSIBLE_DIR) && ansible-lint
 
 test: ## Unit tests: plan-only Terraform tests, default and compact layouts
 	$(TF_INIT)
 	$(TF) test -filter=tests/vms.tftest.hcl
 	$(TF) test -filter=tests/compact.tftest.hcl -var-file=compact.tfvars
+
+# The same Trivy scan ci-main runs after a merge to main, so you can see its result before pushing.
+# CI pins the Trivy version in .github/workflows/ci-main.yml; a different local version can disagree.
+# Trivy ignores .gitignore, so the skips below are the git-ignored folders CI never has: your SSH key
+# (a real private key, which Trivy rightly flags), Terraform's provider cache and the Ansible caches
+# and third-party collections.
+SCAN_SKIP := infra/.ssh,infra/terraform/.terraform,ansible/.cache,ansible/.collections
+scan: ## Security scan (Trivy): IaC misconfigurations + leaked secrets, HIGH/CRITICAL fail
+	@trivy --version | head -1
+	cd $(ROOT) && trivy fs --scanners misconfig,secret --severity HIGH,CRITICAL --exit-code 1 --skip-dirs $(SCAN_SKIP) .
 
 keys: $(SSH_KEY) ## SSH key for the zooadmin automation user
 $(SSH_KEY):
@@ -85,6 +100,15 @@ infra: keys image start ## Create/start VMs and write ansible/inventory/hosts.ym
 	terraform -chdir=$(TF_DIR) apply -input=false -auto-approve -parallelism=4 $(TF_ARGS)
 	rm -f $(TF_PLAN)
 
+# Ansible collections go into ansible/.collections (git-ignored), not your user-wide ~/.ansible.
+collections: ## Install the Ansible collections in ansible/requirements.yml
+	@cd $(ANSIBLE_DIR) && ansible-galaxy collection install -r requirements.yml -p .collections >/dev/null
+
+configure: collections ## Configure every VM (ansible/site.yml); ARGS="--limit web1" to narrow
+	cd $(ANSIBLE_DIR) && ansible-playbook site.yml $(ARGS)
+
+up: infra configure ## Everything so far: VMs, then configuration
+
 status: ## VM state and IPs
 	@limactl list | awk 'NR==1 || /^zoo-/'
 	@terraform -chdir=$(TF_DIR) output hosts 2>/dev/null || true
@@ -93,6 +117,12 @@ ssh-%: ## SSH to a VM as zooadmin, e.g. make ssh-web1
 	@ip=$$(terraform -chdir=$(TF_DIR) output -json hosts | python3 -c 'import json,sys; print(json.load(sys.stdin)["$*"])'); \
 	ssh -i $(SSH_KEY) -o UserKnownHostsFile=$(SSH_DIR)/known_hosts -o StrictHostKeyChecking=accept-new zooadmin@$$ip
 
+host-dns: ## (sudo) Let the Mac resolve *.zoo.lab via the dns VM (/etc/resolver/zoo.lab)
+	@dns=$$(terraform -chdir=$(TF_DIR) output -json hosts | python3 -c 'import json,sys; print(json.load(sys.stdin).get("dns1", ""))' 2>/dev/null); \
+	[ -n "$$dns" ] || { echo "no dns1 VM - run make infra"; exit 1; }; \
+	sudo mkdir -p /etc/resolver && printf 'nameserver %s\n' "$$dns" | sudo tee /etc/resolver/zoo.lab
+
 down: ## Destroy all zoo VMs (keeps the cached image and SSH key)
 	terraform -chdir=$(TF_DIR) destroy -input=false -auto-approve $(TF_ARGS)
-	rm -f $(SSH_DIR)/known_hosts $(TF_PLAN)
+	rm -f $(SSH_DIR)/known_hosts $(TF_PLAN) $(ANSIBLE_DIR)/inventory/hosts.yml
+	rm -rf $(ANSIBLE_DIR)/.cache/facts
