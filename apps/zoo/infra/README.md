@@ -84,7 +84,7 @@ disk validation. They need no Lima and touch no VM, so CI runs them on every PR:
 
 ```bash
 make test   # from apps/zoo: both layouts, exactly as CI runs them
-make lint   # terraform fmt + validate, tflint, shellcheck
+make lint   # terraform fmt + validate, tflint (every rule: terraform/.tflint.hcl), shellcheck, ...
 ```
 
 Keep every test `command = plan`. Terraform runs `local-exec` provisioners even for overridden or mocked
