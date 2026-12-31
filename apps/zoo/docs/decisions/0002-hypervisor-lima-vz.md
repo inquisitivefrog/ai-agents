@@ -1,6 +1,6 @@
 # 0002 - Lima with Apple Virtualization.framework and vzNAT networking
 
-**Status:** Accepted
+**Status:** Accepted; networking (vzNAT) superseded by [0016](0016-network-socket-vmnet.md)
 
 ## Context
 The VMs must run locally on an Apple Silicon Mac (M4, macOS 27.2.1) as aarch64 Linux guests. They must
