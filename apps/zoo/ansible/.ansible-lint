@@ -1,0 +1,13 @@
+# ansible-lint's strictest profile, minus the style rules this lab doesn't follow on purpose
+# (see ../docs/decisions/0005-ansible-layout.md):
+# - roles share lab-wide variables from group_vars/all/main.yml (ports, versions) instead of role-prefixed ones
+# - task names follow the thing they configure (e.g. "named.conf", "Lab zone")
+profile: production
+skip_list:
+  - var-naming[no-role-prefix]
+  - name[casing]
+  - name[template]
+  - yaml[line-length]
+exclude_paths:
+  - .collections/
+  - .cache/

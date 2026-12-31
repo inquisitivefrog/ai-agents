@@ -1,0 +1,14 @@
+- name: Restart journald
+  ansible.builtin.systemd_service:
+    name: systemd-journald
+    state: restarted
+
+- name: Validate and reload sshd
+  ansible.builtin.command: /usr/sbin/sshd -t
+  changed_when: true
+  notify: Reload sshd
+
+- name: Reload sshd
+  ansible.builtin.systemd_service:
+    name: sshd
+    state: reloaded

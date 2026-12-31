@@ -33,7 +33,16 @@ jobs:
         with:
           tflint_version: v0.66.0
 
-      # terraform fmt + validate, tflint, shellcheck (preinstalled on GitHub's Ubuntu runners).
+      # Pinned to the versions the lab is developed with (Homebrew on the Mac), so a lint rule
+      # added in a newer release can't turn CI red without a change in this repo.
+      - name: Install ansible-core and ansible-lint
+        run: |
+          pipx install --include-deps ansible-core==2.22.1
+          pipx inject --include-apps ansible-core ansible-lint==26.11.1
+          ansible --version && ansible-lint --version
+
+      # terraform fmt + validate, tflint, shellcheck (preinstalled on GitHub's Ubuntu runners),
+      # ansible-lint (installs the collections in ansible/requirements.yml first).
       - name: make lint
         run: make -C apps/zoo lint
 
@@ -65,4 +74,4 @@ jobs:
       - name: make help / dry runs
         run: |
           make -C apps/zoo help
-          make -C apps/zoo -n infra plan apply down
+          make -C apps/zoo -n infra plan apply down configure up host-dns

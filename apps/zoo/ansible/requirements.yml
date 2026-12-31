@@ -1,0 +1,7 @@
+# Installed into ansible/.collections by `make collections` (also run by `make configure` and `make lint`).
+# ansible.posix: firewalld, selinux. community.general: timezone. Later stages add ansible.mysql.
+collections:
+  - name: ansible.posix
+    version: ">=1.6.0"
+  - name: community.general
+    version: ">=10.0.0"

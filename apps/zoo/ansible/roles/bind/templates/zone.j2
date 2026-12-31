@@ -1,0 +1,11 @@
+; Managed by Ansible (roles/bind). Serial is derived from the record content.
+$TTL 60
+@   IN SOA {{ groups['dns'][0] }}.{{ zoo_domain }}. hostmaster.{{ zoo_domain }}. (
+        {{ zone_serial }} ; serial
+        3600       ; refresh
+        600        ; retry
+        86400      ; expire
+        60 )       ; negative TTL
+    IN NS  {{ groups['dns'][0] }}.{{ zoo_domain }}.
+
+{{ zone_records }}
